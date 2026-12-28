@@ -1,6 +1,6 @@
 import { mentionRuns } from "./mention-runs.js";
 import type { AnnotatedBody, Mention } from "@timemachinekit/core/v2/attachments";
-import type { Block, Doc, InlineRun } from "@nobita/core";
+import type { Block, Doc, InlineRun } from "@nobita-editor/core";
 import type { RichData, RichInline } from "@timemachinekit/core/v2/rich";
 function inlines(runs: InlineRun[], allowMention: boolean): RichInline[] {
   const result: RichInline[] = [];

@@ -1,4 +1,4 @@
-import type { createEditor } from "@nobita/element/lite";
+import type { createEditor } from "@nobita-editor/element/lite";
 type Editor = ReturnType<typeof createEditor>;
 /** Bind the same input policy to both composers for this editor's lifetime. */
 export function installComposerInput(

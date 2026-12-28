@@ -171,6 +171,35 @@ function groupFunctions(code, body, span) {
   return output + code.slice(end);
 }
 
+// Large inline stylesheets otherwise displace nearby JS from the DEFLATE window.
+// Only move untagged templates with no substitutions in self-contained modules.
+export function groupStaticTemplates(code) {
+  if (code.startsWith('#!') || /[^\x00-\x7f]/.test(code)) return code;
+  const { body } = parseAst(code);
+  if (body.some(node => node.type === 'ImportDeclaration' || node.source || node.directive)) return code;
+  const used = new Set();
+  const literals = [];
+  function visit(node, parent) {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'Identifier') used.add(node.name);
+    if (node.type === 'TemplateLiteral' && !node.expressions.length &&
+        parent?.type !== 'TaggedTemplateExpression' && parent?.type !== 'ImportExpression' &&
+        node.end - node.start >= 1024) literals.push(node);
+    for (const child of Object.values(node)) visit(child, node);
+  }
+  visit(body);
+  if (!literals.length || used.has('eval')) return code;
+  const declarations = [];
+  let i = 0;
+  for (const { start, end } of literals.sort((a, b) => b.start - a.start)) {
+    let id;
+    do { id = '$s' + i++; } while (used.has(id));
+    declarations.push(id + '=' + code.slice(start, end));
+    code = code.slice(0, start) + '(' + id + ')' + code.slice(end);
+  }
+  return 'const ' + declarations.join(',') + ';' + code;
+}
+
 export async function optimizeOptionalBrowser(source, options) {
   const code = await minifyWithTerser(source);
   // Oxc can further simplify the bundled editor. Keep the smaller gzip
@@ -233,6 +262,8 @@ export async function optimizeOptionalBrowser(source, options) {
         bytes = length;
       }
     }
+    const grouped = groupStaticTemplates(output);
+    if (gzipSync(grouped).length < bytes) output = grouped;
   }
   return output;
 }

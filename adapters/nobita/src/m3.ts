@@ -3,13 +3,13 @@ import { sameScope, authError } from "./access.js";
 import { draftDoc, richDataFromDoc } from "./rich-doc.js";
 import { installComposerInput } from "./editor-input.js";
 import { adoptRootStyles } from "./styles.js";
-import { createEditor } from "@nobita/element/lite";
+import { createEditor } from "@nobita-editor/element/lite";
 import {
   findBlock,
   setBlockText,
   sliceRuns,
   type Doc,
-} from "@nobita/core";
+} from "@nobita-editor/core";
 import {
   validateSubmissionStatus,
   type Audience,

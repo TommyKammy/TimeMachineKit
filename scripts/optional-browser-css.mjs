@@ -22,15 +22,15 @@ export function stylesheetExpression(css) {
   return expression.length < literal.length ? expression : literal;
 }
 
-/** esbuild plugin for the two packed static style modules. Preserve all surrounding JS. */
+/** esbuild plugin for the TimeMachineKit stylesheet (Nobita ships minified CSS). Preserve all surrounding JS. */
 export const optionalBrowserCss = {
   name: 'timelinekit-static-css',
   setup(build) {
-    build.onLoad({ filter: /[\\/]@(?:timemachinekit|nobita)[\\/]element[\\/]dist[\\/]styles\.js$/ }, async ({ path }) => {
-      const name = path.includes('@nobita') ? 'styles' : 'TIMELINE_CSS';
+    build.onLoad({ filter: /[\\/]@timemachinekit[\\/]element[\\/]dist[\\/]styles\.js$/ }, async ({ path }) => {
+      const name = 'TIMELINE_CSS';
       const source = await readFile(path, 'utf8');
       // Only accept the current plain templates, without escapes or interpolation.
-      const match = /^export const (TIMELINE_CSS|styles) = (?:\/\* css \*\/ )?`([^`\\]*)`;/m.exec(source);
+      const match = /^export const (TIMELINE_CSS) = (?:\/\* css \*\/ )?`([^`\\]*)`;/m.exec(source);
       if (match?.[1] !== name || match[2].includes('${')) {
         throw Error(`Expected static ${name} stylesheet in ${path}`);
       }

@@ -40,10 +40,10 @@ export function traceOutputs(outputs, entry) {
     for (const [file, info] of Object.entries(outputs[path].inputs)) {
       if (!info.bytesInOutput) continue;
       const id = file.replaceAll('\\', '/').split('node_modules/').at(-1);
-      if (!/^@(timemachinekit|nobita)\//.test(id)) continue;
+      if (!/^@(timemachinekit|nobita-editor)\//.test(id)) continue;
       assert(!modules.has(id), 'duplicate module ' + id);
       modules.set(id, path);
-      if (id.startsWith('@nobita/') || /^@timemachinekit\/nobita-adapter\/dist\/(?:m3|editor-input|editor-keyboard|rich-doc)\.js$/.test(id)) editor.add(path);
+      if (id.startsWith('@nobita-editor/') || /^@timemachinekit\/nobita-adapter\/dist\/(?:m3|editor-input|editor-keyboard|rich-doc)\.js$/.test(id)) editor.add(path);
     }
   }
   return { initial, onReply, all, editor, modules };
@@ -52,7 +52,7 @@ export function traceOutputs(outputs, entry) {
 // Check the actual packed dependency graph, including renderers that remain
 // reachable but must not be fetched by a normal reply or edit.
 export function assertLiteEditor({ modules, onReply, initial }, split) {
-  const path = name => modules.get('@nobita/element/dist/' + name + '.js');
+  const path = name => modules.get('@nobita-editor/element/dist/' + name + '.js');
   assert(onReply.has(path('lite')), 'missing lite editor');
   assert(!path('index') && !path('element'), 'unexpected standard Nobita entry');
   if (split) assert(!initial.has(path('lite')), 'eager lite editor');

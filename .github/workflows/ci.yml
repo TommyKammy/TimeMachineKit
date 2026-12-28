@@ -160,7 +160,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: TommyKammy/Nobita
-          ref: d8ea07e97ce31a320ef426c399196e0fe53af403
+          ref: 91ae373f98cae9a78f5daf0a1c3275a1e4f18ed6
           path: .ci/nobita
           persist-credentials: false
       - name: Set up pnpm
@@ -179,11 +179,11 @@ jobs:
       - name: Build core, optional dependencies, and adapter
         run: |
           pnpm build
-          pnpm -C "$NOBITA_DIR" --filter @nobita/core build
-          pnpm -C "$NOBITA_DIR" --filter @nobita/element build
-          mkdir -p adapters/nobita/node_modules/@nobita adapters/nobita/node_modules/@timemachinekit
-          ln -s "$NOBITA_DIR/packages/core" adapters/nobita/node_modules/@nobita/core
-          ln -s "$NOBITA_DIR/packages/element" adapters/nobita/node_modules/@nobita/element
+          pnpm -C "$NOBITA_DIR" --filter @nobita-editor/core build
+          pnpm -C "$NOBITA_DIR" --filter @nobita-editor/element build
+          mkdir -p adapters/nobita/node_modules/@nobita-editor adapters/nobita/node_modules/@timemachinekit
+          ln -s "$NOBITA_DIR/packages/core" adapters/nobita/node_modules/@nobita-editor/core
+          ln -s "$NOBITA_DIR/packages/element" adapters/nobita/node_modules/@nobita-editor/element
           ln -s "$GITHUB_WORKSPACE/packages/core" adapters/nobita/node_modules/@timemachinekit/core
           pnpm exec tsc -p adapters/nobita/tsconfig.json
       - name: Install Playwright engines

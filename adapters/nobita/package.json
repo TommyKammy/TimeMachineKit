@@ -1,6 +1,6 @@
 {
   "name": "@timemachinekit/nobita-adapter",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -41,8 +41,8 @@
     }
   },
   "peerDependencies": {
-    "@nobita/core": "0.1.0",
-    "@nobita/element": "0.1.0",
+    "@nobita-editor/core": "0.1.1",
+    "@nobita-editor/element": "0.1.1",
     "@timemachinekit/core": "0.6.0"
   },
   "scripts": {

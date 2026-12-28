@@ -1,4 +1,4 @@
-# TimeMachineKit v0.6.0 配布ガイド
+# TimeMachineKit v0.6 系 配布ガイド
 
 ## npm から導入する
 
@@ -13,11 +13,13 @@ element は core 0.6.0 を指定しています。アプリから core も直接
 
 ### Nobita 連携を使う場合だけ
 
-[@timemachinekit/nobita-adapter](https://www.npmjs.com/package/@timemachinekit/nobita-adapter) は npm で公開済みです。必要な peer は `@timemachinekit/core@0.6.0` と、npm 未公開の `@nobita/core@0.1.0`、`@nobita/element@0.1.0` です。[アダプターの手順](../adapters/nobita/README.md) に従い、指定コミットから作った Nobita の2ファイルを `vendor/` に置いて、標準構成に追加します。
+アダプターだけを 0.6.1 に更新し、TimeMachineKit 本体は 0.6.0 を使います。旧版の Nobita 用ローカル依存と overrides を削除し、import を `@nobita-editor/` に変更してロックファイルを更新してください。
 
 ```sh
-npm install --save-exact @timemachinekit/nobita-adapter@0.6.0 ./vendor/nobita-core-0.1.0.tgz ./vendor/nobita-element-0.1.0.tgz
+npm install --save-exact @timemachinekit/nobita-adapter@0.6.1 @timemachinekit/core@0.6.0 @nobita-editor/core@0.1.1 @nobita-editor/element@0.1.1
 ```
+
+以下の GitHub Releases v0.6.0 には旧アダプターが含まれます。Nobita 連携には上記の npm 版を使ってください。
 
 ### GitHub Releases から導入する場合
 

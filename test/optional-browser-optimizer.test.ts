@@ -22,6 +22,25 @@ const fixture = () =>
   mkdtempSync(join(tmpdir(), 'timeline-optional-optimize-'));
 
 describe('static stylesheet compression', () => {
+  it('groups static templates without capturing names or moving observable work', async () => {
+    const { groupStaticTemplates } = await import(pathToFileURL(cli).href);
+    const text = 'abc'.repeat(400);
+    const literal = '`' + text + '`';
+    const source = [
+      'const $s0 = 42, calls = [];',
+      'function read(){ calls.push(1); return' + literal + '; }',
+      'function tag(parts){ calls.push(2); return parts.raw[0]; }',
+      'const value = [read(), tag' + literal + ', `' + text + '${calls.push(3)}`, $s0];',
+      'JSON.stringify([value, calls]);',
+    ].join('');
+    const grouped = groupStaticTemplates(source);
+    expect(grouped).not.toBe(source);
+    expect(runInNewContext(grouped)).toBe(runInNewContext(source));
+    for (const prefix of ['import "other";', 'export * from "other";', 'eval("1");', '"use strict";']) {
+      expect(groupStaticTemplates(prefix + source)).toBe(prefix + source);
+    }
+  });
+
   it('restores repeated and overlapping text, escapes and existing markers exactly', async () => {
     const { stylesheetExpression } = await import(
       new URL('../scripts/optional-browser-css.mjs', import.meta.url).href

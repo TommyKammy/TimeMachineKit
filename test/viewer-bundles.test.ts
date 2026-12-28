@@ -12,9 +12,9 @@ function graph() {
     common: { imports: [], inputs: module('@timemachinekit/core/dist/index.js') },
     editor: {
       imports: [edge('common'), edge('optional', 'dynamic-import')],
-      inputs: module('@nobita/element/dist/editor.js'),
+      inputs: module('@nobita-editor/element/dist/editor.js'),
     },
-    optional: { imports: [edge('common')], inputs: module('@nobita/element/dist/collaboration.js') },
+    optional: { imports: [edge('common')], inputs: module('@nobita-editor/element/dist/collaboration.js') },
   };
 }
 
@@ -53,7 +53,7 @@ it('rejects omitted chunks, orphans, external imports and duplicate physical cop
 
 it('keeps both deferred renderers available beyond the first lite reply', () => {
   const outputs = graph();
-  const add = (name: string) => ({ ['node_modules/@nobita/element/dist/' + name + '.js']: { bytesInOutput: 1 } });
+  const add = (name: string) => ({ ['node_modules/@nobita-editor/element/dist/' + name + '.js']: { bytesInOutput: 1 } });
   Object.assign(outputs.editor.inputs, add('lite'));
   Object.assign(outputs.optional.inputs, add('table-view'), add('database-view'), add('database-popovers'));
   const check = () => assertLiteEditor(traceOutputs(outputs, 'main'), true);

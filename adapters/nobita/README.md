@@ -1,27 +1,14 @@
 # Optional Nobita adapter
 
-The adapter is available on npm. Its two Nobita peers are not. For a standard timeline, skip this adapter.
-
-Build and pack `@nobita/core` and `@nobita/element` from Nobita commit `d8ea07e97ce31a320ef426c399196e0fe53af403`. Use that revision even if another checkout reports the same version. From the root of that Nobita checkout, run:
+For rich editing, install the adapter with its peers from npm. Standard timelines do not need this adapter.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm --filter @nobita/core build
-pnpm --filter @nobita/element build
-mkdir -p artifacts
-pnpm -C packages/core pack --pack-destination "$PWD/artifacts"
-pnpm -C packages/element pack --pack-destination "$PWD/artifacts"
+npm install --save-exact @timemachinekit/nobita-adapter@0.6.1 @timemachinekit/core@0.6.0 @nobita-editor/core@0.1.1 @nobita-editor/element@0.1.1
 ```
 
-Copy both archives from `artifacts/` into the host project's `vendor/` directory. After installing `@timemachinekit/core@0.6.0`, run this from the host root:
+When upgrading from 0.6.0, remove the old Nobita archive dependencies and overrides, update imports to `@nobita-editor/`, and regenerate the lockfile.
 
-```sh
-npm install --save-exact @timemachinekit/nobita-adapter@0.6.0 ./vendor/nobita-core-0.1.0.tgz ./vendor/nobita-element-0.1.0.tgz
-```
-
-For pnpm, point `pnpm.overrides["@nobita/core"]` at `file:./vendor/nobita-core-0.1.0.tgz` so Nobita element resolves the same local core. TimeMachineKit packages installed from npm need no local override.
-
-Both composers use the public `@nobita/element/lite` factory. Use the pinned revision above even if an older checkout reports the same version. Keep the core and element tarballs together. The lite entry does not register `<nobita-editor>`. If your host also uses that tag, explicitly `import '@nobita/element'` in the feature that needs it. Loading the standard entry alongside TimeMachineKit can bring the table and database UI into that feature's initial bundle.
+Both composers use the public `@nobita-editor/element/lite` factory. The lite entry does not register `<nobita-editor>`. If your host also uses that tag, explicitly `import '@nobita-editor/element'` in the feature that needs it. Loading the standard entry alongside TimeMachineKit can bring the table and database UI into that feature's initial bundle.
 
 Mount into a host-owned composer slot with mountNobitaComposer(element, {onSend}). Negotiate readable/writable codecs per audience before offering rich composition. Connect onSend to a createRichSubmissionCoordinator instance whose transport binds the authenticated scope. The coordinator fixes the submission ID, audience, and immutable body across unknown/pending retries and lookups. An expired result requires manual reconciliation; it cannot be reset to start another submission. The host shows result and retry controls.
 
@@ -51,7 +38,7 @@ To generate precompressed assets, run `pnpm build:optional-browser -- --precompr
 
 ## Local build and checks
 
-The adapter lives outside the workspace so a plain workspace install never resolves Nobita. With an existing clean checkout at the pinned SHA, set NOBITA_DIR to its absolute path. Build the Nobita core and element packages in that checkout, and build TimeMachineKit core and element. For a local source build, create ignored development links under adapters/nobita/node_modules: @nobita/core and @nobita/element point to the matching checkout packages, and @timemachinekit/core points to this workspace's packages/core. Then run:
+The adapter lives outside the workspace so a plain workspace install never resolves Nobita. With an existing clean checkout at the pinned SHA, set NOBITA_DIR to its absolute path. Build the Nobita core and element packages in that checkout, and build TimeMachineKit core and element. For a local source build, create ignored development links under adapters/nobita/node_modules: @nobita-editor/core and @nobita-editor/element point to the matching checkout packages, and @timemachinekit/core points to this workspace's packages/core. Then run:
 
     pnpm exec tsc -p adapters/nobita/tsconfig.json
     NOBITA_DIR=/absolute/path/to/Nobita node adapters/nobita/test/packed.mjs

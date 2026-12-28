@@ -22,9 +22,9 @@ const run=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:['ign
 let browser, browserServer;
 try {
  const sha=run('git',['rev-parse','HEAD'],nobita);
- if(sha!=='d8ea07e97ce31a320ef426c399196e0fe53af403') throw Error('Unexpected Nobita checkout');
+ if(sha!=='91ae373f98cae9a78f5daf0a1c3275a1e4f18ed6') throw Error('Unexpected Nobita checkout');
  if(run('git',['status','--porcelain','--untracked-files=all','--','packages/core','packages/element'],nobita)) throw Error('Nobita core/element source must be clean');
- for(const p of ['core','element']) run('pnpm',['--filter',`@nobita/${p}`,'build'],nobita);
+ for(const p of ['core','element']) run('pnpm',['--filter',`@nobita-editor/${p}`,'build'],nobita);
  const nc=run('pnpm',['pack','--pack-destination',temp],nobita+'/packages/core');
  const ne=run('pnpm',['pack','--pack-destination',temp],nobita+'/packages/element');
  const tc=run('pnpm',['pack','--pack-destination',temp],timeline+'/packages/core');
@@ -34,14 +34,18 @@ try {
  for (const [file, name] of [[tc, 'core'], [te, 'element'], [adapter, 'nobita-adapter']]) {
    const manifest = JSON.parse(execFileSync('tar', ['-xOf', file, 'package/package.json'], {encoding:'utf8'}));
    assert.equal(manifest.name, `@timemachinekit/${name}`);
-   assert.equal(manifest.version, version);
+   assert.equal(manifest.version, name === 'nobita-adapter' ? '0.6.1' : version);
    for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
      assert.doesNotMatch(JSON.stringify(manifest[field] ?? {}), /@timelinekit\//, `${name} ${field}`);
    }
    if (name === 'element') assert.equal(manifest.dependencies['@timemachinekit/core'], version);
-   if (name === 'nobita-adapter') assert.equal(manifest.peerDependencies['@timemachinekit/core'], version);
+   if (name === 'nobita-adapter') assert.deepEqual(manifest.peerDependencies, {
+     '@timemachinekit/core': version,
+     '@nobita-editor/core': '0.1.1',
+     '@nobita-editor/element': '0.1.1',
+   });
  }
- await writeFile(join(temp,'package.json'),JSON.stringify({name:'adapter-consumer',private:true,type:'module',dependencies:{'@nobita/core':`file:${nc}`,'@nobita/element':`file:${ne}`,'@timemachinekit/core':`file:${tc}`,'@timemachinekit/element':`file:${te}`,'@timemachinekit/nobita-adapter':`file:${adapter}`},pnpm:{overrides:{'@nobita/core':`file:${nc}`,'@timemachinekit/core':`file:${tc}`}}}));
+ await writeFile(join(temp,'package.json'),JSON.stringify({name:'adapter-consumer',private:true,type:'module',dependencies:{'@nobita-editor/core':`file:${nc}`,'@nobita-editor/element':`file:${ne}`,'@timemachinekit/core':`file:${tc}`,'@timemachinekit/element':`file:${te}`,'@timemachinekit/nobita-adapter':`file:${adapter}`},pnpm:{overrides:{'@nobita-editor/core':`file:${nc}`,'@timemachinekit/core':`file:${tc}`}}}));
  run('pnpm',['install','--offline','--ignore-scripts'],temp);
  const m3Output=execFileSync(process.execPath,[timeline+'/adapters/nobita/test/m3-browser.mjs'],{cwd:timeline,encoding:'utf8',env:{...process.env,TIMELINE_M3_ENTRY:join(temp,'node_modules/@timemachinekit/nobita-adapter/dist/m3.js')},stdio:['ignore','pipe','pipe']});
  if(!m3Output.includes('lateSubmissionDiscarded')) throw Error('packed M3 browser suite did not finish');
@@ -82,7 +86,7 @@ try {
    plugins:mode==='installed-full'?[packedCore]:[],
   });
   if (mode === 'installed-plain') {
-   const forbidden=/(?:^|\/)@nobita(?:\/(?:core|element)(?:\/|$)|\+(?:core|element)@)|(?:^|\/)@timemachinekit(?:\/nobita-adapter(?:\/|$)|\+nobita-adapter@)/;
+   const forbidden=/(?:^|\/)@nobita(?:-editor)?(?:\/(?:core|element)(?:\/|$)|\+(?:core|element)@)|(?:^|\/)@timemachinekit(?:\/nobita-adapter(?:\/|$)|\+nobita-adapter@)/;
    const inputs=Object.keys(built.metafile.inputs);
    const leaks=inputs.filter(path=>[path,realpathSync(resolve(path))].some(value=>forbidden.test(value.replace(/\\/g,'/'))));
    if(inputs.some(path=>/\/(?:controller\/)?history\.js$/.test(path))) throw Error('Plain bundle includes history extensions');
@@ -143,7 +147,7 @@ try {
  const viewerBrowsers=await verifyViewerBrowser(files);
  // A host may opt into Nobita's custom element alongside the lite composer.
  const standard=await build({
-  stdin:{contents:"import '@nobita/element';",resolveDir:temp},
+  stdin:{contents:"import '@nobita-editor/element';",resolveDir:temp},
   bundle:true,format:'esm',platform:'browser',minify:true,write:false,
  });
  browserServer=createServer((request,response)=>{

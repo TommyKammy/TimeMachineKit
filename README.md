@@ -20,7 +20,7 @@ For a headless integration, install only `@timemachinekit/core`. The standard UI
 
 - [@timemachinekit/core](https://www.npmjs.com/package/@timemachinekit/core) — JSON DTO types, limits, validators, display helpers, JSON Schema, plus the headless controller and submission state machine (`@timemachinekit/core/controller`).
 - [@timemachinekit/element](https://www.npmjs.com/package/@timemachinekit/element) — `<timeline-kit>`, `createTimeline`, standard renderers, plain composer, themes, and ja/en dictionaries.
-- [@timemachinekit/nobita-adapter](https://www.npmjs.com/package/@timemachinekit/nobita-adapter) — optional rich editing and rendering. The two Nobita peers must be installed from [local archives](adapters/nobita/README.md).
+- [@timemachinekit/nobita-adapter](https://www.npmjs.com/package/@timemachinekit/nobita-adapter) — optional rich editing and rendering. Use [adapter 0.6.1 with Nobita 0.1.1](adapters/nobita/README.md) from npm.
 
 ## Features
 
