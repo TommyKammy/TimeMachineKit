@@ -41,7 +41,7 @@ import type {
   ReferenceHostServer,
 } from '../../../examples/host/src/types.ts';
 
-import type { Audience } from '@timelinekit/core';
+import type { Audience } from '@timemachinekit/core';
 // @ts-ignore
 import {
   BUSINESS_EVENTS,
@@ -392,7 +392,7 @@ export async function createIntegrationEnvironment(
       family: 'activity' | 'change';
       eventType: string;
       summary: string;
-      actor: import('@timelinekit/core').ActorView;
+      actor: import('@timemachinekit/core').ActorView;
       content: import('../../../examples/host/src/types.ts').HostActivityContent;
       occurredAt?: string;
     },

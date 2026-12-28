@@ -1,9 +1,9 @@
 {
-  "name": "@timelinekit/element",
-  "version": "0.5.1",
+  "name": "@timemachinekit/element",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
-  "description": "TimelineKit Web Component, functional API, standard renderers, ja/en locales and themes",
+  "description": "TimeMachineKit Web Component, functional API, standard renderers, ja/en locales and themes",
   "license": "MIT",
   "engines": {
     "node": ">=22.0.0"
@@ -42,7 +42,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@timelinekit/core": "workspace:*"
+    "@timemachinekit/core": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node ../../scripts/build-element-css.mjs",

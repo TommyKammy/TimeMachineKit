@@ -1,4 +1,4 @@
-import type { EntryTarget, NewerNavigation, NewerResult, TimelineNavigation } from '@timelinekit/core/controller';
+import type { EntryTarget, NewerNavigation, NewerResult, TimelineNavigation } from '@timemachinekit/core/controller';
 import type { TimelineKitElement, TimelineInstance } from './contract.js';
 import type { RestoreLayout } from './view.js';
 

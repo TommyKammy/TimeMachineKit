@@ -242,7 +242,7 @@ describe('dependency direction', () => {
           specifier.startsWith('.'),
           `${file}: controller must only import relative core modules, found ${specifier}`,
         ).toBe(true);
-        expect(specifier).not.toContain('@timelinekit/element');
+        expect(specifier).not.toContain('@timemachinekit/element');
       }
     }
   });
@@ -252,11 +252,11 @@ describe('dependency direction', () => {
       for (const specifier of importSpecifiers(readText(file))) {
         const allowed =
           specifier.startsWith('.') ||
-          specifier === '@timelinekit/core' ||
-          specifier === '@timelinekit/core/controller' ||
-          (file === 'packages/element/src/bookmark.ts' && specifier === '@timelinekit/core/controller/bookmark') ||
-          specifier === '@timelinekit/core/controller/history' ||
-          specifier === '@timelinekit/core/controller/activity-summary';
+          specifier === '@timemachinekit/core' ||
+          specifier === '@timemachinekit/core/controller' ||
+          (file === 'packages/element/src/bookmark.ts' && specifier === '@timemachinekit/core/controller/bookmark') ||
+          specifier === '@timemachinekit/core/controller/history' ||
+          specifier === '@timemachinekit/core/controller/activity-summary';
         expect(
           allowed,
           `${file}: element import outside the allowed boundary: ${specifier}`,
@@ -342,9 +342,9 @@ describe('package metadata', () => {
     expect(corePackage.optionalDependencies ?? {}).toEqual({});
 
     expect(Object.keys(elementPackage.dependencies ?? {})).toEqual([
-      '@timelinekit/core',
+      '@timemachinekit/core',
     ]);
-    expect(elementPackage.dependencies['@timelinekit/core']).toBe('workspace:*');
+    expect(elementPackage.dependencies['@timemachinekit/core']).toBe('workspace:*');
     expect(elementPackage.peerDependencies ?? {}).toEqual({});
     expect(elementPackage.optionalDependencies ?? {}).toEqual({});
   });

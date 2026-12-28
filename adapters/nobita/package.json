@@ -1,10 +1,10 @@
 {
-  "name": "@timelinekit/nobita-adapter",
-  "version": "0.5.1",
+  "name": "@timemachinekit/nobita-adapter",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Optional Nobita rich composer and safe renderer for TimelineKit",
+  "description": "Optional Nobita rich composer and safe renderer for TimeMachineKit",
   "sideEffects": false,
   "files": [
     "dist"
@@ -43,7 +43,7 @@
   "peerDependencies": {
     "@nobita/core": "0.1.0",
     "@nobita/element": "0.1.0",
-    "@timelinekit/core": "0.5.1"
+    "@timemachinekit/core": "0.6.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

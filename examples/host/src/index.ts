@@ -1,4 +1,4 @@
-import type { HistoryProvider } from '@timelinekit/core/controller/history';
+import type { HistoryProvider } from '@timemachinekit/core/controller/history';
 /**
  * T3 reference persistent host — public entry.
  *
@@ -26,7 +26,7 @@ import type { HistoryProvider } from '@timelinekit/core/controller/history';
  * ```
  */
 
-import type { CommentingTimelineProvider } from '@timelinekit/core/controller';
+import type { CommentingTimelineProvider } from '@timemachinekit/core/controller';
 
 // @ts-ignore Node type stripping requires an explicit .ts specifier.
 import { createHttpTimelineProvider } from './http-provider.ts';

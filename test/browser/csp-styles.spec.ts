@@ -11,7 +11,7 @@ const PAGE_HTML = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>TimelineKit strict CSP fixture</title>
+    <title>TimeMachineKit strict CSP fixture</title>
     <script type="module" src="/test/browser/support/csp-entry.ts"></script>
   </head>
   <body></body>
@@ -118,7 +118,7 @@ test.describe('strict CSP styling (issue #3)', () => {
     });
     expect(shared).toBe(true);
 
-    // A host-adopted sheet survives reconnects and destroy; only TimelineKit's
+    // A host-adopted sheet survives reconnects and destroy; only TimeMachineKit's
     // own sheet is added and removed.
     const lifecycle = await page.evaluate(() => {
       const element = document.querySelector('#csp-element-a') as HTMLElement & {

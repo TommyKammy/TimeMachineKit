@@ -11,10 +11,10 @@ import {
   type SyncFrame,
   type SyncSnapshot,
   type SyncPage,
-} from "@timelinekit/core/v2/sync";
-import type { ReadonlyScope } from "@timelinekit/core";
+} from "@timemachinekit/core/v2/sync";
+import type { ReadonlyScope } from "@timemachinekit/core";
 import type { RetentionBudget } from "./retention.js";
-import type { EditProjection } from "@timelinekit/core/v2/edits";
+import type { EditProjection } from "@timemachinekit/core/v2/edits";
 import { renderTimelineEntry } from "./entry-renderer.js";
 import { adoptStyles } from "./styles.js";
 import { type AttachmentComposerTransport } from "./m3.js";

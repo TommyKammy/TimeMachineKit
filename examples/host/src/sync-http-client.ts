@@ -1,10 +1,10 @@
 /**
  * Browser-bundler source: resolve relative `.js` imports to their TypeScript
- * sources (or use the built `@timelinekit/core/v2/sync` subpath in a packaged
+ * sources (or use the built `@timemachinekit/core/v2/sync` subpath in a packaged
  * application). This example is not a direct Node type-stripping entry point.
  * The reducer, not SSE receipt, owns the applied checkpoint.
  */
-import type { ReadonlyScope } from '@timelinekit/core';
+import type { ReadonlyScope } from '@timemachinekit/core';
 import {
   validateSyncSnapshot,
   validateSyncPage,

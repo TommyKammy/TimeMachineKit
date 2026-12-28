@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { TimelineKitElement } from '@timelinekit/element';
+import type { TimelineKitElement } from '@timemachinekit/element';
 import { openFixture, waitForLoadedEntries } from './support/setup.js';
 
 for (const kind of ['setupElement', 'setupFunctional'] as const) {

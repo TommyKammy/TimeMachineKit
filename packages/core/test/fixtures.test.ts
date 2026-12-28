@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { VALIDATION_ISSUE_CODES } from '@timelinekit/core';
+import { VALIDATION_ISSUE_CODES } from '@timemachinekit/core';
 import {
   createSchemaHarness,
   readFixture,

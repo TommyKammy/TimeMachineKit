@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Node.js 22 LTS consumer guard for `@timelinekit/core` and `@timelinekit/element`.
+ * Node.js 22 LTS consumer guard for `@timemachinekit/core` and `@timemachinekit/element`.
  *
  * Host applications vendor or import these two packages from Node 22 LTS
  * workspaces, while this repository's own dev tooling and reference host need
@@ -15,7 +15,7 @@
  *   workspace's own packages (zero third-party runtime dependencies);
  * - any Node-importable export fails to load on this Node version.
  *
- * `@timelinekit/element/define` registers a custom element and is browser-only
+ * `@timemachinekit/element/define` registers a custom element and is browser-only
  * by contract; it is checked statically but not imported here.
  */
 
@@ -28,11 +28,11 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const CONSUMER_ENGINE = '>=22.0.0';
 const CONSUMER_MIN_MAJOR = 22;
 const ALLOWED_LIBS = new Set(['es2022', 'dom', 'dom.iterable']);
-const BROWSER_ONLY_EXPORTS = new Set(['@timelinekit/element/define']);
+const BROWSER_ONLY_EXPORTS = new Set(['@timemachinekit/element/define']);
 
 const PACKAGES = [
   { dir: 'packages/core', allowedImports: [] },
-  { dir: 'packages/element', allowedImports: ['@timelinekit/core'] },
+  { dir: 'packages/element', allowedImports: ['@timemachinekit/core'] },
 ];
 
 const readJson = (relativePath) =>
@@ -140,5 +140,5 @@ for (const pkg of PACKAGES) {
 }
 
 console.log(
-  `Node ${process.versions.node}: ${imported} consumer entry points of @timelinekit/core and @timelinekit/element load; engines ${CONSUMER_ENGINE}, ES2022 lib, no node: or third-party imports`,
+  `Node ${process.versions.node}: ${imported} consumer entry points of @timemachinekit/core and @timemachinekit/element load; engines ${CONSUMER_ENGINE}, ES2022 lib, no node: or third-party imports`,
 );

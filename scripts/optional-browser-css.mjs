@@ -26,7 +26,7 @@ export function stylesheetExpression(css) {
 export const optionalBrowserCss = {
   name: 'timelinekit-static-css',
   setup(build) {
-    build.onLoad({ filter: /[\\/]@(?:timelinekit|nobita)[\\/]element[\\/]dist[\\/]styles\.js$/ }, async ({ path }) => {
+    build.onLoad({ filter: /[\\/]@(?:timemachinekit|nobita)[\\/]element[\\/]dist[\\/]styles\.js$/ }, async ({ path }) => {
       const name = path.includes('@nobita') ? 'styles' : 'TIMELINE_CSS';
       const source = await readFile(path, 'utf8');
       // Only accept the current plain templates, without escapes or interpolation.

@@ -13,10 +13,10 @@
  *   discarded instead of being silently kept.
  */
 
-import { createTimeline } from '@timelinekit/element';
-import type { TimelineDictionary, TimelineInstance } from '@timelinekit/element';
-import { ja } from '@timelinekit/element/locales/ja';
-import type { TimelineController } from '@timelinekit/core/controller';
+import { createTimeline } from '@timemachinekit/element';
+import type { TimelineDictionary, TimelineInstance } from '@timemachinekit/element';
+import { ja } from '@timemachinekit/element/locales/ja';
+import type { TimelineController } from '@timemachinekit/core/controller';
 
 // @ts-ignore Explicit .ts specifier: Vite serves the browser-safe source.
 import { createHttpTimelineProvider, createBookmarkRequest } from '../../examples/host/src/http-provider.ts';
@@ -171,7 +171,7 @@ function updateRecordUi(): void {
   recordKicker.textContent = `${record.label} / ${record.subjectId}`;
   appHeading.textContent = record.title;
   metaSubject.textContent = `${record.subjectType} / ${record.subjectId}`;
-  document.title = `${record.title} | TimelineKit 統合例`;
+  document.title = `${record.title} | TimeMachineKit 統合例`;
   appPanel.dataset.recordType = record.subjectType;
   appPanel.dataset.recordId = record.subjectId;
   recordSelect.value = recordId;
@@ -218,7 +218,7 @@ function accessChanged(): void {
 // Explicit demo opt-in. Fetch the optional modules only after a toolbar or row action.
 function bookmarkActions(session: Session) {
   let view: TimelineInstance;
-  let active: ReturnType<typeof import('@timelinekit/element/bookmark').mountBookmarkControls> | undefined;
+  let active: ReturnType<typeof import('@timemachinekit/element/bookmark').mountBookmarkControls> | undefined;
   const writable = session.roleId === 'agent';
   const open = document.createElement('button');
   open.textContent = 'しおり';
@@ -265,7 +265,7 @@ function bookmarkActions(session: Session) {
       open.removeAttribute('aria-busy');
     }
   }
-  const entryActions: import('@timelinekit/element').TimelineEntryActionsResolver = entry =>
+  const entryActions: import('@timemachinekit/element').TimelineEntryActionsResolver = entry =>
     writable && entry.family === 'comment' && entry.contentState === 'visible' && entry.audience === 'participants'
       ? [{ id: 'bookmark', label: 'ここにしおり', async onSelect({ entryId, projectionVersion }) {
           await (await load())?.save({ entryId, projectionVersion });

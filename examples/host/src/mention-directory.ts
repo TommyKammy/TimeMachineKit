@@ -4,7 +4,7 @@
  * never from request content. Provisioning is not a public HTTP operation.
  */
 import type { DatabaseSync } from 'node:sqlite';
-import type { Audience, Scope } from '@timelinekit/core';
+import type { Audience, Scope } from '@timemachinekit/core';
 // @ts-ignore Node type stripping requires explicit .ts.
 import { HostError } from './errors.ts';
 

@@ -19,13 +19,13 @@ import {
   type DisplayValue,
   type Scope,
   type TimelineEntry,
-} from '@timelinekit/core';
-import { createEntryNavigation, resolveEntryUrl, type CreateEntryUrl } from '@timelinekit/core/controller';
+} from '@timemachinekit/core';
+import { createEntryNavigation, resolveEntryUrl, type CreateEntryUrl } from '@timemachinekit/core/controller';
 import type {
   EntryTarget, RevealOptions, RevealResult,
   TimelineController,
   TimelineControllerState,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   EntryRenderer,
   EntryRendererContext,

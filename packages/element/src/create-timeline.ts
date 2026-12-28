@@ -12,7 +12,7 @@
  * mount node.
  */
 
-import type { TimelineController } from '@timelinekit/core/controller';
+import type { TimelineController } from '@timemachinekit/core/controller';
 import type {
   CreateTimelineOptions,
   TimelineInstance,

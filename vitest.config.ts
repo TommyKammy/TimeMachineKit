@@ -8,39 +8,39 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: '@timelinekit/element/bookmark',
+        find: '@timemachinekit/element/bookmark',
         replacement: fromRoot('./packages/element/src/bookmark.ts'),
       },
       {
-        find: '@timelinekit/element/navigation',
+        find: '@timemachinekit/element/navigation',
         replacement: fromRoot('./packages/element/src/navigation.ts'),
       },
       {
-        find: '@timelinekit/core/controller/bookmark',
+        find: '@timemachinekit/core/controller/bookmark',
         replacement: fromRoot('./packages/core/src/controller/bookmark.ts'),
       },
       {
-        find: '@timelinekit/element/history',
+        find: '@timemachinekit/element/history',
         replacement: fromRoot('./packages/element/src/history.ts'),
       },
       {
-        find: '@timelinekit/core/controller/history',
+        find: '@timemachinekit/core/controller/history',
         replacement: fromRoot('./packages/core/src/controller/history.ts'),
       },
       {
-        find: '@timelinekit/core/controller/activity-summary',
+        find: '@timemachinekit/core/controller/activity-summary',
         replacement: fromRoot('./packages/core/src/controller/activity-summary.ts'),
       },
       {
-        find: '@timelinekit/core/controller',
+        find: '@timemachinekit/core/controller',
         replacement: fromRoot('./packages/core/src/controller/index.ts'),
       },
       {
-        find: '@timelinekit/core',
+        find: '@timemachinekit/core',
         replacement: fromRoot('./packages/core/src/index.ts'),
       },
       {
-        find: '@timelinekit/element',
+        find: '@timemachinekit/element',
         replacement: fromRoot('./packages/element/src/index.ts'),
       },
     ],

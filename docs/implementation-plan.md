@@ -29,8 +29,8 @@
 ## G0 の成果物
 
 - 独立 pnpm workspace。`packages/core`、`packages/element`、`apps/demo`、`examples/host`、`docs`。
-- `@timelinekit/core` と `@timelinekit/core/controller` の公開型、実行時定数、検証結果契約。
-- `@timelinekit/element` の埋め込み境界、DOM イベント detail、slot / part / CSS 変数。
+- `@timemachinekit/core` と `@timemachinekit/core/controller` の公開型、実行時定数、検証結果契約。
+- `@timemachinekit/element` の埋め込み境界、DOM イベント detail、slot / part / CSS 変数。
 - Draft 2020-12 の JSON Schema 3 種と、Ajv strict mode で検証する合成 fixture。
 - ADR-01〜ADR-06。
 - Node 組込 `node:sqlite` を選定した参照ホスト設計と DDL。
@@ -85,7 +85,7 @@ G0 の型は次の検査を書けるようにしてある。
 | 変更単位 | 内容 |
 |---|---|
 | 関数 API | `createTimeline(container, options)`。native `div` + open shadow root で動作し、custom element の登録を要求しない。接続後に初回 refresh を 1 回 |
-| Web Component | `<timeline-kit>`。`@timelinekit/element/define` の import だけで登録。通常 import は副作用なし。upgrade 前 property の引継ぎ、`configure()`、`setContext()`、`refresh()`、冪等な `destroy()` |
+| Web Component | `<timeline-kit>`。`@timemachinekit/element/define` の import だけで登録。通常 import は副作用なし。upgrade 前 property の引継ぎ、`configure()`、`setContext()`、`refresh()`、冪等な `destroy()` |
 | 標準表示 | コメントカード、変更行、活動行、日付グループ、正確な `<time datetime>`、`occurredAt` の別表示、内部メモの文字ラベル、制限行、未知 eventType の summary fallback、2,000 code point preview の展開 |
 | 状態表示 | loading / empty / filtered empty / stale / error / cursor 期限切れ / 保持上限 / 古い範囲 / latest 導線。polite status 1 つ、list の `aria-busy` |
 | フィルタ | 現在の保持範囲と選択中 filter から種別 option を再構築。`setFilter()` で一覧世代を更新 |

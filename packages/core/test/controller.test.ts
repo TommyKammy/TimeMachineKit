@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { LIMITS, type TimelineEntry } from '@timelinekit/core';
+import { LIMITS, type TimelineEntry } from '@timemachinekit/core';
 import {
   createTimelineController,
   TimelineSubmissionUnavailableError,
   type TimelineContext,
   type TimelineController,
   type TimelineControllerState,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import {
   ManualProvider,
   flush,

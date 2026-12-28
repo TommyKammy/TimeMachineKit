@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { resolveEntryUrl, type RevealResult, type TimelineNavigation } from '@timelinekit/core/controller';
+import { resolveEntryUrl, type RevealResult, type TimelineNavigation } from '@timemachinekit/core/controller';
 import { bindEntryHistory, createEntryUrl } from '../examples/host/src/entry-links.js';
 
 afterEach(() => vi.unstubAllGlobals());

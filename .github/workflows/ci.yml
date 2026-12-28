@@ -1,6 +1,6 @@
 name: CI
 
-# Gates for the TimelineKit workspace. Every job is independent and pins its own
+# Gates for the TimeMachineKit workspace. Every job is independent and pins its own
 # toolchain; see docs/ci.md for the rationale and the constraints each job enforces.
 on:
   push:
@@ -62,7 +62,7 @@ jobs:
         run: pnpm verify:consumers
 
   node22-consumers:
-    # @timelinekit/core and @timelinekit/element declare engines.node >=22.0.0
+    # @timemachinekit/core and @timemachinekit/element declare engines.node >=22.0.0
     # for host applications on Node 22 LTS. The workspace toolchain (and its
     # root engines) needs Node 24+, so dependencies are installed on the pinned
     # toolchain Node first and the consumer packages are then built, imported
@@ -95,7 +95,7 @@ jobs:
       - name: Build, import and test core and element on Node 22 LTS
         run: |
           node --version
-          pnpm --filter @timelinekit/core --filter @timelinekit/element run build
+          pnpm --filter @timemachinekit/core --filter @timemachinekit/element run build
           pnpm check:node22-consumers
           pnpm smoke
           pnpm exec vitest run packages/core packages/element
@@ -152,7 +152,7 @@ jobs:
     env:
       NOBITA_DIR: ${{ github.workspace }}/.ci/nobita
     steps:
-      - name: Checkout TimelineKit
+      - name: Checkout TimeMachineKit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -181,10 +181,10 @@ jobs:
           pnpm build
           pnpm -C "$NOBITA_DIR" --filter @nobita/core build
           pnpm -C "$NOBITA_DIR" --filter @nobita/element build
-          mkdir -p adapters/nobita/node_modules/@nobita adapters/nobita/node_modules/@timelinekit
+          mkdir -p adapters/nobita/node_modules/@nobita adapters/nobita/node_modules/@timemachinekit
           ln -s "$NOBITA_DIR/packages/core" adapters/nobita/node_modules/@nobita/core
           ln -s "$NOBITA_DIR/packages/element" adapters/nobita/node_modules/@nobita/element
-          ln -s "$GITHUB_WORKSPACE/packages/core" adapters/nobita/node_modules/@timelinekit/core
+          ln -s "$GITHUB_WORKSPACE/packages/core" adapters/nobita/node_modules/@timemachinekit/core
           pnpm exec tsc -p adapters/nobita/tsconfig.json
       - name: Install Playwright engines
         run: pnpm exec playwright install --with-deps chromium firefox webkit

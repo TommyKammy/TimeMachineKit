@@ -1,4 +1,4 @@
-# 互換性（TimelineKit v0.1 / T4）
+# 互換性（TimeMachineKit v0.6.0）
 
 この文書は、リポジトリで**実際に検証した engine と範囲**を記録します。検証していない engine を「対応済み」と表現しません。数値や engine version は実行時点のもので、将来の patch を保証するものではありません。
 
@@ -24,7 +24,7 @@ MIT適用前の最新ゲートの実tarballは両Node同一で core **69,485 B**
 
 ### 宣言しているが未検証の範囲
 
-- 利用側パッケージ `@timelinekit/core` / `@timelinekit/element` の `engines.node` は `>=22.0.0` です。CI の `node22-consumers` job が Node 22.23.0 で両パッケージの build、Node から import 可能な全 entry の読み込み、Node smoke、unit test を実行します（`@timelinekit/element/define` と描画はブラウザ専用）。
+- 利用側パッケージ `@timemachinekit/core` / `@timemachinekit/element` の `engines.node` は `>=22.0.0` です。CI の `node22-consumers` job が Node 22.23.0 で両パッケージの build、Node から import 可能な全 entry の読み込み、Node smoke、unit test を実行します（`@timemachinekit/element/define` と描画はブラウザ専用）。
 - workspace ルート（開発ツール・reference host）の `engines.node` は `>=24.0.0` です。全体gateを実行したのはNode v26.13.0 / v24.22.2です。他versionの成功は推定しません。
 - レビュー環境は Node 24.22.3 ですが、当方の Node 24 再実行は v24.22.2 で、24.22.3 の完全再実行ではありません。Node 25.x と 24 の全 patch も未検証です。
 - Firefox / WebKit は T2 / T3 browser suite と T4 統合 suite で確認した version です。T4 の tarball consumer は Chromium のみで再実行しました。
@@ -37,24 +37,24 @@ MIT適用前の最新ゲートの実tarballは両Node同一で core **69,485 B**
 
 | entry | Node / SSR | browser | DOM | 備考 |
 |---|---|---|---|---|
-| `@timelinekit/core` | 可 | 可 | 不要 | 純粋。fetch / DB / 実時刻 / 乱数 / DOM に依存しない |
-| `@timelinekit/core/controller` | 可 | 可 | 不要 | `AbortSignal` と Provider I/O を使う。暗黙の timer / clock を持たない |
-| `@timelinekit/element` | 対象外 | 可 | 必要 | shadow DOM、`customElements`（`/define` 使用時）、`document` を使う |
-| `@timelinekit/element/define` | 対象外 | 可 | 必要 | `<timeline-kit>` を 1 回だけ登録する副作用 entry |
-| `@timelinekit/element/locales/ja` | 可（静的データ） | 可 | 不要 | import 自体は副作用なし |
-| `@timelinekit/core/schema/*.json` | 可 | 可 | 不要 | JSON Schema 2020-12 |
+| `@timemachinekit/core` | 可 | 可 | 不要 | 純粋。fetch / DB / 実時刻 / 乱数 / DOM に依存しない |
+| `@timemachinekit/core/controller` | 可 | 可 | 不要 | `AbortSignal` と Provider I/O を使う。暗黙の timer / clock を持たない |
+| `@timemachinekit/element` | 対象外 | 可 | 必要 | shadow DOM、`customElements`（`/define` 使用時）、`document` を使う |
+| `@timemachinekit/element/define` | 対象外 | 可 | 必要 | `<timeline-kit>` を 1 回だけ登録する副作用 entry |
+| `@timemachinekit/element/locales/ja` | 可（静的データ） | 可 | 不要 | import 自体は副作用なし |
+| `@timemachinekit/core/schema/*.json` | 可 | 可 | 不要 | JSON Schema 2020-12 |
 
 ### SSR の保証範囲
 
 SSR で保証するのは **`core` と `controller` だけ**です。これらは Node で import・実行でき、DOM を要求しません。
 
-`element` のサーバー描画は対象外です。`@timelinekit/element` は browser entry であり、Node での import を契約として保証していません。`@timelinekit/element/define` は `customElements` が無い環境で何もしない guard を持ちますが、それは SSR 描画の保証ではありません。`createTimeline` / `<timeline-kit>` は `document`・shadow DOM・custom element の実行環境を必要とします。
+`element` のサーバー描画は対象外です。`@timemachinekit/element` は browser entry であり、Node での import を契約として保証していません。`@timemachinekit/element/define` は `customElements` が無い環境で何もしない guard を持ちますが、それは SSR 描画の保証ではありません。`createTimeline` / `<timeline-kit>` は `document`・shadow DOM・custom element の実行環境を必要とします。
 
 ### モジュール形式
 
 - ESM のみです。`package.json` は `"type": "module"`、`exports` は `types` と `import` を持ちます。`require` condition、CJS、UMD は提供しません。
 - TypeScript は `module: "NodeNext"` / `moduleResolution: "NodeNext"` で検証しています。bundler 側は `moduleResolution: "Bundler"` でも解決できる構成です（Vite 8.4.0 で検証）。
-- `@timelinekit/element` は `sideEffects` に `./dist/define.js` だけを宣言しています。通常 entry の import は副作用なしです。
+- `@timemachinekit/element` は `sideEffects` に `./dist/define.js` だけを宣言しています。通常 entry の import は副作用なしです。
 
 ## 3. browser 機能の前提
 
@@ -85,7 +85,7 @@ SSR で保証するのは **`core` と `controller` だけ**です。これら�
 - Provider request の `scope` / `filter` / `body` は read-only 型になります。`signal` は生きた `AbortSignal` であり、deep-freeze / deep-readonly の対象ではありません。
 - `onSubmissionDetached` の `SubmissionDetachedInfo.scope`、`onOpenEntry`、DOM event detail、renderer entry など SDK 生成の callback DTO も `ReadonlyScope` / `ReadonlyTimelineEntry` を使います。callback の外側 property の `readonly` は維持します。
 - `JsonValue` 注釈後の in-place 変更、非分配 factory、`Readonly*` への移行方法は [C4 migration note](migrations/C4-output-readonly.md) を参照してください。
-- 配布物は `private: true` / `MIT` で、npm namespace の確保・publish は行っていません。source の公開先はユーザー承認済みの [GitHub public repository](https://github.com/TommyKammy/TimelineKit) です。registry からの install はこの版では想定していません。現状は [github-publication.md](github-publication.md) を参照してください。
+- 配布物は `private: true` / `MIT` で、npm namespace の確保・publish は行っていません。source の公開先はユーザー承認済みの [GitHub public repository](https://github.com/TommyKammy/TimelineKit) です。registry からの install はこの版では想定していません。現行の導入方法は [配布ガイド](distribution-guide.md) を参照してください。
 
 ## 5. 再現コマンド
 

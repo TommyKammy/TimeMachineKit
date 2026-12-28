@@ -11,7 +11,7 @@ import {
   SUBMISSION_PROJECTIONS,
   SUBMISSION_STATUSES,
   VALIDATION_ISSUE_CODES,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   CONTROLLER_CONTRACT_VIOLATIONS,
   CONTROLLER_UNSUPPORTED_CODES,
@@ -19,14 +19,14 @@ import {
   SUBMISSION_PHASES,
   TERMINAL_SUBMISSION_PHASES,
   TIMELINE_LOAD_PHASES,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import {
   TIMELINE_CSS_VARIABLES,
   TIMELINE_DOM_EVENTS,
   TIMELINE_PARTS,
   TIMELINE_SLOTS,
   TIMELINE_THEMES,
-} from '@timelinekit/element';
+} from '@timemachinekit/element';
 
 const publicArrays: ReadonlyArray<readonly [string, readonly string[]]> = [
   ['AUDIENCES', AUDIENCES],

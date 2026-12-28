@@ -1,4 +1,4 @@
-import type { EntryTarget, RevealOptions, RevealResult, TimelineNavigation } from '@timelinekit/core/controller';
+import type { EntryTarget, RevealOptions, RevealResult, TimelineNavigation } from '@timemachinekit/core/controller';
 
 // The host has already selected and authorized the subject identified by the pathname.
 // Never inherit a bootstrap query, fragment or credentials.

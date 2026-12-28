@@ -1,9 +1,9 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import type { TimelineKitElement } from '@timelinekit/element';
-import type { mountActivitySummary } from '@timelinekit/element/history';
-import type { TimelineProvider } from '@timelinekit/core/controller';
-import { readActivitySummary } from '@timelinekit/core/controller/activity-summary';
-import { historyFeatures, type HistoryProvider } from '@timelinekit/core/controller/history';
+import type { TimelineKitElement } from '@timemachinekit/element';
+import type { mountActivitySummary } from '@timemachinekit/element/history';
+import type { TimelineProvider } from '@timemachinekit/core/controller';
+import { readActivitySummary } from '@timemachinekit/core/controller/activity-summary';
+import { historyFeatures, type HistoryProvider } from '@timemachinekit/core/controller/history';
 
 describe('opt-in history capabilities', () => {
   it('accepts a custom element bridge without exposing controller mutations', () => {

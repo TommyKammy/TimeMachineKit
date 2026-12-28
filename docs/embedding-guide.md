@@ -2,14 +2,14 @@
 
 対象は `<timeline-kit>` または `createTimeline` を使い、ホストが「コメントのみ」「すべての活動」を切り替える画面です。Prood では、集計から最初の活動に移動した直後にホストが辞書を差し替え、フォーカスのある行が DOM から外れました。**移動の成功と、ホストの描画完了後のフォーカスを別々に確認します。**
 
-[動作例](../examples/task-pane/discussion-mode.ts) は v0.5.0の任意入口 `@timelinekit/element/navigation` を使います。公開済みの v0.4.0 を使用中の場合は [v0.4 向けの例](https://github.com/TommyKammy/TimelineKit/blob/9a6eba03233a1b532bac6743fc06dd319ab36b32/examples/task-pane/discussion-mode.ts) を参照してください。従来のホスト側のフォーカス復元は共通ヘルパーと二重に実行しないでください。
+[動作例](../examples/task-pane/discussion-mode.ts) は v0.5.0の任意入口 `@timemachinekit/element/navigation` を使います。公開済みの v0.4.0 を使用中の場合は [v0.4 向けの例](https://github.com/TommyKammy/TimelineKit/blob/9a6eba03233a1b532bac6743fc06dd319ab36b32/examples/task-pane/discussion-mode.ts) を参照してください。従来のホスト側のフォーカス復元は共通ヘルパーと二重に実行しないでください。
 
 ## 複数の操作で移動元を共有する
 
 開いたパネルごとに作り直すと、最初の表示モードを失います。接続済みのビューごとに `bindHostNavigation` を1回呼び、検索、集計、しおり、後続取得、復帰で同じ戻り値を使用します。必要なホストだけがこの入口を読み込みます。
 
 ```ts
-import { bindHostNavigation } from '@timelinekit/element/navigation';
+import { bindHostNavigation } from '@timemachinekit/element/navigation';
 
 // view は初期化済みの TimelineInstance または TimelineKitElement。
 const connection = new AbortController();
@@ -58,8 +58,8 @@ v0.5 M3-1 以降の標準 UI は、「最新を表示」を押したときだけ
 v0.5.0の任意機能です。[参照アプリ](../apps/integration/main.ts) は `?bookmarks=1` の場合だけ有効にします。専用の JS は「しおり」またはコメントの「ここにしおり」の初回操作で読み込みます。保存先の読取は再開、保存、解除を実行するまで行いません。ホストが機能を明示的に提供し、v1 で `listAround` が利用可能な場合に有効化してください。
 
 ```ts
-import { bookmarkFeatures } from '@timelinekit/core/controller/bookmark';
-import { mountBookmarkControls } from '@timelinekit/element/bookmark';
+import { bookmarkFeatures } from '@timemachinekit/core/controller/bookmark';
+import { mountBookmarkControls } from '@timemachinekit/element/bookmark';
 
 const features = bookmarkFeatures(provider, store, canChangePersonalSettings);
 if (features.resume) {
@@ -91,7 +91,7 @@ if (features.resume) {
 ## 「最近の変更」から移動して戻る
 
 1. ホストで初期の表示設定と絞り込みを揃えます。例では「コメントのみ」のときに `data-comments-only` を付け、`filter = { eventTypes: ['comment.created'] }` を指定します。この属性はホストが管理します。
-2. 認証済みの Provider で `historyFeatures(provider, pageSize).summary` を確認します。利用者がボタンを押した時点で初めて `@timelinekit/element/history` を読み込みます。読込後に接続、コントローラー、アクセス世代が同じことを確認します。
+2. 認証済みの Provider で `historyFeatures(provider, pageSize).summary` を確認します。利用者がボタンを押した時点で初めて `@timemachinekit/element/history` を読み込みます。読込後に接続、コントローラー、アクセス世代が同じことを確認します。
 3. 集計からの移動は、パネルから受け取った `revalidate`、`clearFilter`、`signal` をそのまま `revealEntry` に渡します。表示済みの行でも再認可が必要です。成功時だけ最初の移動元モードを記録し、すべての活動に切り替えます。ここで `filter` を再設定すると追加の取得が走るため、絞り込みは SDK に任せます。
 4. 「元の表示に戻る」では `await navigation.restorePosition()` を呼びます。`bindHostNavigation` が元の絞り込みと行位置を復元し、モードが異なるときだけ `applyMode` を呼びます。`controls`、`dictionary`、表示属性の変更はこの中で完了させます。結果が `shown` または復帰元の消失を示す `unavailable` なら、`await` の直後に復帰ボタンを隠せます。
 
@@ -120,7 +120,7 @@ async function openSummary() {
   if (!handle || signal.aborted) return;
   const state = handle.getState();
   if (state.phase !== 'ready' || !state.accessVersion) return;
-  const { mountActivitySummary } = await import('@timelinekit/element/history');
+  const { mountActivitySummary } = await import('@timemachinekit/element/history');
   if (signal.aborted || timeline.submissionController !== handle ||
       handle.getState().generations.access !== state.generations.access) return;
 
@@ -176,7 +176,7 @@ async function openSummary() {
 - 各段階で 1 件ずつ投稿し、過去の投稿が重複・消失していないこと、閲覧者の投稿・編集が拒否されることを確認します。
 - 再適用後は集計から最初の履歴を開き、「この後の履歴」を取得して元の表示に戻ります。旧 Provider では未対応の操作を表示しません。
 
-## TimelineKit での再現
+## TimeMachineKit での再現
 
 ```sh
 pnpm exec playwright test task-pane.spec.ts entry-actions.spec.ts composer.spec.ts history.spec.ts

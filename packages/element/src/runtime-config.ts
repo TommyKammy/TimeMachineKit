@@ -6,13 +6,13 @@
  * complete options of `createTimeline`.
  */
 
-import type { Scope, TimelineFilter } from '@timelinekit/core';
+import type { Scope, TimelineFilter } from '@timemachinekit/core';
 import type {
   TimelineContext,
   TimelineProvider,
   TimelineSubmissionScheduler,
   CreateEntryUrl,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   EntryRendererRegistry,
   TimelineDictionary,

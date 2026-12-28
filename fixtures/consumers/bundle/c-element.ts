@@ -7,18 +7,18 @@
  * the measured runtime. No Nobita/Draflow code, no demo, no type-only shortcut.
  */
 
-import '@timelinekit/element/define';
-import { TIMELINE_ELEMENT_TAG, createTimeline } from '@timelinekit/element';
-import { ja } from '@timelinekit/element/locales/ja';
+import '@timemachinekit/element/define';
+import { TIMELINE_ELEMENT_TAG, createTimeline } from '@timemachinekit/element';
+import { ja } from '@timemachinekit/element/locales/ja';
 import type {
   Capabilities,
   Scope,
   SubmissionStatus,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
-import type { TimelineProvider } from '@timelinekit/core/controller';
-import type { TimelineKitElement } from '@timelinekit/element';
+} from '@timemachinekit/core';
+import type { TimelineProvider } from '@timemachinekit/core/controller';
+import type { TimelineKitElement } from '@timemachinekit/element';
 
 const scope: Scope = {
   tenantId: 'tenant_bundle',

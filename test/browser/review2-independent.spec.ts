@@ -19,8 +19,8 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 
-import type { Scope } from '@timelinekit/core';
-import type { TimelineInstance } from '@timelinekit/element';
+import type { Scope } from '@timemachinekit/core';
+import type { TimelineInstance } from '@timemachinekit/element';
 
 type Review2Window = {
   __review2?: {

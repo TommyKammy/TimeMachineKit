@@ -14,7 +14,7 @@ import {
   validateSubmissionStatus,
   validateTimelineEntry,
   validateTimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   Capabilities,
   PlainBody,
@@ -23,21 +23,21 @@ import type {
   SubmissionStatus,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
-import { validateV2Error } from '@timelinekit/core/v2';
-import { bookmarkFeatures, type BookmarkStore } from '@timelinekit/core/controller/bookmark';
-import type { V2Error } from '@timelinekit/core/v2';
-import { normalizeSearchQuery, matchSearchText } from '@timelinekit/core/v2/search';
-import { validateMarkReadCommand } from '@timelinekit/core/v2/conversation';
+} from '@timemachinekit/core';
+import { validateV2Error } from '@timemachinekit/core/v2';
+import { bookmarkFeatures, type BookmarkStore } from '@timemachinekit/core/controller/bookmark';
+import type { V2Error } from '@timemachinekit/core/v2';
+import { normalizeSearchQuery, matchSearchText } from '@timemachinekit/core/v2/search';
+import { validateMarkReadCommand } from '@timemachinekit/core/v2/conversation';
 import {
   TERMINAL_SUBMISSION_PHASES,
   createTimelineController,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   TimelineControllerState,
   TimelineListRequest,
   TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 /** Packed controller state exposes readonly entries and nested DTOs. */
 export function consumerRejectsReadonlyControllerState(

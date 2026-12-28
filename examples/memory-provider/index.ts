@@ -25,11 +25,11 @@ import {
   type Capabilities,
   type TimelineEntry,
   type TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   TimelineListRequest,
   TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 export type MemoryTimelineProviderOptions = {
   /** Newest-first entries. They must already be authorized projections. */

@@ -1,6 +1,6 @@
 import { createElement } from "./dom.js";
-import { normalizeRichData, type RichInline, type RichMark } from "@timelinekit/core/v2/rich";
-import type { AnnotatedBody, Mention } from "@timelinekit/core/v2/attachments";
+import { normalizeRichData, type RichInline, type RichMark } from "@timemachinekit/core/v2/rich";
+import type { AnnotatedBody, Mention } from "@timemachinekit/core/v2/attachments";
 import { mentionRuns } from "./mention-runs.js";
 
 /** Only callers that validated the AST and mention ranges can enter this renderer. */

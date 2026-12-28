@@ -1,7 +1,7 @@
-import { accessErrorCode, type TimelineNavigation } from '@timelinekit/core/controller';
+import { accessErrorCode, type TimelineNavigation } from '@timemachinekit/core/controller';
 import { readBookmark, type BookmarkChange, type BookmarkSnapshot, type BookmarkStore,
-  type BookmarkTarget } from '@timelinekit/core/controller/bookmark';
-import type { ReadonlyScope, ReadonlyTimelineEntry } from '@timelinekit/core';
+  type BookmarkTarget } from '@timemachinekit/core/controller/bookmark';
+import type { ReadonlyScope, ReadonlyTimelineEntry } from '@timemachinekit/core';
 import type { TimelineEntryAction } from './contract.js';
 
 /** Compose with the host's existing entryActions. Only call this for viewers

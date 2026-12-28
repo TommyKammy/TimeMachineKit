@@ -10,8 +10,8 @@ import {
   createTextPreview,
   toEntryDisplayView,
   validateTimelineEntry,
-} from '@timelinekit/core';
-import type { TimelineEntry } from '@timelinekit/core';
+} from '@timemachinekit/core';
+import type { TimelineEntry } from '@timemachinekit/core';
 
 const entry: TimelineEntry = {
   schemaVersion: 1,

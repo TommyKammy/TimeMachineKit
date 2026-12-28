@@ -1,6 +1,8 @@
 # 配布ガイド（T4 / P01–P03）
 
-[GitHub Release v0.5.1](https://github.com/TommyKammy/TimelineKit/releases/tag/v0.5.1) の配布物、または同じソースから作ったローカルtarballを使います。core と element は両方とも `0.5.1` に揃えてください。全パッケージは MIT ライセンスで `private: true` を維持し、npm には公開していません。[移行手順と変更点](release-notes-v0.5.1.md)も参照してください。
+**注意**　npm の `@timelinekit/core` は別製品です。v0.5.1 は [GitHub Releases](https://github.com/TommyKammy/TimelineKit/releases/tag/v0.5.1) のファイルを使い、`pnpm.overrides` で `@timelinekit/core` を同じ版のローカル tarball に固定してください。
+
+以下は開発版 v0.6.0 の手順です。3パッケージは MIT、private のままです。[旧版からの移行](migrations/v0.6.0.md)も参照してください。
 
 公開契約の一覧は [contracts.md](contracts.md)、受入の追跡は [acceptance-tracking.md](acceptance-tracking.md)、サイズ実測は [bundle measurements](measurements/bundle.md) を参照してください。
 
@@ -12,35 +14,27 @@
 
 | パッケージ | 公開 entry | 内容 |
 |---|---|---|
-| `@timelinekit/core` | `.` | DTO 型、`LIMITS`、enum 定数、validator、表示変換 |
-| `@timelinekit/core` | `./controller/bookmark` | しおりの保存契約・対応判定・応答検証 |
-| `@timelinekit/core` | `./controller/history`、`./controller/activity-summary` | 後続履歴・期間集計の対応判定と結果検証 |
-| `@timelinekit/core` | `./controller` | Provider 契約、headless Controller、投稿状態機械 |
-| `@timelinekit/core` | `./schema/*.json` | Entry / Page / SubmissionStatus および v2 の JSON Schema 2020-12 |
-| `@timelinekit/core` | `./v2`、`./v2/{rich,attachments,edits,sync,search,conversation}` | 会話、検索、同期などの契約と検証 |
-| `@timelinekit/nobita-adapter` | `.`、`./attachments`、`./edits`、`./sync`、`./search`、`./conversation`、`./viewer` | 任意のリッチ編集と閲覧、遅延読込 |
-| `@timelinekit/element` | `./navigation` | 表示モードとフォーカスの復元 |
-| `@timelinekit/element` | `./bookmark` | しおりの保存・再開・解除 |
-| `@timelinekit/element` | `./history` | 「最近の変更」の期間選択・集計表示・原文への移動 |
-| `@timelinekit/element` | `.` | `createTimeline`、`<timeline-kit>` の型、標準表示、plain composer |
-| `@timelinekit/element` | `./define` | `<timeline-kit>` の明示登録（副作用はこの entry だけ） |
-| `@timelinekit/element` | `./locales/ja` | 日本語辞書 `ja`（静的データ） |
+| `@timemachinekit/core` | `.` | DTO 型、`LIMITS`、enum 定数、validator、表示変換 |
+| `@timemachinekit/core` | `./controller/bookmark` | しおりの保存契約・対応判定・応答検証 |
+| `@timemachinekit/core` | `./controller/history`、`./controller/activity-summary` | 後続履歴・期間集計の対応判定と結果検証 |
+| `@timemachinekit/core` | `./controller` | Provider 契約、headless Controller、投稿状態機械 |
+| `@timemachinekit/core` | `./schema/*.json` | Entry / Page / SubmissionStatus および v2 の JSON Schema 2020-12 |
+| `@timemachinekit/core` | `./v2`、`./v2/{rich,attachments,edits,sync,search,conversation}` | 会話、検索、同期などの契約と検証 |
+| `@timemachinekit/nobita-adapter` | `.`、`./attachments`、`./edits`、`./sync`、`./search`、`./conversation`、`./viewer` | 任意のリッチ編集と閲覧、遅延読込 |
+| `@timemachinekit/element` | `./navigation` | 表示モードとフォーカスの復元 |
+| `@timemachinekit/element` | `./bookmark` | しおりの保存・再開・解除 |
+| `@timemachinekit/element` | `./history` | 「最近の変更」の期間選択・集計表示・原文への移動 |
+| `@timemachinekit/element` | `.` | `createTimeline`、`<timeline-kit>` の型、標準表示、plain composer |
+| `@timemachinekit/element` | `./define` | `<timeline-kit>` の明示登録（副作用はこの entry だけ） |
+| `@timemachinekit/element` | `./locales/ja` | 日本語辞書 `ja`（静的データ） |
 
 `package.json` の `exports` に列挙した entry だけが公開契約です。`dist` 内部の深い import、`src`、`fixtures`、`test` は利用できません。ESM のみで、型宣言（`.d.ts`）を併置します。CJS / UMD は提供しません。
 
-### v0.5.1 の配布物
-
-| パッケージ | tarball | サイズ |
-|---|---|---:|
-| `@timelinekit/core` | `timelinekit-core-0.5.1.tgz` | 143,312 B |
-| `@timelinekit/element` | `timelinekit-element-0.5.1.tgz` | 101,391 B |
-| `@timelinekit/nobita-adapter`（任意） | `timelinekit-nobita-adapter-0.5.1.tgz` | 96,225 B |
-
-公式 Node.js 26.13.0 と pnpm 10.34.9 で作成しました。3ファイルと `SHA256SUMS` を同じディレクトリに置き、`shasum -a 256 -c SHA256SUMS` を実行します。個別に取得する場合も[固定値](measurements/v0.5.1.sha256) と照合してください。
+### v0.6.0 のローカル配布物
 
 - `dist` には `.js`、`.d.ts`、`.js.map`、`.d.ts.map` が含まれます。source map は `sourcesContent` を持たず、元ソース本文を同梱しません。
 - `files` は core が `["dist", "schema"]`、element が `["dist"]` です。
-- `workspace:*` は pack 時に実バージョンへ変換されます。element tarball の `dependencies` は `"@timelinekit/core": "0.5.1"` です。
+- `workspace:*` は pack 時に実バージョンへ変換されます。element tarball の `dependencies` は `"@timemachinekit/core": "0.6.0"` です。
 - `private: true`、`license: "MIT"`、`publishConfig` なし、`publish` script なしを検証します。npm への publish は行いません。
 - MIT適用後の実tarballは各package直下の `LICENSE` を同梱し、root本文とのbyte一致を両Nodeで確認済みです。`files` whitelistは変更していません。
 - 標準 CSS は独立した `.css` asset ではなく、`TIMELINE_CSS` という JavaScript 文字列として同梱されます。外部 font / image / icon font / CDN URL はありません。
@@ -81,12 +75,12 @@ consumer の `package.json`:
   "private": true,
   "type": "module",
   "dependencies": {
-    "@timelinekit/core": "file:./vendor/timelinekit-core-0.5.1.tgz",
-    "@timelinekit/element": "file:./vendor/timelinekit-element-0.5.1.tgz"
+    "@timemachinekit/core": "file:./vendor/timemachinekit-core-0.6.0.tgz",
+    "@timemachinekit/element": "file:./vendor/timemachinekit-element-0.6.0.tgz"
   },
   "pnpm": {
     "overrides": {
-      "@timelinekit/core": "file:./vendor/timelinekit-core-0.5.1.tgz"
+      "@timemachinekit/core": "file:./vendor/timemachinekit-core-0.6.0.tgz"
     }
   }
 }
@@ -97,7 +91,7 @@ cd /tmp/tk-consumer
 pnpm install --ignore-scripts --offline
 ```
 
-`pnpm.overrides` は**ローカル tarball からの導入用**です。element tarball は `@timelinekit/core` を `0.5.1` として宣言しますが、どちらも未公開のため registry から解決できません。そのため、element が使う core を同じローカル core tarball へ向けます。両パッケージを同時に公開する通常の registry 導入では、この override は不要です。override は core の公開契約を変えず、consumer の依存解決だけをローカルに向けます。
+`pnpm.overrides` で element の依存先 `@timemachinekit/core` (0.6.0) を同じローカルファイルに固定します。
 
 ### P01: Node（DOM 不要）
 
@@ -106,8 +100,8 @@ import {
   createTextPreview,
   toEntryDisplayView,
   validateTimelineEntry,
-} from '@timelinekit/core';
-import { createTimelineController } from '@timelinekit/core/controller';
+} from '@timemachinekit/core';
+import { createTimelineController } from '@timemachinekit/core/controller';
 
 const validated = validateTimelineEntry(entryJson);
 if (!validated.ok) throw new Error('invalid entry');
@@ -122,14 +116,14 @@ const controller = createTimelineController({
 await controller.refresh();
 ```
 
-`@timelinekit/core` と `@timelinekit/core/controller` は `window` / `document` を必要としません。`createTimelineController` は構築時に I/O せず、明示的な `refresh()` で取得します。投稿を使う Provider は `submitComment` と `getSubmissionStatus` の両方を実装します。
+`@timemachinekit/core` と `@timemachinekit/core/controller` は `window` / `document` を必要としません。`createTimelineController` は構築時に I/O せず、明示的な `refresh()` で取得します。投稿を使う Provider は `submitComment` と `getSubmissionStatus` の両方を実装します。
 
 ### P03: browser（element / define / composer）
 
 ```ts
 // 通常 import は登録副作用なし
-import { createTimeline } from '@timelinekit/element';
-import { ja } from '@timelinekit/element/locales/ja';
+import { createTimeline } from '@timemachinekit/element';
+import { ja } from '@timemachinekit/element/locales/ja';
 
 const timeline = createTimeline(hostContainer, {
   provider: commentingProvider,
@@ -143,7 +137,7 @@ const timeline = createTimeline(hostContainer, {
 
 ```ts
 // Custom Element を明示登録する場合だけ /define を import
-import '@timelinekit/element/define';
+import '@timemachinekit/element/define';
 
 const element = document.createElement('timeline-kit');
 element.provider = commentingProvider;
@@ -153,7 +147,7 @@ element.dictionary = ja;
 document.body.append(element);
 ```
 
-- `@timelinekit/element` の import だけでは `customElements.define` は呼ばれません。登録は `@timelinekit/element/define` だけです。
+- `@timemachinekit/element` の import だけでは `customElements.define` は呼ばれません。登録は `@timemachinekit/element/define` だけです。
 - 標準 composer は Provider が `submitComment` / `getSubmissionStatus` の両方を持ち、`capabilities` が投稿可能で、`readonly` でないときだけ表示されます。
 - composer は native `<textarea>` と button だけで、Enter は改行です。IME composition 中に送信しません。
 - 日本語表示は `dictionary: ja` を明示した場合だけです。`locale: 'ja-JP'` は日時整形だけを変えます。

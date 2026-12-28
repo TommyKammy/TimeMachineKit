@@ -30,7 +30,7 @@ import type {
   SubmissionStatus,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   createTimelineController,
   type GetSubmissionStatusRequest,
@@ -44,7 +44,7 @@ import {
   type TimelineProvider,
   type TimelineProviderError,
   type TimelineSubmissionScheduler,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 /* ------------------------------------------------------------------ */
 /* Fixtures                                                            */

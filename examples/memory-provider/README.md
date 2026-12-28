@@ -5,7 +5,7 @@ A read-only `TimelineProvider` backed by an in-process array. It is intended for
 From the repository root:
 
 ```ts
-import { createTimelineController } from '@timelinekit/core/controller';
+import { createTimelineController } from '@timemachinekit/core/controller';
 import { createMemoryTimelineProvider } from './examples/memory-provider/index.ts';
 
 const provider = createMemoryTimelineProvider({

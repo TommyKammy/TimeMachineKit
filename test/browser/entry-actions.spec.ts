@@ -4,7 +4,7 @@ import { deepActiveText, openFixture, waitForLoadedEntries } from './support/set
 
 /**
  * Issue #5: host entry actions (for example Edit / Delete on own comments)
- * rendered by TimelineKit inside its shadow root, next to the standard body.
+ * rendered by TimeMachineKit inside its shadow root, next to the standard body.
  *
  * Issue #6: the optional --timeline-surface / --timeline-on-accent /
  * --timeline-control-border custom properties.

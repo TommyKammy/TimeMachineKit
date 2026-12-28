@@ -13,51 +13,51 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: '@timelinekit/element/bookmark',
+        find: '@timemachinekit/element/bookmark',
         replacement: `${root}/packages/element/src/bookmark.ts`,
       },
       {
-        find: '@timelinekit/element/navigation',
+        find: '@timemachinekit/element/navigation',
         replacement: `${root}/packages/element/src/navigation.ts`,
       },
       {
-        find: '@timelinekit/core/controller/bookmark',
+        find: '@timemachinekit/core/controller/bookmark',
         replacement: `${root}/packages/core/src/controller/bookmark.ts`,
       },
       {
-        find: '@timelinekit/core/controller/history',
+        find: '@timemachinekit/core/controller/history',
         replacement: `${root}/packages/core/src/controller/history.ts`,
       },
       {
-        find: '@timelinekit/core/controller/activity-summary',
+        find: '@timemachinekit/core/controller/activity-summary',
         replacement: `${root}/packages/core/src/controller/activity-summary.ts`,
       },
       {
-        find: '@timelinekit/element/history',
+        find: '@timemachinekit/element/history',
         replacement: `${root}/packages/element/src/history.ts`,
       },
       {
-        find: '@timelinekit/core/controller',
+        find: '@timemachinekit/core/controller',
         replacement: `${root}/packages/core/src/controller/index.ts`,
       },
       {
-        find: '@timelinekit/core/v2/search',
+        find: '@timemachinekit/core/v2/search',
         replacement: `${root}/packages/core/src/v2/search/index.ts`,
       },
       {
-        find: '@timelinekit/core',
+        find: '@timemachinekit/core',
         replacement: `${root}/packages/core/src/index.ts`,
       },
       {
-        find: '@timelinekit/element/locales/ja',
+        find: '@timemachinekit/element/locales/ja',
         replacement: `${root}/packages/element/src/locales/ja.ts`,
       },
       {
-        find: '@timelinekit/element/define',
+        find: '@timemachinekit/element/define',
         replacement: `${root}/packages/element/src/define.ts`,
       },
       {
-        find: '@timelinekit/element',
+        find: '@timemachinekit/element',
         replacement: `${root}/packages/element/src/index.ts`,
       },
     ],

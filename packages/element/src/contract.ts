@@ -1,5 +1,5 @@
 /**
- * Public presentation contract for `@timelinekit/element`.
+ * Public presentation contract for `@timemachinekit/element`.
  *
  * These constants and types are the stable embedding surface fixed at G0 and
  * implemented from T2 onward. The package entry re-exports this module; the
@@ -14,7 +14,7 @@ import type {
   ReadonlyScope,
   ReadonlyTimelineEntry,
   TimelineFilter,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   ProviderErrorCode,
   SubmissionDetachedInfo,
@@ -26,7 +26,7 @@ import type {
   TimelineProvider,
   TimelineSubmissionScheduler,
   CreateEntryUrl,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 export const TIMELINE_ELEMENT_TAG = 'timeline-kit' as const;
 
@@ -152,7 +152,7 @@ export type EntryRendererContext = {
 /**
  * One host action button on an entry row.
  *
- * TimelineKit creates and styles the native `<button>` itself inside its
+ * TimeMachineKit creates and styles the native `<button>` itself inside its
  * shadow root, so the control follows the timeline theme, focus ring, touch
  * target, and forced-colors rules without host CSS, inline styles, or a
  * `<style>` element (strict CSP safe). The label is text, never HTML.
@@ -193,7 +193,7 @@ export type TimelineEntryActionContext = {
 /**
  * Returns the host actions for one authorized entry, or nothing.
  *
- * TimelineKit calls the resolver only for `contentState: 'visible'` entries
+ * TimeMachineKit calls the resolver only for `contentState: 'visible'` entries
  * and never while the timeline is `readonly`; deleted and redacted rows and
  * readonly timelines therefore never show mutating controls. Authorization
  * stays with the host: return an action only when the current viewer may
@@ -384,7 +384,7 @@ export type TimelineKitElement = HTMLElement & TimelineNavigation & NewerNavigat
  *
  * `element` is the native `div` the timeline rendered into. The function API
  * never registers `timeline-kit`; hosts that want the custom element import
- * `@timelinekit/element/define` explicitly.
+ * `@timemachinekit/element/define` explicitly.
  */
 export type TimelineInstance = TimelineNavigation & NewerNavigation & {
   /** Forget the return point and cancel navigation when the host starts a new sequence. */
@@ -412,4 +412,4 @@ declare global {
   }
 }
 
-export type { EntryTarget, RevealOptions, RevealResult, TimelineNavigation } from '@timelinekit/core/controller';
+export type { EntryTarget, RevealOptions, RevealResult, TimelineNavigation } from '@timemachinekit/core/controller';

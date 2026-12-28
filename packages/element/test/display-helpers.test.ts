@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TimelineControllerState } from '@timelinekit/core/controller';
+import type { TimelineControllerState } from '@timemachinekit/core/controller';
 import {
   dayKey,
   formatDayLabel,

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { TimelineProvider } from '@timelinekit/core/controller';
-import { bookmarkFeatures, readBookmark } from '@timelinekit/core/controller/bookmark';
-import { bookmarkAction } from '@timelinekit/element/bookmark';
-import { validateTimelinePage } from '@timelinekit/core';
+import type { TimelineProvider } from '@timemachinekit/core/controller';
+import { bookmarkFeatures, readBookmark } from '@timemachinekit/core/controller/bookmark';
+import { bookmarkAction } from '@timemachinekit/element/bookmark';
+import { validateTimelinePage } from '@timemachinekit/core';
 import { readFileSync } from 'node:fs';
 
 describe('optional bookmark contracts', () => {

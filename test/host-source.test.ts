@@ -52,7 +52,7 @@ describe('reference host: source and launch boundaries', () => {
         if (specifier.startsWith('./') || specifier.startsWith('../')) {
           continue;
         }
-        if (specifier.startsWith('@timelinekit/')) {
+        if (specifier.startsWith('@timemachinekit/')) {
           expect(
             /^import\s+type\s/u.test(statement),
             `${file}: SDK import must be type-only: ${specifier}`,
@@ -79,7 +79,7 @@ describe('reference host: source and launch boundaries', () => {
         }
         continue;
       }
-      if (specifier.startsWith('@timelinekit/')) {
+      if (specifier.startsWith('@timemachinekit/')) {
         expect(
           /^import\s+type\s/u.test(statement),
           `http-provider.ts: SDK import must be type-only: ${specifier}`,

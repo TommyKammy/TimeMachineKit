@@ -3,7 +3,7 @@
  * Post-build package boundary check (G0/T1/T2).
  *
  * Verifies that every public export target exists, ships a declaration file,
- * and that no package declares an external runtime dependency. `@timelinekit/core`
+ * and that no package declares an external runtime dependency. `@timemachinekit/core`
  * is imported in Node and its frozen constants are checked. The browser-only
  * element entry is checked statically here and exercised by `pnpm test:browser`.
  */
@@ -20,11 +20,21 @@ const rootPackageJson = JSON.parse(
   readFileSync(path.join(root, 'package.json'), 'utf8'),
 );
 assert.equal(rootPackageJson.license, 'MIT', 'root package: license must be MIT');
+// The optional adapter is outside the workspace. Check its metadata even
+// when the Nobita checkout required for a full packed test is unavailable.
+const adapter = JSON.parse(readFileSync(path.join(root, 'adapters/nobita/package.json'), 'utf8'));
+assert.equal(adapter.name, '@timemachinekit/nobita-adapter');
+assert.equal(adapter.version, rootPackageJson.version);
+assert.equal(adapter.peerDependencies['@timemachinekit/core'], rootPackageJson.version);
+for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
+  assert.doesNotMatch(JSON.stringify(adapter[field] ?? {}), /@timelinekit\//, `adapter: ${field}`);
+}
+
 const rootLicense = readFileSync(path.join(root, 'LICENSE'));
 assert.ok(rootLicense.length > 0, 'root LICENSE must not be empty');
 
 const EXPECTED_RUNTIME_EXPORTS = {
-  '@timelinekit/core': {
+  '@timemachinekit/core': {
     '.': [
       'ACTOR_KINDS',
       'AUDIENCES',
@@ -140,7 +150,7 @@ const EXPECTED_RUNTIME_EXPORTS = {
       'visibleConversation',
     ],
   },
-  '@timelinekit/element': {
+  '@timemachinekit/element': {
     '.': [
       'TIMELINE_CSS_VARIABLES',
       'TIMELINE_DOM_EVENTS',
@@ -159,11 +169,11 @@ const EXPECTED_RUNTIME_EXPORTS = {
 };
 
 /**
- * `@timelinekit/element` is a browser entry. Node import is not part of its
+ * `@timemachinekit/element` is a browser entry. Node import is not part of its
  * guarantee (T2), so its runtime export set is checked statically from the
  * build output; the browser suite (`pnpm test:browser`) exercises the runtime.
  */
-const BROWSER_ONLY_PACKAGES = new Set(['@timelinekit/element']);
+const BROWSER_ONLY_PACKAGES = new Set(['@timemachinekit/element']);
 
 function staticValueExports(jsPath, seen = new Set()) {
   const resolved = path.resolve(jsPath);
@@ -224,7 +234,7 @@ for (const packageDir of packageDirs) {
 
   const externalRuntimeDependencies = Object.keys(
     packageJson.dependencies ?? {},
-  ).filter((dependency) => !dependency.startsWith('@timelinekit/'));
+  ).filter((dependency) => !dependency.startsWith('@timemachinekit/'));
   assert.deepEqual(
     externalRuntimeDependencies,
     [],

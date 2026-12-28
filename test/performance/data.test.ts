@@ -14,7 +14,7 @@ import {
   LIMITS,
   validateTimelineEntry,
   validateTimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   BYTE_BUDGET_PLAN,
   buildByteBudgetEntries,

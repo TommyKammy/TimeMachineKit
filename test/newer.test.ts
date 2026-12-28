@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import type { TimelinePage } from '@timelinekit/core';
-import { createTimelineController, type TimelineProvider } from '@timelinekit/core/controller';
+import type { TimelinePage } from '@timemachinekit/core';
+import { createTimelineController, type TimelineProvider } from '@timemachinekit/core/controller';
 import { createHttpTimelineProvider } from '../examples/host/src/http-provider.js';
 
 const first: TimelinePage = JSON.parse(readFileSync(new URL('../packages/core/fixtures/pages/first-page.json', import.meta.url), 'utf8'));

@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { createTimelineController } from '@timelinekit/core/controller';
+import { createTimelineController } from '@timemachinekit/core/controller';
 
 import {
   accessFor,

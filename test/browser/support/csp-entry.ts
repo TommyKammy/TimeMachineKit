@@ -11,9 +11,9 @@
  * every `securitypolicyviolation`, and exposes the result on `window.__csp`.
  */
 
-import type { Scope, TimelineEntry, TimelinePage } from '@timelinekit/core';
-import type { TimelineProvider } from '@timelinekit/core/controller';
-import { createTimeline, type TimelineKitElement } from '@timelinekit/element';
+import type { Scope, TimelineEntry, TimelinePage } from '@timemachinekit/core';
+import type { TimelineProvider } from '@timemachinekit/core/controller';
+import { createTimeline, type TimelineKitElement } from '@timemachinekit/element';
 import '../../../packages/element/src/define.js';
 
 type CspFixture = {

@@ -1,7 +1,7 @@
 import { actionButton, createElement } from "./dom.js";
-import type { ReadonlyScope } from "@timelinekit/core";
+import type { ReadonlyScope } from "@timemachinekit/core";
 import { appendBody } from "./rich-renderer.js";
-import { validateAttachmentProjection, type AttachmentView } from "@timelinekit/core/v2/attachments";
+import { validateAttachmentProjection, type AttachmentView } from "@timemachinekit/core/v2/attachments";
 import type { AttachmentComposerTransport } from "./m3.js";
 import { sameScope, authError } from "./access.js";
 

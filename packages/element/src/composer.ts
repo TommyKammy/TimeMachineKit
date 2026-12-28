@@ -19,12 +19,12 @@
  *   rewrite the textarea value while the draft is unchanged.
  */
 
-import { AUDIENCES, LIMITS, type Audience, type Scope } from '@timelinekit/core';
+import { AUDIENCES, LIMITS, type Audience, type Scope } from '@timemachinekit/core';
 import type {
   SubmissionPhase,
   TimelineController,
   TimelineControllerState,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   TimelineDomEventDetail,
   TimelineDomEventName,

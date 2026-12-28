@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { PlainBody, TimelineEntry } from '@timelinekit/core';
+import type { PlainBody, TimelineEntry } from '@timemachinekit/core';
 import {
   createTimelineController,
   TimelineSubmissionUnavailableError,
   type TimelineController,
   type TimelineControllerOptions,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import { scopeA, scopeB } from './t1-helpers.js';
 import {
   FakeScheduler,

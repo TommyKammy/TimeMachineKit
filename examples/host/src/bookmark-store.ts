@@ -1,5 +1,5 @@
-import type { ReadonlyScope } from '@timelinekit/core';
-import type { BookmarkSnapshot, BookmarkStore } from '@timelinekit/core/controller/bookmark';
+import type { ReadonlyScope } from '@timemachinekit/core';
+import type { BookmarkSnapshot, BookmarkStore } from '@timemachinekit/core/controller/bookmark';
 // @ts-ignore Explicit .ts specifier for source consumers.
 import { error, sameScope, scopedRoutes } from './browser-http.ts';
 

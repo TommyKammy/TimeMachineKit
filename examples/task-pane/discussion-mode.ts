@@ -1,5 +1,5 @@
-import type { TimelineDictionary, TimelineKitElement } from '@timelinekit/element';
-import { bindHostNavigation } from '@timelinekit/element/navigation';
+import type { TimelineDictionary, TimelineKitElement } from '@timemachinekit/element';
+import { bindHostNavigation } from '@timemachinekit/element/navigation';
 
 /** Share this binding across summary, search and bookmark panels.
  * Abort the connection before changing tabs or replacing the viewer. */

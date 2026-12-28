@@ -163,13 +163,13 @@ COMMIT;
 
 - バックアップ、restore、保持期間、投稿結果の期限、監査保管はホストが管理する。
 - restore で配送をやり直す場合も、source dedup と投稿の冪等キーを維持する。
-- TimelineKit の再読込で外部処理を再実行する設計にしない。
+- TimeMachineKit の再読込で外部処理を再実行する設計にしない。
 
 ## 11. T3 実装
 
 ### 11.1 実行形態と公開 API
 
-参照ホストは TypeScript ソース（`examples/host/src/*.ts`）として置き、ビルド成果物を要求しません。Node.js 26 の型ストリッピングで直接実行でき、Vitest からは相対 import で利用できます。`@timelinekit/*` への import は **型だけ** で、実行時の外部依存は 0（`node:*` のみ）です。`node:sqlite` は SDK の `packages/core` / `packages/element` へ漏らしません。
+参照ホストは TypeScript ソース（`examples/host/src/*.ts`）として置き、ビルド成果物を要求しません。Node.js 26 の型ストリッピングで直接実行でき、Vitest からは相対 import で利用できます。`@timemachinekit/*` への import は **型だけ** で、実行時の外部依存は 0（`node:*` のみ）です。`node:sqlite` は SDK の `packages/core` / `packages/element` へ漏らしません。
 
 ```ts
 import {

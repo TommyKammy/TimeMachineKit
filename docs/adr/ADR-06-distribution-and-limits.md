@@ -6,13 +6,13 @@
 
 ## 背景
 
-TimelineKit は軽量な組み込み部品であり、機能数・依存数・転送量・保持量に上限を置く。初期の外部ランタイム依存は 0 を必須とする。設計書 v0.1 第 12 章は、ESM と型定義、公開 exports、上限、サイズ予算、互換性を定めている。ただしサイズ予算は設計目標であり、実測値ではない。
+TimeMachineKit は軽量な組み込み部品であり、機能数・依存数・転送量・保持量に上限を置く。初期の外部ランタイム依存は 0 を必須とする。設計書 v0.1 第 12 章は、ESM と型定義、公開 exports、上限、サイズ予算、互換性を定めている。ただしサイズ予算は設計目標であり、実測値ではない。
 
 ## 決定
 
 1. ESM のみを配布し、TypeScript の宣言ファイルを併置する。`exports` に列挙した entry だけを公開し、`dist` 内部の深い import を契約にしない。
-2. 実行時依存は 0。`@timelinekit/core` への workspace 依存だけを許す。TypeScript、Vitest、Ajv、ajv-formats、@types/node は devDependencies であり、配布物へ含めない。
-3. `sideEffects: false` を G0 の両パッケージに設定する。T2 で `@timelinekit/element/define` を追加するときは、そのモジュールだけを `sideEffects` の配列で明示する。公開する enum 配列と `LIMITS` は `Object.freeze` し、利用側の誤変更を実行時に拒否する。
+2. 実行時依存は 0。`@timemachinekit/core` への workspace 依存だけを許す。TypeScript、Vitest、Ajv、ajv-formats、@types/node は devDependencies であり、配布物へ含めない。
+3. `sideEffects: false` を G0 の両パッケージに設定する。T2 で `@timemachinekit/element/define` を追加するときは、そのモジュールだけを `sideEffects` の配列で明示する。公開する enum 配列と `LIMITS` は `Object.freeze` し、利用側の誤変更を実行時に拒否する。
 4. `files` は `dist` と、core では `schema` を含める。fixture と test は配布物に含めない。
 5. サイズ予算は、同一ビルド条件の最小 consumer で測る。
    - 純粋 core の最小利用: gzip 10 KiB 以下

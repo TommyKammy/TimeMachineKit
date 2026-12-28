@@ -1,5 +1,5 @@
 /** Browser-safe M4 transport; lookup is read-only, continuation is explicit. */
-import type { ReadonlyScope } from '@timelinekit/core';
+import type { ReadonlyScope } from '@timemachinekit/core';
 import type { V2OperationResult } from '../../../packages/core/src/v2/index.js';
 import { validateV2OperationResult } from '../../../packages/core/src/v2/index.js';
 import {

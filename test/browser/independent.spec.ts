@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import type { Capabilities, Scope, TimelineEntry } from '@timelinekit/core';
+import type { Capabilities, Scope, TimelineEntry } from '@timemachinekit/core';
 
 /**
  * Independent T2 browser contract tests.
@@ -399,7 +399,7 @@ const japaneseCount = (text: string): number =>
 
 const normalized = (text: string): string => text.replace(/\s+/g, ' ').trim();
 
-test.describe('TimelineKit T2 independent browser contract', () => {
+test.describe('TimeMachineKit T2 independent browser contract', () => {
   test.beforeEach(async ({ page }) => {
     await gotoFixture(page);
   });

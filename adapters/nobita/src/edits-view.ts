@@ -3,15 +3,15 @@ import { sameScope, authError as accessError } from "./access.js";
 import {
   validateV2OperationResult,
   type V2OperationResult,
-} from "@timelinekit/core/v2";
+} from "@timemachinekit/core/v2";
 import {
   validateEditCommand,
   validateEditProjection,
   type EditCommand,
   type EditProjection,
   type EditAttachment,
-} from "@timelinekit/core/v2/edits";
-import type { ReadonlyScope } from "@timelinekit/core";
+} from "@timemachinekit/core/v2/edits";
+import type { ReadonlyScope } from "@timemachinekit/core";
 import { adoptRootStyles } from "./styles.js";
 import type { mountAttachmentComposer, AttachmentComposerTransport } from "./m3.js";
 import { resolveEditor, type EditorLoader, type MountEditor } from "./editor-loader.js";

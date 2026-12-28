@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import type { TimelineKitElement } from '@timelinekit/element';
+import type { TimelineKitElement } from '@timemachinekit/element';
 import { openFixture } from './support/setup.js';
 
 const latest = (page: Page) => page.getByRole('button', { name: 'Return to latest' });

@@ -5,7 +5,7 @@ import {
   validateTimelinePage,
   type TimelinePage,
   type ValidationIssueCode,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import { readFixture } from './contract-helpers.js';
 
 type Semantics = 'valid' | 'reject' | 'dedupe';

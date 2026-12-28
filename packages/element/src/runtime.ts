@@ -20,8 +20,8 @@ import {
   type TimelineControllerState,
   type TimelineProvider,
   type TimelineSubmissionScheduler,
-} from '@timelinekit/core/controller';
-import type { Scope, TimelineFilter } from '@timelinekit/core';
+} from '@timemachinekit/core/controller';
+import type { Scope, TimelineFilter } from '@timemachinekit/core';
 import { resolveLocale, resolveTimeZone } from './format.js';
 import type { TimelineRuntimeConfig } from './runtime-config.js';
 import type {

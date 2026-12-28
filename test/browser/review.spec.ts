@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import type { Scope } from '@timelinekit/core';
-import type { TimelineKitElement } from '@timelinekit/element';
-import type { TimelineProvider } from '@timelinekit/core/controller';
+import type { Scope } from '@timemachinekit/core';
+import type { TimelineKitElement } from '@timemachinekit/element';
+import type { TimelineProvider } from '@timemachinekit/core/controller';
 import { openFixture, setupHarness, waitForLoadedEntries } from './support/setup.js';
 
 const HOST = '#host-0';

@@ -1,9 +1,9 @@
 {
-  "name": "@timelinekit/core",
-  "version": "0.5.1",
+  "name": "@timemachinekit/core",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
-  "description": "TimelineKit pure contracts: JSON DTO types, limits, validation result contracts, and JSON Schemas",
+  "description": "TimeMachineKit pure contracts: JSON DTO types, limits, validation result contracts, and JSON Schemas",
   "license": "MIT",
   "engines": {
     "node": ">=22.0.0"

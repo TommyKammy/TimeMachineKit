@@ -1,21 +1,21 @@
 # 公開契約インデックス（G0 + T1 + T2 + T3）
 
-TimelineKit G0 で固定し、T1 で閲覧 SDK、T2 で埋め込み UI、T3 で plain 投稿と投稿状態機械を追加した公開契約の一覧です。設計書 v0.1 の第 3〜9 章・第 12 章・第 15 章を具体化したもので、実装状況は [implementation-plan.md](implementation-plan.md) を参照してください。
+TimeMachineKit G0 で固定し、T1 で閲覧 SDK、T2 で埋め込み UI、T3 で plain 投稿と投稿状態機械を追加した公開契約の一覧です。設計書 v0.1 の第 3〜9 章・第 12 章・第 15 章を具体化したもので、実装状況は [implementation-plan.md](implementation-plan.md) を参照してください。
 
 ## 1. パッケージとエントリ
 
 | エントリ | 種別 | G0 の内容 | 実装フェーズ |
 |---|---|---|---|
-| `@timelinekit/core` | 純粋 | JSON DTO 型、`LIMITS`、enum 定数、`ValidationResult`、validator、表示変換 | 型は G0、validator / 表示変換は T1 |
-| `@timelinekit/core/controller` | I/O 調整 | `TimelineProvider`、`TimelineController`、`TimelineControllerState`、`TimelineProviderError`、投稿状態、任意 scheduler | 型は G0、閲覧 Controller は T1、投稿状態機械は T3 実装済み（SDK） |
-| `@timelinekit/element` | ブラウザ | `createTimeline`、`<timeline-kit>`、`CreateTimelineOptions`、`EntryRenderer`、plain composer、DOM イベント、slot/part/CSS 変数 | 型は G0、閲覧 UI は T2、composer は T3 |
-| `@timelinekit/element/define` | ブラウザ副作用 | `<timeline-kit>` の明示登録 | T2 |
-| `@timelinekit/element/locales/ja` | 静的データ | 日本語辞書 `ja` | T2 |
-| `@timelinekit/core/schema/entry.schema.json` | JSON Schema | 1 Entry の wire 契約 | G0 |
-| `@timelinekit/core/schema/page.schema.json` | JSON Schema | 1 Page の wire 契約 | G0 |
-| `@timelinekit/core/schema/submission-status.schema.json` | JSON Schema | 投稿結果の wire 契約 | G0 |
+| `@timemachinekit/core` | 純粋 | JSON DTO 型、`LIMITS`、enum 定数、`ValidationResult`、validator、表示変換 | 型は G0、validator / 表示変換は T1 |
+| `@timemachinekit/core/controller` | I/O 調整 | `TimelineProvider`、`TimelineController`、`TimelineControllerState`、`TimelineProviderError`、投稿状態、任意 scheduler | 型は G0、閲覧 Controller は T1、投稿状態機械は T3 実装済み（SDK） |
+| `@timemachinekit/element` | ブラウザ | `createTimeline`、`<timeline-kit>`、`CreateTimelineOptions`、`EntryRenderer`、plain composer、DOM イベント、slot/part/CSS 変数 | 型は G0、閲覧 UI は T2、composer は T3 |
+| `@timemachinekit/element/define` | ブラウザ副作用 | `<timeline-kit>` の明示登録 | T2 |
+| `@timemachinekit/element/locales/ja` | 静的データ | 日本語辞書 `ja` | T2 |
+| `@timemachinekit/core/schema/entry.schema.json` | JSON Schema | 1 Entry の wire 契約 | G0 |
+| `@timemachinekit/core/schema/page.schema.json` | JSON Schema | 1 Page の wire 契約 | G0 |
+| `@timemachinekit/core/schema/submission-status.schema.json` | JSON Schema | 投稿結果の wire 契約 | G0 |
 
-`@timelinekit/element` の通常 import は副作用を持ちません。`@timelinekit/element/define` の import だけが `<timeline-kit>` を 1 回登録します。element の Node import は保証対象外で、実行時確認は browser 試験で行います。
+`@timemachinekit/element` の通常 import は副作用を持ちません。`@timemachinekit/element/define` の import だけが `<timeline-kit>` を 1 回登録します。element の Node import は保証対象外で、実行時確認は browser 試験で行います。
 
 ### 依存方向
 
@@ -27,10 +27,10 @@ element  ->  core/controller  ->  core
 
 - `core`（`src/controller` 以外）は相対 import だけを使い、controller・element・DOM・fetch・DB・実時刻・乱数へ依存しません。`tsconfig.pure.json` と `test/dependencies.test.ts` で検査します。
 - `core/controller` は pure core の型と純粋な runtime 関数・定数（validator、canonical JSON・freeze・UTF-8計数、`LIMITS` 等）を使用し、element を import しません。pure core は Controller を参照しません。
-- `element` は `@timelinekit/core` と `@timelinekit/core/controller` だけを参照します。
-- 外部ランタイム依存は 0。`@timelinekit/core` への workspace 依存だけを許します。
+- `element` は `@timemachinekit/core` と `@timemachinekit/core/controller` だけを参照します。
+- 外部ランタイム依存は 0。`@timemachinekit/core` への workspace 依存だけを許します。
 
-## 2. JSON DTO 型（`@timelinekit/core`）
+## 2. JSON DTO 型（`@timemachinekit/core`）
 
 | 型 | 役割 |
 |---|---|
@@ -114,7 +114,7 @@ T1 の validator は非破壊で、成功時に新しい deep-frozen 値を返�
 
 `manifest.json` の `expect.schema` は G0 の Ajv で検証済み、`expect.semantics` と `t1Codes` は T1 validator の期待値です。`dedupe` は「同一 ID・同一 projectionVersion・同一内容の重複は 1 件に統合し、契約エラーにしない」を表します。
 
-## 5. Controller 契約（`@timelinekit/core/controller`）
+## 5. Controller 契約（`@timemachinekit/core/controller`）
 
 ### Provider
 
@@ -202,11 +202,11 @@ T3 で `submit` / `resolveSubmission` / `retrySubmission` を実装しました�
 - `setContext`、`invalidate({reason:'access'})`、`destroy`、accessVersion 変更、access 系 Provider error では、未解決投稿を中断し、`onSubmissionDetached({scope, submissionId, reason})` を一度だけ呼びます。本文は渡さず、遅着応答は generation / serial / ID で破棄します。`setFilter` / `refresh` は未解決投稿を追跡し続けます。 `SubmissionDetachedInfo.scope` は SDK が返す callback DTO として `ReadonlyScope` で、既存の外側 `readonly` も維持します。
 - 外部 callback の再入（ID 生成器、購読者、detach callback、renderer / DOM event listener）で context / access / 新しい投稿が始まった場合、旧操作は新しい state・request・timer を上書き・中断しません。
 
-## 6. Element 契約（`@timelinekit/element`、T2 / T3 実装済み）
+## 6. Element 契約（`@timemachinekit/element`、T2 / T3 実装済み）
 
 ### 6.1 エントリと接続
 
-- `@timelinekit/element` は副作用なしです。`<timeline-kit>` を登録するのは `@timelinekit/element/define` だけです。重複 define は安全に無視します。
+- `@timemachinekit/element` は副作用なしです。`<timeline-kit>` を登録するのは `@timemachinekit/element/define` だけです。重複 define は安全に無視します。
 - `createTimeline(container, options)` は native `div` に open shadow root を作り、共有 view を mount します。`customElements` の登録・upgrade を必要とせず、戻り値は `{ controller, element, destroy() }` です。`element` は mount した `div` です。
 - `createTimeline` は接続後に初回 `refresh()` を 1 回だけ行います。`destroy()` は冪等で mount node を除去します。
 - `<timeline-kit>` は property で `provider`、`context`、`createSubmissionId`、`filter`、`pageSize`、`retentionLimit`、`maxRetainedBytes`、`renderers`、`dictionary`、`onOpenEntry`、`entryActions`、`onSubmissionDetached`、`submissionScheduler`、`submissionPollIntervalMs`、`locale`、`timeZone`、`theme`、`readonly` を受け取ります。`configure(config)` は同じ形で、接続後の初回 1 回だけ取得を開始します。開始後の `configure()` はエラーとし、scope / viewer 変更は `setContext()` を使います。
@@ -244,7 +244,7 @@ T3 で `submit` / `resolveSubmission` / `retrySubmission` を実装しました�
 - parts は `root`、`header`、`status`、`list`、`entry`、`comment`、`activity`、`composer`、`submit-button`、`pagination`、`entry-actions`、`entry-action`。内部 DOM の全階層は公開しません。`entry-actions` / `entry-action` は 6.4.1 のホスト操作グループとボタンです。
 - CSS 変数は `--timeline-background`、`--timeline-text`、`--timeline-muted`、`--timeline-border`、`--timeline-accent`、`--timeline-internal-background`、`--timeline-font-family`、`--timeline-radius`、`--timeline-surface`、`--timeline-on-accent`、`--timeline-control-border`。すべて `var(--timeline-*, fallback)` として読み、ホスト側の指定を上書きしません。既定フォントは system font で、外部 font / image / CDN を読みません。
 - `--timeline-surface`（カード・コントロール・送信結果 notice の面）、`--timeline-on-accent`（accent 塗りの標準送信ボタン上の文字）、`--timeline-control-border`（入力欄・コントロール・エラー notice の枠）は任意です。未指定時は従来の内部 light / dark 値へ完全に fallback し、既定表示は変わりません。`--timeline-accent` を独自色にする場合は `--timeline-on-accent` も組で指定し、WCAG AA コントラストを維持してください。内部メモの面は従来どおり `--timeline-internal-background` です。
-- 標準スタイルは strict CSP（`default-src 'self'`、`'unsafe-inline'` なし）で動作します。`TIMELINE_CSS` は document ごとに 1 つの constructed `CSSStyleSheet` として各 shadow root の `adoptedStyleSheets` へ追加し、`<style>` 要素・`style` 属性・Trusted Types sink を作りません。複数インスタンスは同じ sheet を共有し、切断・再接続・`destroy()` では TimelineKit 自身の sheet だけを追加・除去します（参照数管理）。ホストが同じ shadow root へ adopt した sheet は残し、標準 sheet は常に先頭へ置くため、再接続後もホスト sheet が cascade で優先されます。constructable stylesheets を持たない DOM 実装（unit test 用 DOM）だけ `<style>` へ fallback し、Chromium / Firefox / WebKit では使いません。
+- 標準スタイルは strict CSP（`default-src 'self'`、`'unsafe-inline'` なし）で動作します。`TIMELINE_CSS` は document ごとに 1 つの constructed `CSSStyleSheet` として各 shadow root の `adoptedStyleSheets` へ追加し、`<style>` 要素・`style` 属性・Trusted Types sink を作りません。複数インスタンスは同じ sheet を共有し、切断・再接続・`destroy()` では TimeMachineKit 自身の sheet だけを追加・除去します（参照数管理）。ホストが同じ shadow root へ adopt した sheet は残し、標準 sheet は常に先頭へ置くため、再接続後もホスト sheet が cascade で優先されます。constructable stylesheets を持たない DOM 実装（unit test 用 DOM）だけ `<style>` へ fallback し、Chromium / Firefox / WebKit では使いません。
 
 ### 6.4 renderer
 
@@ -257,7 +257,7 @@ T3 で `submit` / `resolveSubmission` / `retrySubmission` を実装しました�
 #### 6.4.1 エントリ操作（`entryActions`）
 
 - `entryActions(entry, { locale, timeZone })` はホストが行ごとの操作（例: 自分のコメントの編集・削除）を返す同期 resolver です。戻り値は `{ id, label, accessibleLabel?, disabled?, onSelect(input) }` の配列、または `null` / `undefined` です。
-- TimelineKit は標準の本文・2,000 code point preview・展開ボタン・actor / audience / 日時 / 詳細操作をそのまま描画し、その下へ `role="group"`（`timeline.entry.actions`）の native `<button>` を自分で作ります。ボタンは `TIMELINE_CSS` で theme・focus-visible ring・最小 2rem（coarse pointer では 2.75rem）の touch target・forced colors に従います。ホストは shadow root 内へ DOM・`<style>`・inline style を入れないため strict CSP と両立します。label は text として挿入し、HTML として解釈しません。
+- TimeMachineKit は標準の本文・2,000 code point preview・展開ボタン・actor / audience / 日時 / 詳細操作をそのまま描画し、その下へ `role="group"`（`timeline.entry.actions`）の native `<button>` を自分で作ります。ボタンは `TIMELINE_CSS` で theme・focus-visible ring・最小 2rem（coarse pointer では 2.75rem）の touch target・forced colors に従います。ホストは shadow root 内へ DOM・`<style>`・inline style を入れないため strict CSP と両立します。label は text として挿入し、HTML として解釈しません。
 - 既定の accessible name は `timeline.entry.actionLabel`（`{action}: {actor}, {time}`）で、同じ「編集」ボタンが並んでも区別できます。`accessibleLabel` で上書きできます。
 - resolver は `contentState: 'visible'` の行だけで、かつ `readonly` でないときだけ呼びます。`deleted` / `redacted` 行と readonly 中は変更操作を表示しません。認可判断はホストの責務で、表示した操作もサーバー側で再検査してください。
 - resolver は行の作成時（`id` + `projectionVersion` の変更で行は作り直されます）と、`readonly` または resolver 自体の変更時に全行で再実行します。同じ projection の refresh では再実行しません。編集・削除後はホストが API 完了後に `refresh()` し、provider が `projectionVersion` を増やすか `contentState: 'deleted'` を返すことで行が更新されます。
@@ -323,7 +323,7 @@ byte 上限は validator（T1）が UTF-8 で検査します。JSON Schema の `
 - 未知の schemaVersion は検証エラーとし、既知 schema 内の未知 `eventType` は `summary` による汎用表示にフォールバックします。
 - 公開前の v0.x でも、公開型・JSON Schema・fixture・parts・DOM イベント・Provider 契約の破壊的変更には migration note と fixture 更新を付けます。
 - 公開エントリの追加は互換性判断の対象であり、追加自体を常に破壊的変更とは扱いません。削除・改名・意味変更を破壊的変更として扱います。
-- 未知項目を削って再保存する移行は行いません。ホストの元 payload はホスト側に保持し、TimelineKit の DTO は認可済み projection だけを持ちます。
+- 未知項目を削って再保存する移行は行いません。ホストの元 payload はホスト側に保持し、TimeMachineKit の DTO は認可済み projection だけを持ちます。
 
 ## 9. T1 / T2 / T3 の成果物と、まだ実装しないもの
 

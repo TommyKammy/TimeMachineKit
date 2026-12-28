@@ -1,7 +1,7 @@
 import { createElement } from "./dom.js";
-import type { ReadonlyScope } from "@timelinekit/core";
-import type { SyncEntry } from "@timelinekit/core/v2/sync";
-import type { EditProjection } from "@timelinekit/core/v2/edits";
+import type { ReadonlyScope } from "@timemachinekit/core";
+import type { SyncEntry } from "@timemachinekit/core/v2/sync";
+import type { EditProjection } from "@timemachinekit/core/v2/edits";
 import { renderRichBody } from "./rich-renderer.js";
 import {
   mountAttachmentProjection,

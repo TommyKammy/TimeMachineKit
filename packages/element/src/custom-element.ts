@@ -25,7 +25,7 @@ import type {
   TimelineController,
   TimelineSubmissionScheduler,
   CreateEntryUrl,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   EntryRendererRegistry,
   TimelineDictionary,

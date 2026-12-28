@@ -5,7 +5,7 @@
  * What runs
  * - One owned Vite dev server on 127.0.0.1 with an ephemeral port (port 0).
  * - One owned Chromium browser/context/page (never the DSH GUI at 56022).
- * - The real browser runtime: `@timelinekit/element`'s `createTimeline`, the
+ * - The real browser runtime: `@timemachinekit/element`'s `createTimeline`, the
  *   standard view, and the standard plain composer. Only the Provider is a
  *   deterministic in-memory scripted fixture (`test/performance/data.ts`).
  *
@@ -626,7 +626,7 @@ function renderMarkdown(report) {
     scenariosCompleted: [],
   };
 
-  push('# TimelineKit T4 performance baseline');
+  push('# TimeMachineKit T4 performance baseline');
   push();
   push(
     `Generated ${report.generatedAt} on the same machine as the repository checkout. This is a single-machine baseline of the **source runtime served by a local Vite dev server**, not a production bundle measurement and not a cross-engine comparison.`,
@@ -669,7 +669,7 @@ function renderMarkdown(report) {
   push('## Method');
   push();
   push(
-    'Measured code path: real `createTimeline` from `@timelinekit/element` (standard view, standard plain composer) importing the workspace source through Vite aliases. The Provider is an in-memory scripted fixture with no network, timers, storage, or host persistence, so claims about a persistent host are out of scope.',
+    'Measured code path: real `createTimeline` from `@timemachinekit/element` (standard view, standard plain composer) importing the workspace source through Vite aliases. The Provider is an in-memory scripted fixture with no network, timers, storage, or host persistence, so claims about a persistent host are out of scope.',
   );
   push();
   push(`- Fixture seed: \`${report.fixture?.seed ?? 'unavailable'}\`; synthetic entries only; no user text, bodies, or telemetry in this report.`);
@@ -927,15 +927,15 @@ async function main() {
       resolve: {
         alias: [
           {
-            find: '@timelinekit/core/controller',
+            find: '@timemachinekit/core/controller',
             replacement: path.join(REPO_ROOT, 'packages/core/src/controller/index.ts'),
           },
           {
-            find: '@timelinekit/core',
+            find: '@timemachinekit/core',
             replacement: path.join(REPO_ROOT, 'packages/core/src/index.ts'),
           },
           {
-            find: '@timelinekit/element',
+            find: '@timemachinekit/element',
             replacement: path.join(REPO_ROOT, 'packages/element/src/index.ts'),
           },
         ],

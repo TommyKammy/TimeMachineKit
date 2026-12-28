@@ -133,7 +133,7 @@ export async function verifySession({ browser, engine, host, server, scope, auth
     });
     page.setDefaultTimeout(12000);
     await page.goto(server.url);
-    await page.setContent('<!doctype html><html lang="ja"><title>TimelineKit</title><body><aside></aside><main></main>');
+    await page.setContent('<!doctype html><html lang="ja"><title>TimeMachineKit</title><body><aside></aside><main></main>');
     await page.addScriptTag({ type: 'module', content: script });
     await page.waitForFunction(() => globalThis.api);
     await page.evaluate(mount, {

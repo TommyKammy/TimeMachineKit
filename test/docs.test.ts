@@ -101,9 +101,9 @@ describe('G0 documentation', () => {
   it('indexes every public entry point and schema', () => {
     const contracts = readText('docs/contracts.md');
     for (const entry of [
-      '@timelinekit/core',
-      '@timelinekit/core/controller',
-      '@timelinekit/element',
+      '@timemachinekit/core',
+      '@timemachinekit/core/controller',
+      '@timemachinekit/element',
       'entry.schema.json',
       'page.schema.json',
       'submission-status.schema.json',

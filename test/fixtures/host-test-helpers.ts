@@ -18,7 +18,7 @@ import {
   type Scope,
   type TimelineEntry,
   type TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 
 import {
   createReferenceTimelineHost,

@@ -1,7 +1,7 @@
 /** Transaction-only identifier journal and opaque resumable checkpoints. */
 import { createHash, randomBytes } from 'node:crypto';
 import type { DatabaseSync } from 'node:sqlite';
-import type { ReadonlyScope } from '@timelinekit/core';
+import type { ReadonlyScope } from '@timemachinekit/core';
 import type { SyncChange, SyncDelta, SyncEntry, SyncFrame } from '../../../packages/core/src/v2/sync/index.js';
 import type { EditProjection } from '../../../packages/core/src/v2/edits/index.js';
 
