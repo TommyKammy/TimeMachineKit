@@ -59,8 +59,8 @@ const report = {
     offline: true,
     overrides: {},
     reason:
-      '@timemachinekit/element declares the private @timemachinekit/core at the packed version; ' +
-      'the consumer maps that dependency to the local core tarball because neither package is published.',
+      '@timemachinekit/element declares @timemachinekit/core at the packed version; ' +
+      'the consumer maps that dependency to the local core tarball to test both local builds offline.',
   },
   tarballs: [],
   resolution: {},
@@ -333,7 +333,7 @@ function inspectTarball(tarball, expected) {
         ? manifest.dependencies['@timemachinekit/core']
         : null,
     },
-    publish: 'not published to npm; no registry query; private/MIT retained',
+    publish: 'offline check only; no registry query or publish; local archives retain private/MIT',
     exportTargets: Object.keys(manifest.exports ?? {}),
   };
 }
