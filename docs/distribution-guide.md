@@ -1,6 +1,6 @@
 # 配布ガイド（T4 / P01–P03）
 
-**注意**　npm の `@timelinekit/core` は別製品です。v0.5.1 は [GitHub Releases](https://github.com/TommyKammy/TimelineKit/releases/tag/v0.5.1) のファイルを使い、`pnpm.overrides` で `@timelinekit/core` を同じ版のローカル tarball に固定してください。
+**注意**　npm の `@timelinekit/core` は別製品です。v0.5.1 は [GitHub Releases](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) のファイルを使い、`pnpm.overrides` で `@timelinekit/core` を同じ版のローカル tarball に固定してください。
 
 以下は開発版 v0.6.0 の手順です。3パッケージは MIT、private のままです。[旧版からの移行](migrations/v0.6.0.md)も参照してください。
 

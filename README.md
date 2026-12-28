@@ -4,7 +4,7 @@ TimeMachineKit renders the conversation and activity history of a business recor
 
 The host owns authentication, authorization, persistence, and paging cursors. TimeMachineKit renders the authorized projections it is given; the included Node/SQLite reference host is an evaluation example, not production infrastructure.
 
-> **v0.5.1 users** — npm's `@timelinekit/core` is an unrelated product. Use the [v0.5.1 release archives](https://github.com/TommyKammy/TimelineKit/releases/tag/v0.5.1) and pin `@timelinekit/core` to the matching local tarball with `pnpm.overrides`. Never install it by name from npm.
+> **v0.5.1 users** — npm's `@timelinekit/core` is an unrelated product. Use the [v0.5.1 release archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) and pin `@timelinekit/core` to the matching local tarball with `pnpm.overrides`. Never install it by name from npm.
 
 The v0.6.0 packages are private, MIT licensed and built locally with `pnpm pack`. See the [migration guide](docs/migrations/v0.6.0.md) for the new scope and local overrides.
 
@@ -32,7 +32,7 @@ The v0.6.0 packages are private, MIT licensed and built locally with `pnpm pack`
 ## Quickstart
 
 ```sh
-git clone https://github.com/TommyKammy/TimelineKit.git TimeMachineKit
+git clone https://github.com/TommyKammy/TimeMachineKit.git
 cd TimeMachineKit
 pnpm install
 pnpm build

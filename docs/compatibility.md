@@ -85,7 +85,7 @@ SSR で保証するのは **`core` と `controller` だけ**です。これら�
 - Provider request の `scope` / `filter` / `body` は read-only 型になります。`signal` は生きた `AbortSignal` であり、deep-freeze / deep-readonly の対象ではありません。
 - `onSubmissionDetached` の `SubmissionDetachedInfo.scope`、`onOpenEntry`、DOM event detail、renderer entry など SDK 生成の callback DTO も `ReadonlyScope` / `ReadonlyTimelineEntry` を使います。callback の外側 property の `readonly` は維持します。
 - `JsonValue` 注釈後の in-place 変更、非分配 factory、`Readonly*` への移行方法は [C4 migration note](migrations/C4-output-readonly.md) を参照してください。
-- 配布物は `private: true` / `MIT` で、npm namespace の確保・publish は行っていません。source の公開先はユーザー承認済みの [GitHub public repository](https://github.com/TommyKammy/TimelineKit) です。registry からの install はこの版では想定していません。現行の導入方法は [配布ガイド](distribution-guide.md) を参照してください。
+- 配布物は `private: true` / `MIT` で、npm の `@timemachinekit` スコープは取得済みです。パッケージは npm に公開していません。source の公開先はユーザー承認済みの [GitHub public repository](https://github.com/TommyKammy/TimeMachineKit) です。registry からの install はこの版では想定していません。現行の導入方法は [配布ガイド](distribution-guide.md) を参照してください。
 
 ## 5. 再現コマンド
 

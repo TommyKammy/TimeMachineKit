@@ -64,4 +64,4 @@ Snippets contain plain text and sorted, non-overlapping half-open Unicode code-p
 
 In this repository, `pnpm test` compiles every schema with Ajv in strict mode and checks the fixture manifest. Ajv and `ajv-formats` are devDependencies, not runtime dependencies.
 
-Full contract index (Japanese): <https://github.com/TommyKammy/TimelineKit/blob/main/docs/contracts.md>
+Full contract index (Japanese): <https://github.com/TommyKammy/TimeMachineKit/blob/main/docs/contracts.md>

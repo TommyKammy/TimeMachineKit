@@ -2,7 +2,7 @@
 
 対象は `<timeline-kit>` または `createTimeline` を使い、ホストが「コメントのみ」「すべての活動」を切り替える画面です。Prood では、集計から最初の活動に移動した直後にホストが辞書を差し替え、フォーカスのある行が DOM から外れました。**移動の成功と、ホストの描画完了後のフォーカスを別々に確認します。**
 
-[動作例](../examples/task-pane/discussion-mode.ts) は v0.5.0の任意入口 `@timemachinekit/element/navigation` を使います。公開済みの v0.4.0 を使用中の場合は [v0.4 向けの例](https://github.com/TommyKammy/TimelineKit/blob/9a6eba03233a1b532bac6743fc06dd319ab36b32/examples/task-pane/discussion-mode.ts) を参照してください。従来のホスト側のフォーカス復元は共通ヘルパーと二重に実行しないでください。
+[動作例](../examples/task-pane/discussion-mode.ts) は v0.5.0の任意入口 `@timemachinekit/element/navigation` を使います。公開済みの v0.4.0 を使用中の場合は [v0.4 向けの例](https://github.com/TommyKammy/TimeMachineKit/blob/9a6eba03233a1b532bac6743fc06dd319ab36b32/examples/task-pane/discussion-mode.ts) を参照してください。従来のホスト側のフォーカス復元は共通ヘルパーと二重に実行しないでください。
 
 ## 複数の操作で移動元を共有する
 
@@ -97,7 +97,7 @@ if (features.resume) {
 
 ### 再描画後の表示位置を確認する
 
-[Issue #27](https://github.com/TommyKammy/TimelineKit/issues/27) を修正した v0.5.1 以降では、復帰後の次の描画フレームで、同じスクロール領域内の元の行を ID から探し直します。領域上端からの相対位置が 1 CSS px 以上ずれていれば、その差だけを一度補正します。この処理による再取得や再フォーカスはありません。手動スクロール、別の移動、キャンセル、閲覧権限の変更、行の消失があれば補正を見送ります。
+[Issue #27](https://github.com/TommyKammy/TimeMachineKit/issues/27) を修正した v0.5.1 以降では、復帰後の次の描画フレームで、同じスクロール領域内の元の行を ID から探し直します。領域上端からの相対位置が 1 CSS px 以上ずれていれば、その差だけを一度補正します。この処理による再取得や再フォーカスはありません。手動スクロール、別の移動、キャンセル、閲覧権限の変更、行の消失があれば補正を見送ります。
 
 ホストはスクロール領域を維持し、遅延描画がある場合は DOM への反映まで `applyMode` で待ってください。次のフレームより後のレイアウト変化は追跡しません。v0.5.0 で WebKit の位置ずれを回避する場合は、復帰中に限り辞書更新の直前と直後に `void toolbar.offsetHeight` でレイアウトを確定します。
 
