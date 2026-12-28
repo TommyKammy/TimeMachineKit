@@ -583,7 +583,7 @@ function buildRecord(consumerDir) {
         install: 'pnpm install --ignore-scripts --offline',
         runtimeResolution: 'packed @timemachinekit/core and @timemachinekit/element tarballs only',
         coreOverrideReason:
-          'Both packages remain private/unpublished, so the element tarball declares @timemachinekit/core at the packed version and the consumer maps it to the local core tarball with pnpm.overrides.',
+          'The offline consumer uses pnpm.overrides to resolve the element dependency on @timemachinekit/core to the local core tarball.',
         externalRuntimeDependencies: [],
       },
       budgetBasis:

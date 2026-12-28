@@ -4,16 +4,23 @@ TimeMachineKit renders the conversation and activity history of a business recor
 
 The host owns authentication, authorization, persistence, and paging cursors. TimeMachineKit renders the authorized projections it is given; the included Node/SQLite reference host is an evaluation example, not production infrastructure.
 
-> **v0.5.1 users** — npm's `@timelinekit/core` is an unrelated product. Use the [v0.5.1 release archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) and pin `@timelinekit/core` to the matching local tarball with `pnpm.overrides`. Never install it by name from npm.
+## Install from npm
 
-The v0.6.0 packages are private, MIT licensed and built locally with `pnpm pack`. See the [migration guide](docs/migrations/v0.6.0.md) for the new scope and local overrides.
+```sh
+npm install --save-exact @timemachinekit/core@0.6.0 @timemachinekit/element@0.6.0
+```
 
-[v0.5.1 release notes](docs/release-notes-v0.5.1.md) · [Migration from v0.4.0](docs/migrations/v0.5.0.md) · [Verification report](docs/measurements/v0.5.1.md) (Japanese)
+For a headless integration, install only `@timemachinekit/core`. The standard UI needs no Nobita packages, local archives or dependency overrides. All three packages are MIT licensed.
+
+> **Upgrading from v0.5.1?** npm's `@timelinekit/core` is unrelated. Remove the old dependencies and their overrides, then update imports to `@timemachinekit/`. If staying on v0.5.1, use the [original archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) and keep the local core override.
+
+[v0.6.0 release notes](docs/release-notes-v0.6.0.md) · [Migration guide](docs/migrations/v0.6.0.md) · [GitHub release archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0)
 
 ## Packages
 
-- `@timemachinekit/core` — JSON DTO types, limits, validators, display helpers, JSON Schema, plus the headless controller and submission state machine (`@timemachinekit/core/controller`).
-- `@timemachinekit/element` — `<timeline-kit>`, `createTimeline`, standard renderers, plain composer, themes, and ja/en dictionaries.
+- [@timemachinekit/core](https://www.npmjs.com/package/@timemachinekit/core) — JSON DTO types, limits, validators, display helpers, JSON Schema, plus the headless controller and submission state machine (`@timemachinekit/core/controller`).
+- [@timemachinekit/element](https://www.npmjs.com/package/@timemachinekit/element) — `<timeline-kit>`, `createTimeline`, standard renderers, plain composer, themes, and ja/en dictionaries.
+- [@timemachinekit/nobita-adapter](https://www.npmjs.com/package/@timemachinekit/nobita-adapter) — optional rich editing and rendering. The two Nobita peers must be installed from [local archives](adapters/nobita/README.md).
 
 ## Features
 
@@ -25,11 +32,11 @@ The v0.6.0 packages are private, MIT licensed and built locally with `pnpm pack`
 
 - Workspace development, tests, and the reference host: Node.js **>= 24** (verified on 26.13.0 and 24.22.2; macOS arm64).
 - Consumer packages `@timemachinekit/core` and `@timemachinekit/element`: Node.js **>= 22** (`engines.node >=22.0.0`), checked in CI on Node 22 LTS by building both packages, loading every Node-importable entry, and running their unit tests.
-- pnpm **10.34.9** (pinned in `packageManager`).
+- Workspace development only: pnpm **10.34.9** (pinned in `packageManager`).
 
 `core` and `core/controller` run in Node and browsers. `element` renders in browsers only; Node may import its side-effect-free entries (for example while bundling or vendoring), but rendering there is not supported. The element works under a strict Content Security Policy such as `default-src 'self'` without `'unsafe-inline'`: its styles are adopted as a constructed stylesheet, never injected as a `<style>` element.
 
-## Quickstart
+## Run the demo from source
 
 ```sh
 git clone https://github.com/TommyKammy/TimeMachineKit.git
@@ -151,7 +158,7 @@ Cumulative production fixture totals (combined gzip of emitted JS/CSS), not inst
 - [v0.5 development plan](docs/v0.5-development-plan.md) · [M0 storage](docs/measurements/v0.5-m0.md) · [M1 bundles and browser tests](docs/measurements/v0.5-m1.md) · [M2 host navigation](docs/measurements/v0.5-m2.md) · [M3 personal bookmarks](docs/measurements/v0.5-m3.md) · [M3-1 return to latest](docs/measurements/v0.5-m3-1.md)
 - [v0.4 plan](docs/v0.4-development-plan.md) · [v0.3 plan](docs/v0.3-development-plan.md)
 - [Public contracts](docs/contracts.md), [integration guide](docs/integration-guide.md), [reference host](docs/reference-host.md)
-- [Distribution](docs/distribution-guide.md), [compatibility](docs/compatibility.md), [release notes](docs/release-notes-v0.1.md)
+- [Distribution](docs/distribution-guide.md), [compatibility](docs/compatibility.md), [release notes](docs/release-notes-v0.6.0.md)
 - [Acceptance tracking](docs/acceptance-tracking.md), [implementation progress](docs/progress.md)
 - [v0.2 integration guide](docs/v0.2-integration.md), [milestone acceptance](docs/v0.2-acceptance-tracking.md), [M0 contract review](docs/v0.2-m0-contract-review.md)
 

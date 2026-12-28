@@ -1,6 +1,6 @@
 # Consumer fixtures
 
-Minimal fixtures copied into a temporary, empty consumer outside the workspace by the verification scripts. They contain no `package.json`: `scripts/verify-consumers.mjs` and `scripts/measure-bundles.mjs` generate one with `file:` dependencies on real `pnpm pack` tarballs and a local `pnpm.overrides` entry for the unpublished `@timemachinekit/core`.
+Minimal fixtures copied into a temporary, empty consumer outside the workspace by the verification scripts. They contain no `package.json`: `scripts/verify-consumers.mjs` and `scripts/measure-bundles.mjs` generate one with `file:` dependencies on real `pnpm pack` tarballs and a local `pnpm.overrides` entry to test the local `@timemachinekit/core` archive offline.
 
 - `node-consumer/` (P01): public `@timemachinekit/core` and `@timemachinekit/core/controller` only, no DOM. Exercises validation, display projection, list, submit, same-ID status lookup, and terminal state.
 - `browser-consumer/` (P03): public `@timemachinekit/element`, `/define`, `/locales/ja`, and core types. Checks for no registration side effect before an explicit `/define` import, then uses `createTimeline`, the plain composer, and `<timeline-kit>` in real Chromium.

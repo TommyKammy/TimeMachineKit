@@ -1,12 +1,35 @@
-# 配布ガイド（T4 / P01–P03）
+# TimeMachineKit v0.6.0 配布ガイド
+
+## npm から導入する
+
+標準 UI には [@timemachinekit/core](https://www.npmjs.com/package/@timemachinekit/core) と [@timemachinekit/element](https://www.npmjs.com/package/@timemachinekit/element) を使います。ライセンスは MIT です。
+
+```sh
+npm install --save-exact @timemachinekit/core@0.6.0 @timemachinekit/element@0.6.0
+npm ls @timemachinekit/core
+```
+
+element は core 0.6.0 を指定しています。アプリから core も直接 import する場合は上の例のように両方を依存に追加します。ヘッドレス構成では `npm install --save-exact @timemachinekit/core@0.6.0` だけで使えます。npm から導入した TimeMachineKit に `file:` 指定や `overrides` は不要です。
+
+### Nobita 連携を使う場合だけ
+
+[@timemachinekit/nobita-adapter](https://www.npmjs.com/package/@timemachinekit/nobita-adapter) は npm で公開済みです。必要な peer は `@timemachinekit/core@0.6.0` と、npm 未公開の `@nobita/core@0.1.0`、`@nobita/element@0.1.0` です。[アダプターの手順](../adapters/nobita/README.md) に従い、指定コミットから作った Nobita の2ファイルを `vendor/` に置いて、標準構成に追加します。
+
+```sh
+npm install --save-exact @timemachinekit/nobita-adapter@0.6.0 ./vendor/nobita-core-0.1.0.tgz ./vendor/nobita-element-0.1.0.tgz
+```
+
+### GitHub Releases から導入する場合
+
+[リリースの Assets](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0) から3つの `.tgz` と `SHA256SUMS` を同じディレクトリに保存し、`shasum -a 256 -c SHA256SUMS` で照合してください。必要なファイルを `vendor/` に置き、下記「手動で同じ構成を作る場合」の依存定義を使います。npm 版には配布用のメタデータや README が含まれるため、GitHub 用のチェックサムは適用できません。
 
 **注意**　npm の `@timelinekit/core` は別製品です。v0.5.1 は [GitHub Releases](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) のファイルを使い、`pnpm.overrides` で `@timelinekit/core` を同じ版のローカル tarball に固定してください。
 
-以下は開発版 v0.6.0 の手順です。3パッケージは MIT、private のままです。[旧版からの移行](migrations/v0.6.0.md)も参照してください。
+[旧版からの移行](migrations/v0.6.0.md)も参照してください。
 
 公開契約の一覧は [contracts.md](contracts.md)、受入の追跡は [acceptance-tracking.md](acceptance-tracking.md)、サイズ実測は [bundle measurements](measurements/bundle.md) を参照してください。
 
-[正式版の検証記録](measurements/v0.5.1.md)には、任意の Nobita アダプターを含む配布物の再ビルド手順と Prood での実配信結果を掲載しています。
+[v0.5.1 の検証記録](measurements/v0.5.1.md)には、任意の Nobita アダプターを含む配布物の再ビルド手順と Prood での実配信結果を掲載しています。
 
 [v0.4.0 からの移行手順](migrations/v0.5.0.md)では、しおりの保存契約、段階導入、切戻しについて説明します。
 
@@ -35,7 +58,7 @@
 - `dist` には `.js`、`.d.ts`、`.js.map`、`.d.ts.map` が含まれます。source map は `sourcesContent` を持たず、元ソース本文を同梱しません。
 - `files` は core が `["dist", "schema"]`、element が `["dist"]` です。
 - `workspace:*` は pack 時に実バージョンへ変換されます。element tarball の `dependencies` は `"@timemachinekit/core": "0.6.0"` です。
-- `private: true`、`license: "MIT"`、`publishConfig` なし、`publish` script なしを検証します。npm への publish は行いません。
+- `private: true`、`license: "MIT"`、`publishConfig` なし、`publish` script なしを検証します。この検査はローカルの tarball が対象です。npm 公開用のコピーでは `private` を外しています。
 - MIT適用後の実tarballは各package直下の `LICENSE` を同梱し、root本文とのbyte一致を両Nodeで確認済みです。`files` whitelistは変更していません。
 - 標準 CSS は独立した `.css` asset ではなく、`TIMELINE_CSS` という JavaScript 文字列として同梱されます。外部 font / image / icon font / CDN URL はありません。
 - C4 の公開型移行（`Readonly*`、family/content 相関、`JsonValue` readonly tree）は [C4 migration note](migrations/C4-output-readonly.md) を参照してください。
@@ -60,6 +83,8 @@ pnpm verify:consumers
 7. 一時ディレクトリ、HTTP server（port 0）、Chromium を終了・削除する。
 
 ### 手動で同じ構成を作る場合
+
+GitHub の配布物を使う場合は、以下の pack を省略して利用側の `package.json` の設定に進みます。ソースから作る場合はリポジトリのルートでビルド後に実行します。
 
 ```sh
 mkdir -p /tmp/tk-consumer/vendor

@@ -10,7 +10,8 @@
 |---|---|---|---|
 | Node.js | **v26.13.0**（macOS arm64） | verify 629 / 48、pure、demo scoped、tarball型 / Node / Chromium、UI 367 passed / 2 skipped、integration 73 passed / 2 skipped | 検証済み |
 | Node.js | **v24.22.2**（macOS arm64） | 同じ全体gateを直列再実行（unit / native SQLite / HTTP-child / tarball / 3engine） | 検証済み |
-| pnpm | **10.34.9** | `pnpm pack`、`pnpm install --ignore-scripts --offline`、workspace 検証 | 検証済み |
+| npm | **12.0.2**（Node.js 26.13.0） | v0.6.0 の公開版を空のプロジェクトに導入し、3パッケージを import。Nobita 本体はローカル tarball を使用 | 検証済み |
+| pnpm | **10.34.9** | npm 公開版の core・element の導入と import、`pnpm pack`、オフライン導入、workspace 検証 | 検証済み |
 | TypeScript | **7.0.2** | consumer の `tsc --noEmit`、NodeNext 解決、`.d.ts` 読み込み | 検証済み |
 | Vite | **8.4.0**（Rolldown 1.3.4、minify `oxc`） | P02 の bundle 測定、P03 の browser bundle | 検証済み |
 | Playwright | **1.65.1** | P03 consumer の Chromium 起動 | 検証済み |
@@ -29,7 +30,7 @@ MIT適用前の最新ゲートの実tarballは両Node同一で core **69,485 B**
 - レビュー環境は Node 24.22.3 ですが、当方の Node 24 再実行は v24.22.2 で、24.22.3 の完全再実行ではありません。Node 25.x と 24 の全 patch も未検証です。
 - Firefox / WebKit は T2 / T3 browser suite と T4 統合 suite で確認した version です。T4 の tarball consumer は Chromium のみで再実行しました。
 - **Playwright の WebKit 27.2 は Safari 製品版と同一ではありません。** macOS / iOS の Safari 実機、Safari Technology Preview、モバイル browser は未検証です。
-- npm / yarn / Bun による install・解決は未検証です。検証は pnpm 10.34.9 のみです。
+- yarn / Bun による install・解決は未検証です。
 - TypeScript 5.x / 6.x の consumer は未検証です。検証した moduleResolution は NodeNext（consumer 型検査）と Bundler（Vite bundle）です。
 - Windows / Linux での実行は未検証です（検証は macOS arm64）。
 
@@ -85,7 +86,7 @@ SSR で保証するのは **`core` と `controller` だけ**です。これら�
 - Provider request の `scope` / `filter` / `body` は read-only 型になります。`signal` は生きた `AbortSignal` であり、deep-freeze / deep-readonly の対象ではありません。
 - `onSubmissionDetached` の `SubmissionDetachedInfo.scope`、`onOpenEntry`、DOM event detail、renderer entry など SDK 生成の callback DTO も `ReadonlyScope` / `ReadonlyTimelineEntry` を使います。callback の外側 property の `readonly` は維持します。
 - `JsonValue` 注釈後の in-place 変更、非分配 factory、`Readonly*` への移行方法は [C4 migration note](migrations/C4-output-readonly.md) を参照してください。
-- 配布物は `private: true` / `MIT` で、npm の `@timemachinekit` スコープは取得済みです。パッケージは npm に公開していません。source の公開先はユーザー承認済みの [GitHub public repository](https://github.com/TommyKammy/TimeMachineKit) です。registry からの install はこの版では想定していません。現行の導入方法は [配布ガイド](distribution-guide.md) を参照してください。
+- v0.6.0 の3パッケージは MIT ライセンスで npm に公開済みです。ソースと GitHub Releases の tarball は `private: true` を維持しています。[配布ガイド](distribution-guide.md) に導入方法と Nobita の前提条件を記載しています。
 
 ## 5. 再現コマンド
 
@@ -105,7 +106,7 @@ P03 の consumer 検証は `verify:consumers` が行い、browser は Chromium �
 - 本番の認証・認可・可用性・監査・保持期限。参照ホストの範囲を超える保証はしません。
 - 投稿結果キーの期限切れ方式。参照ホストは使用済みキーを無期限に保持します。
 - element の SSR、server rendering、hydration。
-- CJS / UMD、npm / yarn / Bun での install、Node 25.x、Node 24 の 24.22.2 以外の patch、Windows / Linux。
+- CJS / UMD、yarn / Bun での install、Node 25.x、Node 24 の 24.22.2 以外の patch、Windows / Linux。
 - 古い browser への transpile / polyfill。
 - T5 の Nobita adapter、rich 投稿、添付、メンション、リアルタイム同期、編集。
 - C2: 合法な年0000/0001付近で era を省略した日時表示・dayKeyの衝突は修正済みです。BCEのera表示とdayKeyを3engineで確認しました。入力年やSchemaの受理範囲は縮小していません。

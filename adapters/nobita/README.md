@@ -1,6 +1,25 @@
 # Optional Nobita adapter
 
-Install matching @timemachinekit/core, @nobita/core@0.1.0, @nobita/element@0.1.0, and this package explicitly. Nobita is pinned for this integration to source commit d8ea07e97ce31a320ef426c399196e0fe53af403. For unpublished local packages, build and pack both Nobita packages from that checkout, then install those tarballs with the adapter and core tarballs. pnpm consumers need an override for @nobita/core pointing at its tarball because the element tarball declares version 0.1.0. Plain TimeMachineKit does not depend on Nobita.
+The adapter is available on npm. Its two Nobita peers are not. For a standard timeline, skip this adapter.
+
+Build and pack `@nobita/core` and `@nobita/element` from Nobita commit `d8ea07e97ce31a320ef426c399196e0fe53af403`. Use that revision even if another checkout reports the same version. From the root of that Nobita checkout, run:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @nobita/core build
+pnpm --filter @nobita/element build
+mkdir -p artifacts
+pnpm -C packages/core pack --pack-destination "$PWD/artifacts"
+pnpm -C packages/element pack --pack-destination "$PWD/artifacts"
+```
+
+Copy both archives from `artifacts/` into the host project's `vendor/` directory. After installing `@timemachinekit/core@0.6.0`, run this from the host root:
+
+```sh
+npm install --save-exact @timemachinekit/nobita-adapter@0.6.0 ./vendor/nobita-core-0.1.0.tgz ./vendor/nobita-element-0.1.0.tgz
+```
+
+For pnpm, point `pnpm.overrides["@nobita/core"]` at `file:./vendor/nobita-core-0.1.0.tgz` so Nobita element resolves the same local core. TimeMachineKit packages installed from npm need no local override.
 
 Both composers use the public `@nobita/element/lite` factory. Use the pinned revision above even if an older checkout reports the same version. Keep the core and element tarballs together. The lite entry does not register `<nobita-editor>`. If your host also uses that tag, explicitly `import '@nobita/element'` in the feature that needs it. Loading the standard entry alongside TimeMachineKit can bring the table and database UI into that feature's initial bundle.
 
