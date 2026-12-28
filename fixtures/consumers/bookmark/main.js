@@ -1,6 +1,6 @@
 // Offline tarball fixture. The integration app exercises the HTTP store.
 // Storage and delayed responses here are test fixtures, not an SDK store.
-import '@timelinekit/element/define';
+import '@timemachinekit/element/define';
 
 globalThis.startBookmark = (first, legacy) => {
   const timeline = document.querySelector('timeline-kit');
@@ -65,9 +65,9 @@ globalThis.startBookmark = (first, legacy) => {
         controller.getState().generations.access === generation;
       enable.setAttribute('aria-busy', 'true');
       const modules = await Promise.all([
-        import('@timelinekit/core/controller/bookmark'),
-        import('@timelinekit/element/bookmark'),
-        import('@timelinekit/element/navigation'),
+        import('@timemachinekit/core/controller/bookmark'),
+        import('@timemachinekit/element/bookmark'),
+        import('@timemachinekit/element/navigation'),
       ]).catch(() => null);
       if (!current()) return;
       enable.removeAttribute('aria-busy');

@@ -1,4 +1,4 @@
-import type { BookmarkStore } from '@timelinekit/core/controller/bookmark';
+import type { BookmarkStore } from '@timemachinekit/core/controller/bookmark';
 // @ts-ignore Explicit .ts specifier for source consumers.
 import { bindBookmarkStore, type BookmarkEndpoint } from './bookmark-store.ts';
 // @ts-ignore Explicit .ts specifier for source consumers.

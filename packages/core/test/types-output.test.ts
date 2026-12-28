@@ -27,7 +27,7 @@ import {
   type TimelinePage,
   type VisibleEntry,
   type ReadonlyVisibleEntry,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   createTimelineController,
   type ReadonlyTimelineContext,
@@ -37,7 +37,7 @@ import {
   type TimelineListRequest,
   type TimelineProvider,
   type TimelineSubmitInput,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Expect<T extends true> = T;

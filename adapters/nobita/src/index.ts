@@ -1,10 +1,10 @@
 import { codeOf, sameScope } from "./access.js";
 import { actionButton, createElement } from "./dom.js";
-import { validateSubmissionStatus, type Audience, type ReadonlyScope } from "@timelinekit/core";
+import { validateSubmissionStatus, type Audience, type ReadonlyScope } from "@timemachinekit/core";
 import { createEditor } from "@nobita/element/lite";
 import { draftDoc, richDataFromDoc } from "./rich-doc.js";
 import { installComposerInput } from "./editor-input.js";
-import { normalizeRichData, validateRichBody, type RichBody } from "@timelinekit/core/v2/rich";
+import { normalizeRichData, validateRichBody, type RichBody } from "@timemachinekit/core/v2/rich";
 
 /** No Nobita object or mutable editor state crosses this interface. */
 export interface ComposerHandle {

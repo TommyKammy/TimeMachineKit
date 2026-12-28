@@ -17,7 +17,7 @@ import {
   validateSubmissionStatus,
   validateTimelineEntry,
   validateTimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   Body,
   Capabilities,
@@ -48,7 +48,7 @@ import type {
   TimelineFilter,
   TimelinePage,
   VisibleEntry,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   createTimelineController,
   type ReadonlySubmissionRejection,
@@ -62,14 +62,14 @@ import {
   type TimelineProvider,
   type TimelineProviderError,
   type TimelineSubmitInput,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   CreateTimelineOptions,
   EntryRenderer,
   TimelineDomEventDetailMap,
   TimelineOpenEntryHandler,
   TimelineSubmissionHandle,
-} from '@timelinekit/element';
+} from '@timemachinekit/element';
 
 type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Expect<T extends true> = T;

@@ -6,7 +6,7 @@ const MAX_SSE_OVERHEAD = 65536;
 const invalid = () => new HostError('CONTRACT_INVALID');
 // @ts-ignore Node type stripping requires an explicit .ts path.
 import { checkpoint as token, error, sameScope } from './browser-http.ts';
-import type { ReadonlyScope, ValidationResult } from '@timelinekit/core';
+import type { ReadonlyScope, ValidationResult } from '@timemachinekit/core';
 import type { SyncFrame } from '../../../packages/core/src/v2/sync/index.js';
 import type { ConversationFrame, ConversationSurface } from '../../../packages/core/src/v2/conversation/index.js';
 import type { SyncFrameDecision } from './sync-http-client.js';

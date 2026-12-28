@@ -15,7 +15,7 @@ import {
   type Scope,
   type TimelineEntry,
   type TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 
 /** Mirrors the validator's private MAX_ISSUES value. */
 const INTERNAL_DIAGNOSTIC_CAP = 100;

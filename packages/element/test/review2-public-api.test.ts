@@ -12,12 +12,12 @@ import type {
   TimelineController,
   TimelineControllerState,
   TimelineSubmitInput,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   TimelineInstance,
   TimelineKitElement,
   TimelineSubmissionHandle,
-} from '@timelinekit/element';
+} from '@timemachinekit/element';
 
 type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Expect<T extends true> = T;

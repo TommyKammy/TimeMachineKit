@@ -1,14 +1,14 @@
-import type { BookmarkChange, BookmarkSnapshot } from '@timelinekit/core/controller/bookmark';
-import type { HistoryProvider, ActivitySummary, ConversationSummary, SummaryRequest } from '@timelinekit/core/controller/history';
+import type { BookmarkChange, BookmarkSnapshot } from '@timemachinekit/core/controller/bookmark';
+import type { HistoryProvider, ActivitySummary, ConversationSummary, SummaryRequest } from '@timemachinekit/core/controller/history';
 /**
  * Public types for the T3 reference persistent host.
  *
  * The reference host is an *example* host: a single-process, single-writer
- * SQLite implementation that demonstrates the host side of the TimelineKit
+ * SQLite implementation that demonstrates the host side of the TimeMachineKit
  * contracts. It is not a production identity provider, authorization service,
  * audit log, or high-availability deployment. See docs/reference-host.md.
  *
- * Runtime imports: none. All `@timelinekit/*` imports are type-only, so the
+ * Runtime imports: none. All `@timemachinekit/*` imports are type-only, so the
  * host source can be executed directly by Node's TypeScript type stripping and
  * never pulls `node:*` into the SDK packages.
  */
@@ -24,8 +24,8 @@ import type {
   TimelineEntry,
   TimelineFilter,
   TimelinePage,
-} from '@timelinekit/core';
-import type { CommentingTimelineProvider } from '@timelinekit/core/controller';
+} from '@timemachinekit/core';
+import type { CommentingTimelineProvider } from '@timemachinekit/core/controller';
 import type * as V2Validators from '../../../packages/core/src/v2/index.js';
 import type * as RichValidators from '../../../packages/core/src/v2/rich/index.js';
 import type * as Attachments from '../../../packages/core/src/v2/attachments/index.js';

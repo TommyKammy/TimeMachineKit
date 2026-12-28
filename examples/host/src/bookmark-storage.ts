@@ -1,4 +1,4 @@
-import type { BookmarkSnapshot, BookmarkTarget } from '@timelinekit/core/controller/bookmark';
+import type { BookmarkSnapshot, BookmarkTarget } from '@timemachinekit/core/controller/bookmark';
 // @ts-ignore Node type stripping requires explicit .ts.
 import { HostError } from './errors.ts';
 // @ts-ignore Node type stripping requires explicit .ts.

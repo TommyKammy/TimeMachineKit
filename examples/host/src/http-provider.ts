@@ -1,4 +1,4 @@
-import type { HistoryProvider, ActivitySummary, SummaryRequest } from '@timelinekit/core/controller/history';
+import type { HistoryProvider, ActivitySummary, SummaryRequest } from '@timemachinekit/core/controller/history';
 /**
  * Browser-safe HTTP `TimelineProvider` adapter for the reference host.
  *
@@ -22,12 +22,12 @@ import type { HistoryProvider, ActivitySummary, SummaryRequest } from '@timeline
  * Page JSON is returned as-is for the SDK validator to judge.
  */
 
-import type { SubmissionStatus, TimelinePage } from '@timelinekit/core';
+import type { SubmissionStatus, TimelinePage } from '@timemachinekit/core';
 import type {
   CommentingTimelineProvider,
   TimelineListRequest,
   TimelineProviderError,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 // @ts-ignore Node type stripping requires an explicit .ts specifier.
 import { messageForCode, type HostErrorCode } from './errors.ts';

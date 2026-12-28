@@ -2,7 +2,7 @@
  * Independent regression tests for the external-review V1-V4 findings.
  *
  * Owned by the independent verifier (not the validator owner). These tests use
- * only the public `@timelinekit/core` entry point and self-contained fixtures;
+ * only the public `@timemachinekit/core` entry point and self-contained fixtures;
  * they do not import validator internals or the owner's regression file.
  *
  * V1: after an array's descriptors are inspected, validation must use those
@@ -23,7 +23,7 @@ import {
   validateTimelineEntry,
   type JsonValue,
   type TimelineEntry,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 
 const scope = {
   tenantId: 'tenant_review_validation',

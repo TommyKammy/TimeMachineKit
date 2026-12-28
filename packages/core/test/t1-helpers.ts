@@ -3,11 +3,11 @@ import type {
   TimelinePage,
   TimelineFilter,
   Scope,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   TimelineListRequest,
   TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 export const scopeA: Scope = {
   tenantId: 'tenant_t1',

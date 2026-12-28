@@ -19,11 +19,11 @@ export async function verifyHistoryBrowser(build, temp) {
   const outputs = result.metafile.outputs;
   const main = Object.keys(outputs).find(name => basename(name) === 'stdin.js');
   const { initial, all, modules } = traceOutputs(outputs, main);
-  const summary = modules.get('@timelinekit/element/dist/history.js');
+  const summary = modules.get('@timemachinekit/element/dist/history.js');
   assert(summary && !initial.has(summary), 'expected lazy history controls');
   const initialPaths = [...initial].map(path => '/' + basename(path)).sort();
-  assert(initial.has(modules.get('@timelinekit/core/dist/controller/history.js')));
-  assert.equal(modules.get('@timelinekit/core/dist/controller/activity-summary.js'), summary, 'expected lazy summary validator');
+  assert(initial.has(modules.get('@timemachinekit/core/dist/controller/history.js')));
+  assert.equal(modules.get('@timemachinekit/core/dist/controller/activity-summary.js'), summary, 'expected lazy summary validator');
   for (const id of modules.keys()) assert(!id.includes('nobita'), id);
   const files = new Map();
   const sizes = { initial: 0, summary: 0, total: 0 };

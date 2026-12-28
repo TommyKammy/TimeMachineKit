@@ -29,8 +29,8 @@ test('history sample loads the period selector only on demand and supports keybo
 });
 
 declare const demo: {
-  provider: import('@timelinekit/core/controller/history').HistoryProvider;
-  view: import('@timelinekit/element').TimelineInstance;
+  provider: import('@timemachinekit/core/controller/history').HistoryProvider;
+  view: import('@timemachinekit/element').TimelineInstance;
   calls: (number|string)[];
   release(): void;
   pending: AbortSignal;

@@ -13,7 +13,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { HostError } from './errors.ts';
 // @ts-ignore Node type stripping requires an explicit .ts specifier.
 import type { HostActivityContent, HostChangeView, HostDisplayValue, } from './types.ts';
-import type { JsonValue, PlainBody, StructuredBody, } from '@timelinekit/core';
+import type { JsonValue, PlainBody, StructuredBody, } from '@timemachinekit/core';
 
 export const FORBIDDEN_KEYS = Object.freeze([
   '__proto__',

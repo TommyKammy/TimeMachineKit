@@ -4,7 +4,7 @@ import {
   createTextPreview,
   toEntryDisplayView,
   validateTimelineEntry,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import { makeEntry } from './t1-helpers.js';
 
 describe('pure display projections', () => {

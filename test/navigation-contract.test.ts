@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import type { TimelinePage } from '@timelinekit/core';
-import type { TimelineProvider, TimelineNavigation, EntryTarget } from '@timelinekit/core/controller';
+import type { TimelinePage } from '@timemachinekit/core';
+import type { TimelineProvider, TimelineNavigation, EntryTarget } from '@timemachinekit/core/controller';
 import { createNavigationLookup } from '../packages/core/src/controller/navigation.js';
 import { initializeConversation, type ConversationSnapshot } from '../packages/core/src/v2/conversation/index.js';
 

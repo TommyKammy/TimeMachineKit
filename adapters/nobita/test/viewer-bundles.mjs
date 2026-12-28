@@ -5,8 +5,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { optionalBrowserCss } from '../../../scripts/optional-browser-css.mjs';
 import { optimizeOptionalBrowser, precompressBrowserAsset } from '../../../scripts/optimize-optional-browser.mjs';
 
-const adapter = '@timelinekit/nobita-adapter';
-const plain = "import {createTimeline} from '@timelinekit/element'; globalThis.timeline=createTimeline;";
+const adapter = '@timemachinekit/nobita-adapter';
+const plain = "import {createTimeline} from '@timemachinekit/element'; globalThis.timeline=createTimeline;";
 const search = `import * as search from '${adapter}/search';globalThis.search=search;`;
 const viewer = `import {mountConversationView} from '${adapter}/viewer';globalThis.mountConversationView=mountConversationView;`;
 
@@ -40,10 +40,10 @@ export function traceOutputs(outputs, entry) {
     for (const [file, info] of Object.entries(outputs[path].inputs)) {
       if (!info.bytesInOutput) continue;
       const id = file.replaceAll('\\', '/').split('node_modules/').at(-1);
-      if (!/^@(timelinekit|nobita)\//.test(id)) continue;
+      if (!/^@(timemachinekit|nobita)\//.test(id)) continue;
       assert(!modules.has(id), 'duplicate module ' + id);
       modules.set(id, path);
-      if (id.startsWith('@nobita/') || /^@timelinekit\/nobita-adapter\/dist\/(?:m3|editor-input|editor-keyboard|rich-doc)\.js$/.test(id)) editor.add(path);
+      if (id.startsWith('@nobita/') || /^@timemachinekit\/nobita-adapter\/dist\/(?:m3|editor-input|editor-keyboard|rich-doc)\.js$/.test(id)) editor.add(path);
     }
   }
   return { initial, onReply, all, editor, modules };
@@ -132,9 +132,9 @@ export async function buildViewerBundles(build, temp) {
 }
 
 function checkOptionalModules(modules, mode) {
-  assert.equal(modules.has('@timelinekit/element/dist/navigation.js'), mode !== 'off');
-  assert.equal(modules.has('@timelinekit/element/dist/bookmark.js'), mode === 'bookmark');
-  assert.equal(modules.has('@timelinekit/core/dist/controller/bookmark.js'), mode === 'bookmark');
+  assert.equal(modules.has('@timemachinekit/element/dist/navigation.js'), mode !== 'off');
+  assert.equal(modules.has('@timemachinekit/element/dist/bookmark.js'), mode === 'bookmark');
+  assert.equal(modules.has('@timemachinekit/core/dist/controller/bookmark.js'), mode === 'bookmark');
 }
 
 // Keep the v0.2.1 consumer intact. Also measure all new exports together with the original ones.
@@ -142,11 +142,11 @@ export async function buildFullWithViewer(build, temp, packedCore, links, histor
   const original = await readFile(join(temp, 'installed-full.js'), 'utf8');
   const entry = join(temp, 'installed-viewer.js');
   const host = links ? `import * as links from ${JSON.stringify(links)};globalThis.links=links;` : '';
-  const extra = history ? "import * as api from '@timelinekit/core/controller/history';import * as ui from '@timelinekit/element/history';globalThis.historyKit={api,ui};" : '';
+  const extra = history ? "import * as api from '@timemachinekit/core/controller/history';import * as ui from '@timemachinekit/element/history';globalThis.historyKit={api,ui};" : '';
   const navigation = mode === 'off' ? '' :
-    "import * as nav from '@timelinekit/element/navigation';globalThis.timelineNavigation=nav;";
+    "import * as nav from '@timemachinekit/element/navigation';globalThis.timelineNavigation=nav;";
   const bookmark = mode === 'bookmark' ?
-    "import * as store from '@timelinekit/core/controller/bookmark';import * as mark from '@timelinekit/element/bookmark';globalThis.bookmarkKit={store,mark};" +
+    "import * as store from '@timemachinekit/core/controller/bookmark';import * as mark from '@timemachinekit/element/bookmark';globalThis.bookmarkKit={store,mark};" +
     `import * as client from ${JSON.stringify(resolve(links, '../bookmark-http-client.ts'))};globalThis.bookmarkClient=client;` : '';
   await writeFile(entry, original + `import * as viewer from '${adapter}/viewer';globalThis.viewer=viewer;` + host + extra + navigation + bookmark);
   const result = await build({

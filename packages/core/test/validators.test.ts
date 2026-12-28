@@ -6,7 +6,7 @@ import {
   validateTimelinePage,
   type TimelineEntry,
   type ValidationResult,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   makeEntry,
   makePage,

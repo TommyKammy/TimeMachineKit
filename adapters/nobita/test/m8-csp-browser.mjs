@@ -303,7 +303,7 @@ try {
       return { foreign, editors };
     });
     if (audit.foreign.length)
-      throw Error(`TimelineKit created <style>: ${JSON.stringify(audit.foreign)}`);
+      throw Error(`TimeMachineKit created <style>: ${JSON.stringify(audit.foreign)}`);
     return audit.editors;
   }
 

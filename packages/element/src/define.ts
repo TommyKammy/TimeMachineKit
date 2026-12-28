@@ -2,11 +2,11 @@
  * Explicit custom element registration side effect.
  *
  * Importing this module registers `<timeline-kit>` once. Importing
- * `@timelinekit/element` (the plain entry) never registers anything.
+ * `@timemachinekit/element` (the plain entry) never registers anything.
  *
  * Browser-only: in an environment without `customElements` this module does
  * nothing instead of throwing. Node import guarantees apply only to
- * `@timelinekit/core` and `@timelinekit/core/controller`.
+ * `@timemachinekit/core` and `@timemachinekit/core/controller`.
  */
 
 import { TIMELINE_ELEMENT_TAG } from './contract.js';

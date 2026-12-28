@@ -10,7 +10,7 @@
 import type {
   TimelineControllerState,
   TimelineProviderError,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type { Translate } from './i18n.js';
 
 export type TimelineStatus = {

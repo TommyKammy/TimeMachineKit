@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import type { SubmissionStatus } from '@timelinekit/core';
+import type { SubmissionStatus } from '@timemachinekit/core';
 
 import {
   accessFor,

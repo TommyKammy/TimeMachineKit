@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { TimelineKitElement } from '@timelinekit/element';
+import type { TimelineKitElement } from '@timemachinekit/element';
 
 const fixture = '/fixtures/consumers/bookmark/index.html';
 declare const bookmarkDemo: {
@@ -59,7 +59,7 @@ test('a delayed redraw does not steal focus or resume after cancellation or view
   await expect(page.locator('[part~=comment]').first()).toBeVisible();
   const attempts = await page.evaluate(async () => {
     const url = '/packages/element/src/navigation.ts';
-    const { captureEntryFocus }: typeof import('@timelinekit/element/navigation') =
+    const { captureEntryFocus }: typeof import('@timemachinekit/element/navigation') =
       await import(/* @vite-ignore */ url);
     const el = bookmarkDemo.timeline;
     const button = document.querySelector('nav button') as HTMLButtonElement;
@@ -109,7 +109,7 @@ test('read-only resume revalidates, reports edits, and does not redirect on a lo
   await page.goto(fixture);
   const observations = await page.evaluate(async () => {
     const url = '/packages/element/src/bookmark.ts';
-    const { mountBookmarkControls }: typeof import('@timelinekit/element/bookmark') =
+    const { mountBookmarkControls }: typeof import('@timemachinekit/element/bookmark') =
       await import(/* @vite-ignore */ url);
     const scope = { tenantId: 't', subject: { type: 'issue', id: '1' } };
     const target = { entryId: 'comment', projectionVersion: 2 };
@@ -150,7 +150,7 @@ test('a stale conflict read cannot revoke the next connection', async ({ page })
   await page.goto(fixture);
   expect(await page.evaluate(async () => {
     const url = '/packages/element/src/bookmark.ts';
-    const { mountBookmarkControls }: typeof import('@timelinekit/element/bookmark') =
+    const { mountBookmarkControls }: typeof import('@timemachinekit/element/bookmark') =
       await import(/* @vite-ignore */ url);
     const scope = { tenantId: 't', subject: { type: 'issue', id: '1' } };
     const connection = new AbortController();

@@ -6,7 +6,7 @@
 
 ## 背景
 
-TimelineKit は ITSM チケット等の会話と出来事を表示する独立部品である。Nobita（文書編集）と Draflow（ワークフロー）は任意の連携先であり、初期利用の前提にしない。設計書 v0.1 の第 3〜4 章は、純粋なモデル処理と I/O 調整、ブラウザ UI を分け、ホストに認可・保存・通知を残すよう求めている。
+TimeMachineKit は ITSM チケット等の会話と出来事を表示する独立部品である。Nobita（文書編集）と Draflow（ワークフロー）は任意の連携先であり、初期利用の前提にしない。設計書 v0.1 の第 3〜4 章は、純粋なモデル処理と I/O 調整、ブラウザ UI を分け、ホストに認可・保存・通知を残すよう求めている。
 
 G0 では、後続パッケージを先に増やさず、公開エントリと依存方向だけを固定する必要がある。
 
@@ -14,9 +14,9 @@ G0 では、後続パッケージを先に増やさず、公開エントリと�
 
 1. 独立リポジトリとし、pnpm workspace に `packages/core`、`packages/element`、`apps/demo`、`examples/host`、`docs` を置く。
 2. 実行時パッケージは 2 つだけとする。
-   - `@timelinekit/core`: 純粋な DTO 型、enum 定数、上限値、検証結果契約、JSON Schema。
-   - `@timelinekit/core/controller`: Provider、Controller、状態 snapshot、投稿状態。**別パッケージにしない**。
-   - `@timelinekit/element`: Web Component と関数 API の境界。G0 は型と定数のみ。
+   - `@timemachinekit/core`: 純粋な DTO 型、enum 定数、上限値、検証結果契約、JSON Schema。
+   - `@timemachinekit/core/controller`: Provider、Controller、状態 snapshot、投稿状態。**別パッケージにしない**。
+   - `@timemachinekit/element`: Web Component と関数 API の境界。G0 は型と定数のみ。
 3. ESM-only、TypeScript の `tsc` で `dist` を生成する。CJS、UMD、bundler 固有出力は作らない。
 4. 外部ランタイム依存は 0。開発用の TypeScript、Vitest、Ajv、ajv-formats、@types/node だけを root の devDependencies に置く。
 5. `apps/demo` と `examples/host` は G0 では workspace package にしない。デモは T2/T4、参照ホストは T3 で実装する。空の React wrapper、storage、Draflow 専用サーバー等のパッケージは作らない。
@@ -27,8 +27,8 @@ G0 では、後続パッケージを先に増やさず、公開エントリと�
 
 - 依存グラフは `element -> core/controller -> core` の一方向。`core` から controller / element への import を禁止する。
 - `pnpm -r build` は workspace 依存順（core → element）で実行される。
-- `@timelinekit/core` の公開エントリは `.`、`./controller`、`./schema/*.json`、`./package.json` に限定する。
-- G0 の element は runtime 定数だけを export し、カスタム要素の登録や DOM 操作を行わない。`@timelinekit/element/define` は T2 で追加する。
+- `@timemachinekit/core` の公開エントリは `.`、`./controller`、`./schema/*.json`、`./package.json` に限定する。
+- G0 の element は runtime 定数だけを export し、カスタム要素の登録や DOM 操作を行わない。`@timemachinekit/element/define` は T2 で追加する。
 - 両パッケージは公開判断まで `private: true`、`license: UNLICENSED` とする。
 
 ## 代替案

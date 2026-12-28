@@ -1,8 +1,8 @@
-import type { ReadonlyScope } from '@timelinekit/core';
-import { accessErrorCode, type TimelineNavigation } from '@timelinekit/core/controller';
+import type { ReadonlyScope } from '@timemachinekit/core';
+import { accessErrorCode, type TimelineNavigation } from '@timemachinekit/core/controller';
 import type { TimelineInstance } from './contract.js';
-import { readActivitySummary } from '@timelinekit/core/controller/activity-summary';
-import type { ConversationHistory, HistoryProvider, HistoryPeriod } from '@timelinekit/core/controller/history';
+import { readActivitySummary } from '@timemachinekit/core/controller/activity-summary';
+import type { ConversationHistory, HistoryProvider, HistoryPeriod } from '@timemachinekit/core/controller/history';
 
 /** Lazy period controls. The host owns fetching, current results and focus. */
 export function mountHistoryPeriods(

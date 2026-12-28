@@ -11,7 +11,7 @@ import {
   SUBMISSION_PROJECTIONS,
   SUBMISSION_STATUSES,
   SUPPORTED_SCHEMA_VERSION,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   createSchemaHarness,
   readFixture,

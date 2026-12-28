@@ -19,7 +19,7 @@ export async function verifyBookmarkBrowser(build, temp) {
   const { initial, all, modules, editor } = traceOutputs(outputs, main);
   assert.equal(editor.size, 0);
   for (const entry of ['element/dist/navigation', 'element/dist/bookmark', 'core/dist/controller/bookmark']) {
-    const path = modules.get('@timelinekit/' + entry + '.js');
+    const path = modules.get('@timemachinekit/' + entry + '.js');
     assert(path && !initial.has(path), 'unexpected eager entry ' + entry);
   }
   const files = new Map();
@@ -98,7 +98,7 @@ export async function verifyBookmarkBrowser(build, temp) {
 async function measureIntegration(build, temp) {
   const result = await build({
     entryPoints: [resolve(import.meta.dirname, '../../../apps/integration/main.ts')],
-    alias: { '@timelinekit/element': join(temp, 'node_modules/@timelinekit/element/dist') },
+    alias: { '@timemachinekit/element': join(temp, 'node_modules/@timemachinekit/element/dist') },
     bundle: true, splitting: true, platform: 'browser', format: 'esm', minify: true,
     outdir: join(temp, 'bookmark-host'), write: false, metafile: true,
   });
@@ -106,7 +106,7 @@ async function measureIntegration(build, temp) {
   const main = Object.keys(outputs).find(file => basename(file) === 'main.js');
   const { initial, all, modules } = traceOutputs(outputs, main);
   for (const entry of ['bookmark', 'navigation']) {
-    const path = modules.get('@timelinekit/element/dist/' + entry + '.js');
+    const path = modules.get('@timemachinekit/element/dist/' + entry + '.js');
     assert(path && !initial.has(path), 'integration eagerly includes ' + entry);
   }
   const sizes = { initial: 0, lazy: 0, initialBr: 0, lazyBr: 0,

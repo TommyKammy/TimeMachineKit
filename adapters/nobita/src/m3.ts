@@ -15,8 +15,8 @@ import {
   type Audience,
   type ReadonlyScope,
   type ReadonlySubmissionStatus,
-} from "@timelinekit/core";
-import { normalizeRichData } from "@timelinekit/core/v2/rich";
+} from "@timemachinekit/core";
+import { normalizeRichData } from "@timemachinekit/core/v2/rich";
 import {
   ATTACHMENT_MIME_TYPES,
   ATTACHMENT_POLICY,
@@ -31,7 +31,7 @@ import {
   type Mention,
   type MentionCandidateResponse,
   type UploadState,
-} from "@timelinekit/core/v2/attachments";
+} from "@timemachinekit/core/v2/attachments";
 
 export interface AttachmentComposerTransport {
   clear?(): void;

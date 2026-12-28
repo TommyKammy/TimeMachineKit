@@ -3,7 +3,7 @@ import type {
   Audience,
   ReadonlyScope,
   ReadonlySubmissionStatus,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import { validateSubmissionStatus } from '../../../packages/core/src/index.js';
 import {
   ATTACHMENT_POLICY,

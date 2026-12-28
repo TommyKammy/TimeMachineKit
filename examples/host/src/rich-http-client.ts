@@ -3,7 +3,7 @@
 import { bytes, sameScope } from './browser-http.ts';
 import { validateRichCapabilities, validateRichSubmission, validateRichSubmissionStatus } from '../../../packages/core/src/v2/rich/index.js';
 import type { RichBody, RichCapabilities } from '../../../packages/core/src/v2/rich/index.js';
-import type { Audience, ReadonlyScope, ReadonlySubmissionStatus } from '@timelinekit/core';
+import type { Audience, ReadonlyScope, ReadonlySubmissionStatus } from '@timemachinekit/core';
 import { validateV2Error } from '../../../packages/core/src/v2/index.js';
 
 export class RichHttpError extends Error {

@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 
 import { describe, expect, it } from 'vitest';
 
-import type { Scope } from '@timelinekit/core';
+import type { Scope } from '@timemachinekit/core';
 
 import {
   createHttpTimelineProvider,

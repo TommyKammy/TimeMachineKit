@@ -17,7 +17,7 @@ import type {
   TimelineEntry,
   TimelineFilter,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   GetSubmissionStatusRequest,
   ProviderErrorCode,
@@ -25,7 +25,7 @@ import type {
   TimelineController,
   TimelineControllerState,
   TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   CreateTimelineOptions,
   EntryRenderer,
@@ -33,9 +33,9 @@ import type {
   TimelineElementConfig,
   TimelineEntryActionsResolver,
   TimelineInstance,
-} from '@timelinekit/element';
-import { createTimeline } from '@timelinekit/element';
-import { ja } from '@timelinekit/element/locales/ja';
+} from '@timemachinekit/element';
+import { createTimeline } from '@timemachinekit/element';
+import { ja } from '@timemachinekit/element/locales/ja';
 
 export const scope: Scope = Object.freeze({
   tenantId: 'tenant_t2',

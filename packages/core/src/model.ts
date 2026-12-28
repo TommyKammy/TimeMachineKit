@@ -1,5 +1,5 @@
 /**
- * Pure model contract for `@timelinekit/core` (G0 shapes, T1 limits).
+ * Pure model contract for `@timemachinekit/core` (G0 shapes, T1 limits).
  *
  * This module holds only types and frozen contract data so that the public
  * entry (`index.ts`), the validators, and the display projections share one

@@ -1,4 +1,4 @@
--- TimelineKit reference persistent host — G0 design artifact.
+-- TimeMachineKit reference persistent host — G0 design artifact.
 --
 -- Selected engine: Node.js built-in `node:sqlite` (DatabaseSync), no external
 -- runtime dependency. T3 implements the provider/server; G0 only fixes this

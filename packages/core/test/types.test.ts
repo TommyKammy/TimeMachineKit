@@ -18,7 +18,7 @@ import type {
   ValidationIssue,
   ValidationResult,
   VisibleEntry,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   CONTROLLER_CONTRACT_VIOLATIONS,
   PROVIDER_ERROR_CODES,
@@ -29,7 +29,7 @@ import {
   type TimelineControllerState,
   type TimelineGenerations,
   type TimelinePaginationState,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import {
   createSchemaHarness,
   type JsonObject,

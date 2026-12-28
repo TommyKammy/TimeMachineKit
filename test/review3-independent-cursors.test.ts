@@ -23,13 +23,13 @@ import {
   type TimelineControllerState,
   type TimelineListRequest,
   type TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   Capabilities,
   Scope,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 
 /* ------------------------------------------------------------------ */
 /* Independent fixtures                                                */

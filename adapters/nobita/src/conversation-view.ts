@@ -1,8 +1,8 @@
 import { actionButton, createElement } from "./dom.js";
 import { codeOf, sameScope as equalScope, authError as denied } from "./access.js";
-import { createEntryNavigation, resolveEntryUrl, type CreateEntryUrl, type NewerOptions, type NewerResult, type EntryTarget, type RevealOptions, type RevealResult } from "@timelinekit/core/controller";
-import type { ConversationHistory } from "@timelinekit/core/controller/history";
-import type { ReadonlyScope, Audience } from "@timelinekit/core";
+import { createEntryNavigation, resolveEntryUrl, type CreateEntryUrl, type NewerOptions, type NewerResult, type EntryTarget, type RevealOptions, type RevealResult } from "@timemachinekit/core/controller";
+import type { ConversationHistory } from "@timemachinekit/core/controller/history";
+import type { ReadonlyScope, Audience } from "@timemachinekit/core";
 import {
   initializeConversation,
   applyConversationFrame,
@@ -36,7 +36,7 @@ import {
   type ReplyLookup,
   type ReplyResult,
   type SelfRead,
-} from "@timelinekit/core/v2/conversation";
+} from "@timemachinekit/core/v2/conversation";
 import { createRetentionBudget, type RetentionBudget } from "./retention.js";
 import type { mountAttachmentComposer, AttachmentComposerTransport } from "./m3.js";
 import { resolveEditor, type EditorLoader, type MountEditor } from "./editor-loader.js";
@@ -164,7 +164,7 @@ type Row = {
   threadHost: HTMLElement | null;
   thread: SurfaceHandle | null;
   projection: Handle | null;
-  fingerprint: import("@timelinekit/core/v2/sync").SyncEntry | null;
+  fingerprint: import("@timemachinekit/core/v2/sync").SyncEntry | null;
   companion: unknown;
   aggregate: unknown;
   reactionOp: ReactionOp | null;
@@ -408,7 +408,7 @@ export function mountConversationView(
       );
     };
     const notifyEntries = (
-      entries: readonly import("@timelinekit/core/v2/sync").SyncEntry[],
+      entries: readonly import("@timemachinekit/core/v2/sync").SyncEntry[],
       snapshot = true,
     ) => {
       for (const item of entries) {
@@ -767,9 +767,9 @@ export function mountConversationView(
       : { entryId };
     const renderRow = (
       row: Row,
-      item: import("@timelinekit/core/v2/sync").SyncEntry,
+      item: import("@timemachinekit/core/v2/sync").SyncEntry,
       companion:
-        | import("@timelinekit/core/v2/edits").EditProjection
+        | import("@timemachinekit/core/v2/edits").EditProjection
         | undefined,
     ) => {
       const e = item.entry;
@@ -1021,7 +1021,7 @@ export function mountConversationView(
         event.key === "ArrowDown" ? row.nextElementSibling : null;
       if (adjacent && focusEntry((adjacent as HTMLElement).dataset.entryId!)) event.preventDefault();
     };
-    const dirty = (except?: string, retained?: readonly import("@timelinekit/core/v2/sync").SyncEntry[]) =>
+    const dirty = (except?: string, retained?: readonly import("@timemachinekit/core/v2/sync").SyncEntry[]) =>
       [...rows].some(([id, row]) => id !== except && row.thread?.hasDraft?.() &&
         !retained?.some(item => item.entry.id === id)) ||
       [...sensitive.keys()].some(handle => handle.hasDraft?.());

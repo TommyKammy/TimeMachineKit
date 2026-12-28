@@ -43,7 +43,7 @@ importers:
 
   packages/element:
     dependencies:
-      '@timelinekit/core':
+      '@timemachinekit/core':
         specifier: workspace:*
         version: link:../core
 

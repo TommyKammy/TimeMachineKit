@@ -1,10 +1,10 @@
 {
-  "name": "timelinekit-workspace",
-  "version": "0.5.1",
+  "name": "timemachinekit-workspace",
+  "version": "0.6.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "TimelineKit workspace: headless timeline contracts and Web Component embedding UI",
+  "description": "TimeMachineKit workspace: headless timeline contracts and Web Component embedding UI",
   "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=24.0.0",

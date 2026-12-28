@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Scope, TimelinePage } from '@timelinekit/core';
+import type { Scope, TimelinePage } from '@timemachinekit/core';
 
 import {
   createHttpTimelineProvider,

@@ -26,7 +26,7 @@ try {
     const path = join(cwd, 'package.json');
     const manifest = JSON.parse(readFileSync(path, 'utf8'));
     manifest.version = version;
-    if (name === 'element') manifest.dependencies['@timelinekit/core'] = version;
+    if (name === 'element') manifest.dependencies['@timemachinekit/core'] = version;
     writeFileSync(path, JSON.stringify(manifest, null, 2) + '\n');
     const [pack] = JSON.parse(execFileSync('npm', ['pack', '--json', '--ignore-scripts'], { cwd, encoding: 'utf8' }));
     const files = new Set(pack.files.map(file => file.path));

@@ -1,8 +1,8 @@
 # Provider 実装ガイド（T4）
 
-業務レコードに TimelineKit を組み込むホスト開発者向けに、`TimelineProvider` のサーバー側実装で守る契約をまとめます。公開型・上限・エラー語彙の正本は [contracts.md](contracts.md)、参照実装は [examples/host](../examples/host/README.md) と [参照ホスト設計](reference-host.md)、動く縦断例は [統合ガイド](integration-guide.md) を参照してください。
+業務レコードに TimeMachineKit を組み込むホスト開発者向けに、`TimelineProvider` のサーバー側実装で守る契約をまとめます。公開型・上限・エラー語彙の正本は [contracts.md](contracts.md)、参照実装は [examples/host](../examples/host/README.md) と [参照ホスト設計](reference-host.md)、動く縦断例は [統合ガイド](integration-guide.md) を参照してください。
 
-本ガイドは **ホストの責務**（認証、認可、保存、確定順、通知、保持）を SDK の都合で省略しないためのチェックリストです。TimelineKit は認証・認可・可用性・監査を提供しません。
+本ガイドは **ホストの責務**（認証、認可、保存、確定順、通知、保持）を SDK の都合で省略しないためのチェックリストです。TimeMachineKit は認証・認可・可用性・監査を提供しません。
 
 ## 1. 実装するもの
 

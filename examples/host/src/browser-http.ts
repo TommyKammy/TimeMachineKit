@@ -1,5 +1,5 @@
 /** Shared, bounded response handling for the browser reference transports. */
-import type { ReadonlyScope } from '@timelinekit/core';
+import type { ReadonlyScope } from '@timemachinekit/core';
 // @ts-ignore Node type stripping requires explicit .ts.
 import { HostError, type HostErrorCode } from './errors.ts';
 

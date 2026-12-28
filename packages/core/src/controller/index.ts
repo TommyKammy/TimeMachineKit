@@ -1,5 +1,5 @@
 /**
- * `@timelinekit/core/controller` — headless public entry point.
+ * `@timemachinekit/core/controller` — headless public entry point.
  *
  * T1 implements the read-only viewer; T3 implements the comment submission
  * state machine. `TimelineSubmissionUnavailableError` remains only for a

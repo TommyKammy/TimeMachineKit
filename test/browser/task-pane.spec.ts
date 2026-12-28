@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import type { HistoryProvider } from '@timelinekit/core/controller/history';
-import type { TimelineKitElement } from '@timelinekit/element';
+import type { HistoryProvider } from '@timemachinekit/core/controller/history';
+import type { TimelineKitElement } from '@timemachinekit/element';
 import { openFixture, waitForLoadedEntries } from './support/setup.js';
 
 async function openPane(page: Page, commentsOnly: boolean) {
@@ -52,7 +52,7 @@ async function openPane(page: Page, commentsOnly: boolean) {
       if (!controller || signal.aborted) return;
       const generation = controller.getState().generations.access;
       const url = '/packages/element/src/history.ts';
-      const { mountActivitySummary }: typeof import('@timelinekit/element/history') =
+      const { mountActivitySummary }: typeof import('@timemachinekit/element/history') =
         await import(/* @vite-ignore */ url);
       if (signal.aborted || timeline.submissionController !== controller ||
           controller.getState().generations.access !== generation) return;

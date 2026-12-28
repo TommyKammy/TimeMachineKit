@@ -1,16 +1,16 @@
 import { actionButton, createElement } from "./dom.js";
-import type { EntryTarget, RevealOptions, RevealResult, TimelineNavigation } from "@timelinekit/core/controller";
+import type { EntryTarget, RevealOptions, RevealResult, TimelineNavigation } from "@timemachinekit/core/controller";
 import { codeOf, sameScope as scopeEqual, authError } from "./access.js";
 import type { RetentionBudget } from "./retention.js";
 import { adoptStyles } from "./styles.js";
-import type { ReadonlyScope } from "@timelinekit/core";
+import type { ReadonlyScope } from "@timemachinekit/core";
 import {
   normalizeSearchQuery,
   validateSearchResponse,
   validateSearchRequest,
   type SearchResponse,
   type SearchResult,
-} from "@timelinekit/core/v2/search";
+} from "@timemachinekit/core/v2/search";
 
 export interface SearchTransport {
   search(

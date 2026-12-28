@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createTimelineController,
   type TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import { createMemoryTimelineProvider } from '../examples/memory-provider/index.js';
 import { makeEntry, scopeA } from '../packages/core/test/t1-helpers.js';
 

@@ -35,7 +35,7 @@ import type {
   Scope,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import {
   createTimelineController,
   type ProviderErrorCode,
@@ -44,7 +44,7 @@ import {
   type TimelineListRequest,
   type TimelineProvider,
   type TimelineProviderError,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 /* ------------------------------------------------------------------ */
 /* Fixtures                                                            */

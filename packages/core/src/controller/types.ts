@@ -1,5 +1,5 @@
 /**
- * `@timelinekit/core/controller` — G0 headless contract.
+ * `@timemachinekit/core/controller` — G0 headless contract.
  *
  * This subpath describes I/O orchestration (list, submit, status lookup) and
  * controller state. It may import types from the pure entry point; the pure

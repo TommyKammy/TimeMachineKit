@@ -1,5 +1,5 @@
-import { accessErrorCode } from "@timelinekit/core/controller";
-import type { ReadonlyScope } from "@timelinekit/core";
+import { accessErrorCode } from "@timemachinekit/core/controller";
+import type { ReadonlyScope } from "@timemachinekit/core";
 
 export const sameScope = (a: ReadonlyScope, b: ReadonlyScope) =>
   a.tenantId === b.tenantId &&

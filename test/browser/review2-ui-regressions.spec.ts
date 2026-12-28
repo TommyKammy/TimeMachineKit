@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import type { Scope, TimelineEntry } from '@timelinekit/core';
+import type { Scope, TimelineEntry } from '@timemachinekit/core';
 import { openFixture, setupHarness, waitForLoadedEntries } from './support/setup.js';
 
 /**

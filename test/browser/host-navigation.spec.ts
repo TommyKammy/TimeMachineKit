@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { TimelineInstance, TimelineKitElement } from '@timelinekit/element';
+import type { TimelineInstance, TimelineKitElement } from '@timemachinekit/element';
 import { openFixture, setupHarness, waitForLoadedEntries } from './support/setup.js';
 
 declare const demo: { view: TimelineInstance; calls: string[] };
@@ -10,7 +10,7 @@ test('functional view shares one return point across resume, newer, search and a
   await expect(row).toContainText('Comment 50');
   await page.evaluate(async () => {
     const url = '/packages/element/src/navigation.ts';
-    const { bindHostNavigation }: typeof import('@timelinekit/element/navigation') =
+    const { bindHostNavigation }: typeof import('@timemachinekit/element/navigation') =
       await import(/* @vite-ignore */ url);
     const search = '/adapters/nobita/src/search.ts';
     const { mountSearchView }: typeof import('../../adapters/nobita/src/search.js') =
@@ -70,7 +70,7 @@ test('delayed host render preserves IME input, a draft mention and the new selec
   await waitForLoadedEntries(page, '#timeline-0');
   const actual = await page.evaluate(async () => {
     const url = '/packages/element/src/navigation.ts';
-    const { bindHostNavigation }: typeof import('@timelinekit/element/navigation') =
+    const { bindHostNavigation }: typeof import('@timemachinekit/element/navigation') =
       await import(/* @vite-ignore */ url);
     const h = window.__tk!;
     const view = h.element as TimelineKitElement;
@@ -105,7 +105,7 @@ for (const action of ['manual', 'viewer', 'supersede', 'caller'] as const) {
     await waitForLoadedEntries(page);
     const result = await page.evaluate(async action => {
       const url = '/packages/element/src/navigation.ts';
-      const { bindHostNavigation }: typeof import('@timelinekit/element/navigation') =
+      const { bindHostNavigation }: typeof import('@timemachinekit/element/navigation') =
         await import(/* @vite-ignore */ url);
       const h = window.__tk!, view = h.instance!, controller = view.controller;
       const connection = new AbortController(), caller = new AbortController();
@@ -151,7 +151,7 @@ test('failed moves preserve the first mode and a missing return anchor consumes 
   await waitForLoadedEntries(page);
   const result = await page.evaluate(async () => {
     const url = '/packages/element/src/navigation.ts';
-    const { bindHostNavigation }: typeof import('@timelinekit/element/navigation') =
+    const { bindHostNavigation }: typeof import('@timemachinekit/element/navigation') =
       await import(/* @vite-ignore */ url);
     const h = window.__tk!, view = h.instance!, first = h.entries[0]!;
     await view.controller.setFilter({ eventTypes: [first.eventType] });
@@ -188,7 +188,7 @@ test('blocked navigation, repeated teardown and stale resets leave the next conn
   await waitForLoadedEntries(page);
   const result = await page.evaluate(async () => {
     const url = '/packages/element/src/navigation.ts';
-    const { bindHostNavigation }: typeof import('@timelinekit/element/navigation') =
+    const { bindHostNavigation }: typeof import('@timemachinekit/element/navigation') =
       await import(/* @vite-ignore */ url);
     const h = window.__tk!, view = h.instance!;
     let listeners = 0;
@@ -235,7 +235,7 @@ for (const action of [
     await openFixture(page);
     const actual = await page.evaluate(async action => {
       const url = '/packages/element/src/navigation.ts';
-      const { bindHostNavigation }: typeof import('@timelinekit/element/navigation') = await import(/* @vite-ignore */ url);
+      const { bindHostNavigation }: typeof import('@timemachinekit/element/navigation') = await import(/* @vite-ignore */ url);
       const support = '/test/browser/support/page-harness.ts';
       const harness: typeof import('./support/page-harness.js') = await import(/* @vite-ignore */ support);
       const sample = harness.sampleEntries()[0]!;

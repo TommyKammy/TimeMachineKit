@@ -13,40 +13,40 @@
       "node"
     ],
     "paths": {
-      "@timelinekit/element/bookmark": [
+      "@timemachinekit/element/bookmark": [
         "./packages/element/src/bookmark.ts"
       ],
-      "@timelinekit/element/navigation": [
+      "@timemachinekit/element/navigation": [
         "./packages/element/src/navigation.ts"
       ],
-      "@timelinekit/core/controller/bookmark": [
+      "@timemachinekit/core/controller/bookmark": [
         "./packages/core/src/controller/bookmark.ts"
       ],
-      "@timelinekit/core/controller/history": [
+      "@timemachinekit/core/controller/history": [
         "./packages/core/src/controller/history.ts"
       ],
-      "@timelinekit/core/controller/activity-summary": [
+      "@timemachinekit/core/controller/activity-summary": [
         "./packages/core/src/controller/activity-summary.ts"
       ],
-      "@timelinekit/core/v2/search": [
+      "@timemachinekit/core/v2/search": [
         "./packages/core/src/v2/search/index.ts"
       ],
-      "@timelinekit/core": [
+      "@timemachinekit/core": [
         "./packages/core/src/index.ts"
       ],
-      "@timelinekit/core/controller": [
+      "@timemachinekit/core/controller": [
         "./packages/core/src/controller/index.ts"
       ],
-      "@timelinekit/element/history": [
+      "@timemachinekit/element/history": [
         "./packages/element/src/history.ts"
       ],
-      "@timelinekit/element": [
+      "@timemachinekit/element": [
         "./packages/element/src/index.ts"
       ],
-      "@timelinekit/element/locales/ja": [
+      "@timemachinekit/element/locales/ja": [
         "./packages/element/src/locales/ja.ts"
       ],
-      "@timelinekit/element/define": [
+      "@timemachinekit/element/define": [
         "./packages/element/src/define.ts"
       ]
     }

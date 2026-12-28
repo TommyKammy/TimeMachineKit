@@ -6,14 +6,14 @@ import type {
   SubmissionStatus,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   GetSubmissionStatusRequest,
   SubmitCommentRequest,
   TimelineListRequest,
   TimelineProvider,
   TimelineSubmissionScheduler,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 export type Deferred<T> = {
   readonly promise: Promise<T>;

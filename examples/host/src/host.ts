@@ -1,6 +1,6 @@
 // @ts-ignore Node type stripping requires explicit .ts.
 import { enableBookmarks, parseBookmarkChange, bookmarkInTransaction } from './bookmark-storage.ts';
-import type { HistoryProvider, ActivitySummary, ConversationSummary, SummaryRequest } from '@timelinekit/core/controller/history';
+import type { HistoryProvider, ActivitySummary, ConversationSummary, SummaryRequest } from '@timemachinekit/core/controller/history';
 /**
  * T3 reference persistent host (TK-11/TK-12/TK-13).
  *
@@ -93,8 +93,8 @@ function admitSearch(key:string):()=>void {
   return ()=>{if (!released) {released=true;state!.active=false;activeSearchWorkers-=1;}};
 }
 
-import type { ActorView, Audience, PlainBody, StructuredBody, Scope, SubmissionStatus, TimelineEntry, TimelinePage, } from '@timelinekit/core';
-import type { CommentingTimelineProvider } from '@timelinekit/core/controller';
+import type { ActorView, Audience, PlainBody, StructuredBody, Scope, SubmissionStatus, TimelineEntry, TimelinePage, } from '@timemachinekit/core';
+import type { CommentingTimelineProvider } from '@timemachinekit/core/controller';
 
 // @ts-ignore Node type stripping requires an explicit .ts specifier.
 import { HostError, TargetUnavailableError, toProviderError } from './errors.ts';

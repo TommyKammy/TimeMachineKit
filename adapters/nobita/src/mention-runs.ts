@@ -1,4 +1,4 @@
-import type { Mention } from "@timelinekit/core/v2/attachments";
+import type { Mention } from "@timemachinekit/core/v2/attachments";
 
 /** Validated mentions are ordered, disjoint and indexed by Unicode code point.
  * Keep the offset across inline marks, line breaks and paragraph boundaries. */

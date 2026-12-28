@@ -405,23 +405,23 @@ try {
     logLevel: 'warn',
     resolve: {
       alias: [
-        { find: '@timelinekit/core/controller/bookmark', replacement: `${repoRoot}packages/core/src/controller/bookmark.ts` },
-        { find: '@timelinekit/element/bookmark', replacement: `${repoRoot}packages/element/src/bookmark.ts` },
-        { find: '@timelinekit/element/navigation', replacement: `${repoRoot}packages/element/src/navigation.ts` },
+        { find: '@timemachinekit/core/controller/bookmark', replacement: `${repoRoot}packages/core/src/controller/bookmark.ts` },
+        { find: '@timemachinekit/element/bookmark', replacement: `${repoRoot}packages/element/src/bookmark.ts` },
+        { find: '@timemachinekit/element/navigation', replacement: `${repoRoot}packages/element/src/navigation.ts` },
         {
-          find: '@timelinekit/core/controller',
+          find: '@timemachinekit/core/controller',
           replacement: `${repoRoot}packages/core/src/controller/index.ts`,
         },
         {
-          find: '@timelinekit/core',
+          find: '@timemachinekit/core',
           replacement: `${repoRoot}packages/core/src/index.ts`,
         },
         {
-          find: '@timelinekit/element/locales/ja',
+          find: '@timemachinekit/element/locales/ja',
           replacement: `${repoRoot}packages/element/src/locales/ja.ts`,
         },
         {
-          find: '@timelinekit/element',
+          find: '@timemachinekit/element',
           replacement: `${repoRoot}packages/element/src/index.ts`,
         },
       ],
@@ -494,7 +494,7 @@ try {
   });
 
   console.log(
-    `TimelineKit integration example: ${origin}/apps/integration/?env=dev`,
+    `TimeMachineKit integration example: ${origin}/apps/integration/?env=dev`,
   );
   console.log(
     `database: ${info.databasePath}${managedRoot ? ' (removed on exit)' : ' (explicit --db, kept)'}`,

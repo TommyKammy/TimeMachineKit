@@ -1,17 +1,19 @@
-# TimelineKit
+# TimeMachineKit
 
-TimelineKit renders the conversation and activity history of a business record — comments, field changes, and activities — as an embeddable timeline. It is a small TypeScript SDK with two runtime packages: a headless core and a Web Component UI.
+TimeMachineKit renders the conversation and activity history of a business record — comments, field changes, and activities — as an embeddable timeline. It is a small TypeScript SDK with two runtime packages: a headless core and a Web Component UI.
 
-The host owns authentication, authorization, persistence, and paging cursors. TimelineKit renders the authorized projections it is given; the included Node/SQLite reference host is an evaluation example, not production infrastructure.
+The host owns authentication, authorization, persistence, and paging cursors. TimeMachineKit renders the authorized projections it is given; the included Node/SQLite reference host is an evaluation example, not production infrastructure.
 
-> The packages are private and MIT licensed. Download the [v0.5.1 release archives](https://github.com/TommyKammy/TimelineKit/releases/tag/v0.5.1) or build them with `pnpm pack`. TimelineKit is not published to npm.
+> **v0.5.1 users** — npm's `@timelinekit/core` is an unrelated product. Use the [v0.5.1 release archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) and pin `@timelinekit/core` to the matching local tarball with `pnpm.overrides`. Never install it by name from npm.
+
+The v0.6.0 packages are private, MIT licensed and built locally with `pnpm pack`. See the [migration guide](docs/migrations/v0.6.0.md) for the new scope and local overrides.
 
 [v0.5.1 release notes](docs/release-notes-v0.5.1.md) · [Migration from v0.4.0](docs/migrations/v0.5.0.md) · [Verification report](docs/measurements/v0.5.1.md) (Japanese)
 
 ## Packages
 
-- `@timelinekit/core` — JSON DTO types, limits, validators, display helpers, JSON Schema, plus the headless controller and submission state machine (`@timelinekit/core/controller`).
-- `@timelinekit/element` — `<timeline-kit>`, `createTimeline`, standard renderers, plain composer, themes, and ja/en dictionaries.
+- `@timemachinekit/core` — JSON DTO types, limits, validators, display helpers, JSON Schema, plus the headless controller and submission state machine (`@timemachinekit/core/controller`).
+- `@timemachinekit/element` — `<timeline-kit>`, `createTimeline`, standard renderers, plain composer, themes, and ja/en dictionaries.
 
 ## Features
 
@@ -22,7 +24,7 @@ The host owns authentication, authorization, persistence, and paging cursors. Ti
 ## Requirements
 
 - Workspace development, tests, and the reference host: Node.js **>= 24** (verified on 26.13.0 and 24.22.2; macOS arm64).
-- Consumer packages `@timelinekit/core` and `@timelinekit/element`: Node.js **>= 22** (`engines.node >=22.0.0`), checked in CI on Node 22 LTS by building both packages, loading every Node-importable entry, and running their unit tests.
+- Consumer packages `@timemachinekit/core` and `@timemachinekit/element`: Node.js **>= 22** (`engines.node >=22.0.0`), checked in CI on Node 22 LTS by building both packages, loading every Node-importable entry, and running their unit tests.
 - pnpm **10.34.9** (pinned in `packageManager`).
 
 `core` and `core/controller` run in Node and browsers. `element` renders in browsers only; Node may import its side-effect-free entries (for example while bundling or vendoring), but rendering there is not supported. The element works under a strict Content Security Policy such as `default-src 'self'` without `'unsafe-inline'`: its styles are adopted as a constructed stylesheet, never injected as a `<style>` element.
@@ -30,8 +32,8 @@ The host owns authentication, authorization, persistence, and paging cursors. Ti
 ## Quickstart
 
 ```sh
-git clone https://github.com/TommyKammy/TimelineKit.git
-cd TimelineKit
+git clone https://github.com/TommyKammy/TimeMachineKit.git
+cd TimeMachineKit
 pnpm install
 pnpm build
 pnpm demo:integration
@@ -43,7 +45,7 @@ The integration example uses a temporary SQLite database and a loopback-only dem
 ## Usage
 
 ```ts
-import { createTimelineController } from '@timelinekit/core/controller';
+import { createTimelineController } from '@timemachinekit/core/controller';
 
 const controller = createTimelineController({
   provider: hostProvider, // implements list(); add submit methods to enable posting
@@ -58,7 +60,7 @@ await controller.loadMore();
 controller.destroy();
 ```
 
-To show host actions such as Edit / Delete on authorized comments, pass `entryActions`. TimelineKit renders and styles the buttons inside its shadow root next to the standard comment body; it never calls the resolver for readonly timelines or deleted / redacted entries:
+To show host actions such as Edit / Delete on authorized comments, pass `entryActions`. TimeMachineKit renders and styles the buttons inside its shadow root next to the standard comment body; it never calls the resolver for readonly timelines or deleted / redacted entries:
 
 ```ts
 const timeline = document.querySelector('timeline-kit')!;
@@ -71,7 +73,7 @@ timeline.entryActions = (entry) =>
     : null;
 ```
 
-`hostProvider`, `hostScope`, `hostSessionKey`, `render`, `hostCanEdit`, `openEditDialog`, and `confirmDelete` are supplied by your host. See the [provider implementation guide](docs/provider-implementation-guide.md) and the [memory provider example](examples/memory-provider/README.md) for a non-persistent demo. For the Web Component, import `@timelinekit/element/define` once to register `<timeline-kit>`.
+`hostProvider`, `hostScope`, `hostSessionKey`, `render`, `hostCanEdit`, `openEditDialog`, and `confirmDelete` are supplied by your host. See the [provider implementation guide](docs/provider-implementation-guide.md) and the [memory provider example](examples/memory-provider/README.md) for a non-persistent demo. For the Web Component, import `@timemachinekit/element/define` once to register `<timeline-kit>`.
 
 In v0.2.1, both the element and the handle returned by `createTimeline` expose
 `findVisibleEntry(entryId)`. This returns the mounted row for an authorized,
@@ -100,9 +102,9 @@ preserve that point. Both history APIs recognize `FORBIDDEN` and
 `UNAUTHENTICATED` as access loss. See the [M5-1 verification report](docs/measurements/v0.4-m5-1.md).
 
 Version 0.5.0 adds [personal bookmarks and shared navigation](docs/embedding-guide.md).
-Use `@timelinekit/element/navigation` to share a return point across panels.
-The optional `@timelinekit/element/bookmark` controls use a host-provided
-`BookmarkStore` from `@timelinekit/core/controller/bookmark`. The host checks
+Use `@timemachinekit/element/navigation` to share a return point across panels.
+The optional `@timemachinekit/element/bookmark` controls use a host-provided
+`BookmarkStore` from `@timemachinekit/core/controller/bookmark`. The host checks
 access again when resuming. The standard timeline needs no new storage.
 
 ### Embedding in a task pane

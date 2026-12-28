@@ -20,12 +20,12 @@ import {
   type TimelineController,
   type TimelineListRequest,
   type TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   Scope,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 
 const SCOPE: Scope = {
   tenantId: 'tenant_sdk04',

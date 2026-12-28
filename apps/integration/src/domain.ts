@@ -9,7 +9,7 @@
  * explicit opt-in loopback-only material and are not production authentication.
  */
 
-import type { Audience, Scope } from '@timelinekit/core';
+import type { Audience, Scope } from '@timemachinekit/core';
 
 export const TENANT_ID = 'tenant_itsm_demo';
 

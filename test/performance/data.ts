@@ -2,7 +2,7 @@
  * Deterministic synthetic fixtures for the T4 performance baseline.
  *
  * This module is deliberately pure: it imports only types from
- * `@timelinekit/core`, never DOM APIs, never the real clock, never
+ * `@timemachinekit/core`, never DOM APIs, never the real clock, never
  * `Math.random`. The same builders are used by
  *
  * - `test/performance/fixture.ts` (the browser page measured by
@@ -22,8 +22,8 @@ import type {
   Scope,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
-import { LIMITS } from '@timelinekit/core';
+} from '@timemachinekit/core';
+import { LIMITS } from '@timemachinekit/core';
 
 export const PERF_SEED = 0x5eed_1034;
 

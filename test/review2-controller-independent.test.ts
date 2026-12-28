@@ -33,7 +33,7 @@ import {
   type TimelineControllerState,
   type TimelineListRequest,
   type TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 import type {
   Capabilities,
   Scope,
@@ -41,7 +41,7 @@ import type {
   TimelineEntry,
   TimelineFilter,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 
 /* ------------------------------------------------------------------ */
 /* Fixtures (independent of the implementation-owned test fixtures)    */

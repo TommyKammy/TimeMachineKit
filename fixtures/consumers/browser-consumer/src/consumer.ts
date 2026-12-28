@@ -3,18 +3,18 @@
  *
  * Copied into an empty consumer and bundled from the tarball-installed public
  * entries only. It proves, in a real browser:
- * - `@timelinekit/element` has no registration side effect;
+ * - `@timemachinekit/element` has no registration side effect;
  * - only the explicit `/define` import registers `<timeline-kit>`;
  * - `createTimeline` + the standard composer work without Nobita/Draflow;
  * - the optional Japanese dictionary export is used as explicit data;
  * - the custom element entry renders after explicit registration.
  */
 
-import { TIMELINE_ELEMENT_TAG, createTimeline } from '@timelinekit/element';
-import { ja } from '@timelinekit/element/locales/ja';
-import type { bindHostNavigation, captureEntryFocus } from '@timelinekit/element/navigation';
-import type { bookmarkAction } from '@timelinekit/element/bookmark';
-import type { TimelineEntryAction } from '@timelinekit/element';
+import { TIMELINE_ELEMENT_TAG, createTimeline } from '@timemachinekit/element';
+import { ja } from '@timemachinekit/element/locales/ja';
+import type { bindHostNavigation, captureEntryFocus } from '@timemachinekit/element/navigation';
+import type { bookmarkAction } from '@timemachinekit/element/bookmark';
+import type { TimelineEntryAction } from '@timemachinekit/element';
 import type {
   Capabilities,
   ReadonlyTimelineEntry,
@@ -23,19 +23,19 @@ import type {
   SubmissionStatus,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   CreateTimelineOptions,
   EntryRenderer,
   TimelineInstance,
   TimelineKitElement,
   TimelineSubmissionHandle,
-} from '@timelinekit/element';
+} from '@timemachinekit/element';
 import type {
   SubmissionDetachedInfo,
   TimelineController,
   TimelineProvider,
-} from '@timelinekit/core/controller';
+} from '@timemachinekit/core/controller';
 
 // ---------------------------------------------------------------------------
 // Compile-time contract for the posting surface. These declarations have no
@@ -444,7 +444,7 @@ async function main(): Promise<void> {
     'plain import still registers nothing after use',
   );
 
-  await import('@timelinekit/element/define');
+  await import('@timemachinekit/element/define');
   result.tagAfterDefine = customElements.get(TIMELINE_ELEMENT_TAG)
     ? TIMELINE_ELEMENT_TAG
     : null;

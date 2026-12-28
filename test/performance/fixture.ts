@@ -3,7 +3,7 @@
  *
  * The page is served by the owned Vite dev server started inside
  * `scripts/measure-performance.mjs` on an ephemeral 127.0.0.1 port. This
- * module imports the real browser runtime (`@timelinekit/element` ->
+ * module imports the real browser runtime (`@timemachinekit/element` ->
  * `createTimeline`, standard view, and the standard plain composer) and a
  * deterministic in-memory scripted provider. It never touches the network,
  * storage, cookies, or the DSH GUI.
@@ -14,15 +14,15 @@
  * text, host content, or internal note ever crosses the boundary.
  */
 
-import { LIMITS } from '@timelinekit/core';
-import type { TimelinePage } from '@timelinekit/core';
+import { LIMITS } from '@timemachinekit/core';
+import type { TimelinePage } from '@timemachinekit/core';
 import type {
   TimelineControllerState,
   TimelineListRequest,
   TimelineProvider,
-} from '@timelinekit/core/controller';
-import { createTimeline } from '@timelinekit/element';
-import type { CreateTimelineOptions, TimelineInstance } from '@timelinekit/element';
+} from '@timemachinekit/core/controller';
+import { createTimeline } from '@timemachinekit/element';
+import type { CreateTimelineOptions, TimelineInstance } from '@timemachinekit/element';
 import {
   BYTE_BUDGET_PLAN,
   jsonBytes,

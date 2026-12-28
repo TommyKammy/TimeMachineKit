@@ -29,7 +29,7 @@ import {
   type TimelineEntry,
   type TimelinePage,
   type ValidationResult,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 
 const scope: Scope = {
   tenantId: 'tenant_review',

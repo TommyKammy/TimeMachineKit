@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TimelineEntry, TimelinePage } from '@timelinekit/core';
+import type { TimelineEntry, TimelinePage } from '@timemachinekit/core';
 import {
   TIMELINE_CSS_VARIABLES,
   TIMELINE_DOM_EVENTS,
@@ -12,7 +12,7 @@ import {
   type EntryRendererRegistry,
   type TimelineDomEventDetailMap,
   type TimelineDomEventName,
-} from '@timelinekit/element';
+} from '@timemachinekit/element';
 
 type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Expect<T extends true> = T;

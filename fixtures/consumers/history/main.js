@@ -1,7 +1,7 @@
 // Deterministic in-memory provider for the optional navigation and summary UI.
-import { createTimeline } from '@timelinekit/element';
-import { ja } from '@timelinekit/element/locales/ja';
-import { historyFeatures } from '@timelinekit/core/controller/history';
+import { createTimeline } from '@timemachinekit/element';
+import { ja } from '@timemachinekit/element/locales/ja';
+import { historyFeatures } from '@timemachinekit/core/controller/history';
 
 globalThis.startHistory = (first, legacy) => {
   const actions = document.querySelector('nav');
@@ -76,7 +76,7 @@ globalThis.startHistory = (first, legacy) => {
       open.disabled = true;
       result.replaceChildren();
       try {
-        const { mountActivitySummary } = await import('@timelinekit/element/history');
+        const { mountActivitySummary } = await import('@timemachinekit/element/history');
         if (current()) panel = mountActivitySummary(open, result, {
           provider, view, locale: 'ja', timeZone: 'Asia/Tokyo',
         });

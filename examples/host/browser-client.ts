@@ -8,8 +8,8 @@
  * This file is illustrative and is not part of the SDK bundle.
  */
 
-import { createTimeline } from '@timelinekit/element';
-import type { Scope } from '@timelinekit/core';
+import { createTimeline } from '@timemachinekit/element';
+import type { Scope } from '@timemachinekit/core';
 
 // @ts-ignore Node type stripping requires an explicit .ts specifier.
 import { createHttpTimelineProvider } from './src/http-provider.ts';

@@ -9,16 +9,16 @@
 import {
   toEntryDisplayView,
   validateTimelineEntry,
-} from '@timelinekit/core';
+} from '@timemachinekit/core';
 import type {
   Capabilities,
   Scope,
   SubmissionStatus,
   TimelineEntry,
   TimelinePage,
-} from '@timelinekit/core';
-import { createTimelineController } from '@timelinekit/core/controller';
-import type { TimelineProvider } from '@timelinekit/core/controller';
+} from '@timemachinekit/core';
+import { createTimelineController } from '@timemachinekit/core/controller';
+import type { TimelineProvider } from '@timemachinekit/core/controller';
 
 const scope: Scope = {
   tenantId: 'tenant_bundle',

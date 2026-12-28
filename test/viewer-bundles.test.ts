@@ -9,7 +9,7 @@ function graph() {
   const module = (name: string) => ({ ['node_modules/' + name]: { bytesInOutput: 12 } });
   return {
     main: { imports: [edge('common'), edge('editor', 'dynamic-import')], inputs: {} },
-    common: { imports: [], inputs: module('@timelinekit/core/dist/index.js') },
+    common: { imports: [], inputs: module('@timemachinekit/core/dist/index.js') },
     editor: {
       imports: [edge('common'), edge('optional', 'dynamic-import')],
       inputs: module('@nobita/element/dist/editor.js'),
@@ -31,7 +31,7 @@ it.each(['m3', 'editor-input', 'editor-keyboard', 'rich-doc'])(
   (name) => {
     const modules = graph();
     modules.main.inputs = {
-      ['node_modules/@timelinekit/nobita-adapter/dist/' + name + '.js']: { bytesInOutput: 1 },
+      ['node_modules/@timemachinekit/nobita-adapter/dist/' + name + '.js']: { bytesInOutput: 1 },
     };
     expect(traceOutputs(modules, 'main').editor.has('main')).toBe(true);
   },
@@ -43,7 +43,7 @@ it('rejects omitted chunks, orphans, external imports and duplicate physical cop
   expect(() => traceOutputs({ ...graph(), orphan: optional }, 'main')).toThrow('orphan');
   const duplicate = graph();
   duplicate.main.inputs = {
-    'other/node_modules/@timelinekit/core/dist/index.js': { bytesInOutput: 42 },
+    'other/node_modules/@timemachinekit/core/dist/index.js': { bytesInOutput: 42 },
   };
   expect(() => traceOutputs(duplicate, 'main')).toThrow('duplicate module');
   const external = graph();

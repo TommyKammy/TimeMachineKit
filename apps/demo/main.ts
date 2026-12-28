@@ -17,8 +17,8 @@ import type {
   TimelineEntry,
   TimelinePage,
   VisibleEntry,
-} from '@timelinekit/core';
-import type { TimelineProvider } from '@timelinekit/core/controller';
+} from '@timemachinekit/core';
+import type { TimelineProvider } from '@timemachinekit/core/controller';
 
 const scope: Scope = {
   tenantId: 'tenant_demo',

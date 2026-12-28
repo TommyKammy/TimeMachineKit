@@ -39,8 +39,8 @@ import { fileURLToPath } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { createTimelineController } from '@timelinekit/core/controller';
-import type { TimelineController } from '@timelinekit/core/controller';
+import { createTimelineController } from '@timemachinekit/core/controller';
+import type { TimelineController } from '@timemachinekit/core/controller';
 import type { Audience, Scope } from '../packages/core/src/index.js';
 import {
   createReferenceHostServer,

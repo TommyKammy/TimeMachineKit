@@ -59,7 +59,7 @@ const report = {
     offline: true,
     overrides: {},
     reason:
-      '@timelinekit/element declares the private @timelinekit/core at the packed version; ' +
+      '@timemachinekit/element declares the private @timemachinekit/core at the packed version; ' +
       'the consumer maps that dependency to the local core tarball because neither package is published.',
   },
   tarballs: [],
@@ -268,17 +268,17 @@ function inspectTarball(tarball, expected) {
   );
   assert.deepEqual(manifest.files, expected.files, `${expected.name}: files whitelist`);
   assert.deepEqual(
-    Object.keys(manifest.dependencies ?? {}).filter((name) => !name.startsWith('@timelinekit/')),
+    Object.keys(manifest.dependencies ?? {}).filter((name) => !name.startsWith('@timemachinekit/')),
     [],
     `${expected.name}: external runtime dependencies must be zero`,
   );
   assert.deepEqual(manifest.peerDependencies ?? {}, {}, `${expected.name}: no peers`);
   assert.deepEqual(manifest.optionalDependencies ?? {}, {}, `${expected.name}: no optional deps`);
 
-  if (expected.name === '@timelinekit/element') {
+  if (expected.name === '@timemachinekit/element') {
     assert.deepEqual(
       manifest.dependencies,
-      { '@timelinekit/core': expected.coreVersion },
+      { '@timemachinekit/core': expected.coreVersion },
       `${expected.name}: packed core dependency must use the local version`,
     );
   }
@@ -329,8 +329,8 @@ function inspectTarball(tarball, expected) {
     exclusions: exclusion,
     workspaceRewriting: {
       checked: true,
-      elementCoreDependency: expected.name === '@timelinekit/element'
-        ? manifest.dependencies['@timelinekit/core']
+      elementCoreDependency: expected.name === '@timemachinekit/element'
+        ? manifest.dependencies['@timemachinekit/core']
         : null,
     },
     publish: 'not published to npm; no registry query; private/MIT retained',
@@ -348,14 +348,14 @@ function writeConsumerManifest(consumerDir, tarballs) {
     version: '0.0.0',
     private: true,
     type: 'module',
-    description: 'Empty consumer installed only from TimelineKit tarballs',
+    description: 'Empty consumer installed only from TimeMachineKit tarballs',
     dependencies: {
-      '@timelinekit/core': core,
-      '@timelinekit/element': element,
+      '@timemachinekit/core': core,
+      '@timemachinekit/element': element,
     },
     pnpm: {
       overrides: {
-        '@timelinekit/core': core,
+        '@timemachinekit/core': core,
       },
     },
   };
@@ -620,18 +620,18 @@ try {
   const elementManifest = JSON.parse(
     run('tar', ['-xOzf', elementTarball, 'package/package.json']),
   );
-  assert.equal(coreManifest.version, elementManifest.dependencies['@timelinekit/core']);
+  assert.equal(coreManifest.version, elementManifest.dependencies['@timemachinekit/core']);
 
   report.tarballs = [
     inspectTarball(coreTarball, {
-      name: '@timelinekit/core',
+      name: '@timemachinekit/core',
       short: 'core',
       version: coreManifest.version,
       files: ['dist', 'schema'],
       coreVersion: coreManifest.version,
     }),
     inspectTarball(elementTarball, {
-      name: '@timelinekit/element',
+      name: '@timemachinekit/element',
       short: 'element',
       version: elementManifest.version,
       files: ['dist'],
@@ -670,21 +670,21 @@ try {
   assert.ok(existsSync(path.join(consumerDir, 'pnpm-lock.yaml')), 'consumer lockfile missing');
 
   const resolution = {
-    '@timelinekit/core/package.json': assertInsideConsumer(
-      path.join(consumerDir, 'node_modules', '@timelinekit', 'core', 'package.json'),
+    '@timemachinekit/core/package.json': assertInsideConsumer(
+      path.join(consumerDir, 'node_modules', '@timemachinekit', 'core', 'package.json'),
       consumerDir,
-      '@timelinekit/core',
+      '@timemachinekit/core',
     ),
-    '@timelinekit/element/package.json': assertInsideConsumer(
-      path.join(consumerDir, 'node_modules', '@timelinekit', 'element', 'package.json'),
+    '@timemachinekit/element/package.json': assertInsideConsumer(
+      path.join(consumerDir, 'node_modules', '@timemachinekit', 'element', 'package.json'),
       consumerDir,
-      '@timelinekit/element',
+      '@timemachinekit/element',
     ),
     coreVersion: JSON.parse(
-      readFileSync(path.join(consumerDir, 'node_modules', '@timelinekit', 'core', 'package.json'), 'utf8'),
+      readFileSync(path.join(consumerDir, 'node_modules', '@timemachinekit', 'core', 'package.json'), 'utf8'),
     ).version,
     elementVersion: JSON.parse(
-      readFileSync(path.join(consumerDir, 'node_modules', '@timelinekit', 'element', 'package.json'), 'utf8'),
+      readFileSync(path.join(consumerDir, 'node_modules', '@timemachinekit', 'element', 'package.json'), 'utf8'),
     ).version,
     workspaceSourceNotUsed: true,
   };
@@ -692,11 +692,11 @@ try {
   assert.equal(resolution.elementVersion, elementManifest.version);
   // A correct top-level version can still mask a stale nested core after
   // replacing tarballs. Resolve from the installed element's physical path.
-  const fromElement = createRequire(resolution['@timelinekit/element/package.json']);
-  const nestedCore = fromElement.resolve('@timelinekit/core/package.json');
+  const fromElement = createRequire(resolution['@timemachinekit/element/package.json']);
+  const nestedCore = fromElement.resolve('@timemachinekit/core/package.json');
   assert.equal(
     assertInsideConsumer(nestedCore, consumerDir, 'element -> core'),
-    resolution['@timelinekit/core/package.json'],
+    resolution['@timemachinekit/core/package.json'],
     'the host and element must use the same installed core',
   );
   report.resolution = resolution;

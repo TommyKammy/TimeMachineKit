@@ -1,7 +1,7 @@
 /** Same-origin negotiated conversation transport. Browser bundlers resolve core .js imports to TypeScript. */
 import { readActivitySummary } from '../../../packages/core/src/controller/activity-summary.js';
 import type { ConversationHistory, SummaryRequest } from '../../../packages/core/src/controller/history.js';
-import type { ReadonlyScope } from '@timelinekit/core';
+import type { ReadonlyScope } from '@timemachinekit/core';
 import {
   validateConversationSnapshot,
   validateConversationPage,
