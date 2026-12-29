@@ -393,7 +393,7 @@ export class TimelineComposer {
     if (this.#destroyed) {
       return;
     }
-    const wasFrozen = this.getDraftState().frozen;
+    const frozenAudience = this.getDraftState().frozen ? this.#state?.submission.audience : undefined;
     this.#state = state;
     const contextKey = [
       state.context.viewerKey,
@@ -409,13 +409,15 @@ export class TimelineComposer {
       const held = state.generations.accessVersionChanged &&
         contextKey === this.#lastContextKey &&
         state.generations.access === this.#lastAccessGeneration + 1 &&
-        !wasFrozen && this.#settings.canComment
+        this.#settings.canComment
         ? new Map(this.#drafts) : null;
+      if (frozenAudience) held?.delete(frozenAudience);
       this.#lastContextKey = contextKey;
       this.#lastAccessGeneration = state.generations.access;
       this.#hideUntilCapabilities = true;
-      this.#resetDrafts();
-      this.#heldDrafts = held;
+      this.#resetDrafts(held);
+      // A host abort listener can synchronously switch viewer or destroy the view.
+      if (this.#state !== state || this.#destroyed) return;
     }
     if (this.#settings.canComment !== this.#lastCanComment) {
       if (!this.#settings.canComment) {
@@ -1015,12 +1017,11 @@ export class TimelineComposer {
     return generation;
   }
 
-  #resetDrafts(): void {
+  #resetDrafts(held: Map<Audience, string> | null = null): void {
     this.#composing = false;
-    this.#heldDrafts = null;
+    this.#heldDrafts = held;
     this.#drafts.clear();
     this.#textarea.value = '';
-    this.#unmount();
     this.#lastDraftSignature = '';
     this.#lastCommittedSubmissionId = null;
     this.#lastAnnounceKey = '';
@@ -1028,6 +1029,7 @@ export class TimelineComposer {
     // place it would be taken by the next view render and announced as if it
     // described the new generation.
     this.#announcement = null;
+    this.#unmount();
   }
 
   #runSubmit(): void {

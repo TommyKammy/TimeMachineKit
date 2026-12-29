@@ -847,3 +847,44 @@ test('retains the dirty signal without exposing text during recovery', async ({ 
   await release(3);
   await expect(page.locator(TEXTAREA)).toHaveValue('unsent');
 });
+
+test('a synchronous viewer switch on composer unmount discards held text', async ({ page }) => {
+  await openFixture(page);
+  await page.evaluate(async () => {
+    const url = '/test/browser/support/page-harness.ts';
+    const harness = await import(/* @vite-ignore */ url);
+    harness.setupFunctional({
+      commenting: true, accessVersions: ['before'], accessVersion: 'after',
+      onComposerMount({ signal }: {signal: AbortSignal}) {
+        signal.addEventListener('abort', () => {
+          const controller = window.__tk!.controller!;
+          void controller.setContext({...controller.getState().context, viewerKey: 'B'});
+        }, {once:true});
+      },
+    });
+  });
+  await waitForComposer(page);
+  await page.locator(TEXTAREA).fill('A only');
+  await page.evaluate(() => window.__tk!.controller!.refresh());
+  await waitForComposer(page);
+  expect(await page.evaluate(() => window.__tk!.controller!.getState().context.viewerKey)).toBe('B');
+  await expect(page.locator(TEXTAREA)).toHaveValue('');
+  expect(await page.evaluate(() => window.__tk!.instance!.getDraftState().hasDraft)).toBe(false);
+});
+
+test('recovery discards only the frozen audience when both remain authorized', async ({ page }) => {
+  await openFixture(page);
+  await setupHarness(page, 'setupFunctional', {
+    commenting: true, accessVersions: ['before'], accessVersion: 'after', submissionPollIntervalMs: 60_000,
+  });
+  await waitForComposer(page);
+  await page.locator(TEXTAREA).fill('unsent internal note');
+  await page.locator(`${HOST} input[value="participants"]`).check();
+  await page.locator(TEXTAREA).fill('pending participants comment');
+  await page.locator(SUBMIT).click();
+  await expect(page.locator(TEXTAREA)).toHaveAttribute('readonly', '');
+  await page.evaluate(() => window.__tk!.controller!.refresh());
+  await expect(page.locator(TEXTAREA)).toHaveValue('');
+  await page.locator(`${HOST} input[value="internal"]`).check();
+  await expect(page.locator(TEXTAREA)).toHaveValue('unsent internal note');
+});
