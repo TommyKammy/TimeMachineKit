@@ -1,6 +1,6 @@
 import { codeOf, sameScope } from "./access.js";
 import { actionButton, createElement } from "./dom.js";
-import { validateSubmissionStatus, type Audience, type ReadonlyScope } from "@timemachinekit/core";
+import { validateSubmissionStatus, type SubmissionStatus, type Audience, type ReadonlyScope } from "@timemachinekit/core";
 import { createEditor } from "@nobita-editor/element/lite";
 import { draftDoc, richDataFromDoc } from "./rich-doc.js";
 import { installComposerInput } from "./editor-input.js";
@@ -62,10 +62,10 @@ export interface RichSubmissionRequest {
 }
 export type RichSubmissionState =
   | { readonly status: "idle" }
-  | { readonly status: "pending" | "unknown" | "committed" | "rejected" | "expired"; readonly request: RichSubmissionRequest };
+  | { readonly status: "pending" | "unknown" | "committed" | "rejected" | "expired" | "CONTRACT_INVALID"; readonly request: RichSubmissionRequest };
 export interface RichSubmissionTransport {
-  submit(request: RichSubmissionRequest): Promise<{status: "pending"|"unknown"|"committed"|"rejected"|"expired"}>;
-  lookup(submissionId: string): Promise<{status: "pending"|"unknown"|"committed"|"rejected"|"expired"}>;
+  submit(request: RichSubmissionRequest): Promise<SubmissionStatus>;
+  lookup(submissionId: string): Promise<SubmissionStatus>;
 }
 /** One instance belongs to one scope, viewer, access generation and audience. */
 export function createRichSubmissionCoordinator(options: {
@@ -86,7 +86,7 @@ export function createRichSubmissionCoordinator(options: {
     try {
       const result = lookup ? await options.transport.lookup(request.submissionId) : await options.transport.submit(request);
       const checked = validateSubmissionStatus(result);
-      if (!checked.ok || (checked.value.status === "committed" && (checked.value.receipt.submissionId !== request.submissionId || !sameScope(checked.value.receipt.scope, options.scope)))) { if (alive) publish({status:"expired",request}); }
+      if (!checked.ok || (checked.value.status === "committed" && (checked.value.receipt.submissionId !== request.submissionId || !sameScope(checked.value.receipt.scope, options.scope)))) { if (alive) publish({status:"CONTRACT_INVALID",request}); }
       else if (alive) publish({status:checked.value.status,request});
     } catch (error) {
       const code = codeOf(error);
@@ -110,7 +110,7 @@ export function createRichSubmissionCoordinator(options: {
       await run(request,true);
       if (alive && !busy && state.status === "unknown") await run(request,false);
     },
-    lookup: async () => { if (alive && !busy && (state.status === "unknown" || state.status === "pending")) await run(state.request,true); },
+    lookup: async () => { if (alive && !busy && (state.status === "unknown" || state.status === "pending" || state.status === "CONTRACT_INVALID")) await run(state.request,true); },
     reset: () => { if (alive && !busy && ["committed","rejected"].includes(state.status)) publish({status:"idle"}); },
     destroy: () => { alive = false; state = Object.freeze({status:"idle"}); },
   });
@@ -144,10 +144,10 @@ export function mountManagedNobitaComposer(container: HTMLElement, options: {
     onChange: state => {
       if (revoked) return;
       if (state.status !== "idle" || !terminalAnnouncement) status.textContent = options.labels?.[state.status] ?? state.status;
-      lookup.hidden = state.status !== "pending" && state.status !== "unknown";
+      lookup.hidden = state.status !== "pending" && state.status !== "unknown" && state.status !== "CONTRACT_INVALID";
       retry.hidden = state.status !== "unknown";
       if (state.status !== "idle") terminalAnnouncement = false;
-      composer.setReadonly(state.status === "pending" || state.status === "unknown" || state.status === "expired");
+      composer.setReadonly(state.status === "pending" || state.status === "unknown" || state.status === "expired" || state.status === "CONTRACT_INVALID");
       options.onChange?.(state);
       if (revoked) return;
       if (state.status === "committed" || state.status === "rejected") {

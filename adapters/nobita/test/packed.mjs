@@ -206,6 +206,20 @@ try {
   await c.submit(body); await c.retry(); const same=calls.length===2 && calls[0]===calls[1] && Object.isFrozen(calls[0].body);
   const beforePendingRetry=calls.length; await c.retry(); const pendingNoResend=calls.length===beforePendingRetry;
   const p=c.lookup(); c.destroy(); resolveLate({status:'unknown'}); await p; const late=c.state()===null && seen.join(',')==='pending,unknown,pending,unknown,pending,pending,pending';
+  const scope={tenantId:'t',subject:{type:'ticket',id:'1'}};
+  const receipt={scope,submissionId:'id',entryId:'e',committedAt:'2026-01-01T00:00:00.000Z',projection:'ready'};
+  let submits=0;
+  const responses=[{status:'committed',receipt:{...receipt,submissionId:'other'}},{status:'committed',receipt:{...receipt,scope:{...scope,tenantId:'other'}}},{status:'committed',receipt}];
+  const invalid=createRichSubmissionCoordinator({scope,audience:'internal',newSubmissionId:()=> 'id',transport:{
+    submit:async()=>{submits++;return {status:'committed'}},lookup:async()=>responses.shift()
+  }});
+  await invalid.submit(body);
+  for(let i=0;i<3;i++){
+    await invalid.retry();
+    if(invalid.state()?.status!=='CONTRACT_INVALID'||submits!==1) throw Error('Invalid receipt accepted or retried');
+    await invalid.lookup();
+  }
+  if(invalid.state()?.status!=='committed') throw Error('Valid receipt rejected');
   let invoked=0, disposed; const reentrant=createRichSubmissionCoordinator({scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',newSubmissionId:()=> 'other',onChange:s=>{if(s.status==='pending') reentrant.destroy();},transport:{submit:async()=>{invoked++;return {status:'unknown'}},lookup:async()=>({status:'unknown'})}}); await reentrant.submit(body); disposed=invoked===0 && reentrant.state()===null;
   let lateResolve; const raceHost=document.createElement('div'); document.body.append(raceHost); const raced=[]; const managed=api.mountManagedNobitaComposer(raceHost,{scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',accessVersion:'old',newSubmissionId:()=> 'race',onChange:s=>raced.push(s.status),transport:{submit:async()=>({status:'unknown'}),lookup:()=>new Promise(resolve=>lateResolve=resolve)}}); managed.focus(); const raceSurface=raceHost.lastElementChild.firstElementChild.shadowRoot; const raceTarget=raceSurface.activeElement; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'secret'})); raceHost.querySelectorAll('button')[2].click(); await new Promise(r=>setTimeout(r,0)); const frozenBefore=managed.snapshot()?.plainText; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'leak'})); const frozen=managed.snapshot()?.plainText===frozenBefore && raceHost.querySelectorAll('button')[2].disabled; const racePending=managed.lookup(); managed.updateAccessVersion('new'); lateResolve({status:'unknown'}); await racePending; const accessRace=managed.state()===null && managed.snapshot()===null && raceHost.textContent==='' && raced.join(',')==='pending,unknown,pending';
   let accessLost=0; const denied=createRichSubmissionCoordinator({scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',newSubmissionId:()=> 'denied',onAccessLost:()=>accessLost++,transport:{submit:async()=>{throw Object.assign(new Error('denied'),{code:'FORBIDDEN'});},lookup:async()=>({status:'unknown'})}}); await denied.submit(body); denied.destroy(); const forbidden=accessLost===1 && denied.state()===null;

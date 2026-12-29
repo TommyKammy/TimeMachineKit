@@ -114,3 +114,20 @@ Use the same authenticated main scope and version as the mounted viewer.
 The panel listens for changes and registers for synchronous disposal. A reply uses both
 its ID and the parent ID. Viewing it through the lazy viewer keeps the editor unloaded.
 See the [summary guide and measurements](../../docs/measurements/v0.4-m3.md).
+
+Both transport methods return core `SubmissionStatus`. For example, a successful submit or lookup returns the server receipt:
+
+```ts
+return {
+  status: "committed",
+  receipt: {
+    scope: {tenantId: "t", subject: {type: "ticket", id: "1"}},
+    submissionId: "id", entryId: "e",
+    committedAt: "2026-01-01T00:00:00.000Z", projection: "ready"
+  }
+};
+```
+
+Malformed responses and receipts for a different scope or submission produce
+`onChange` status `CONTRACT_INVALID`. The draft stays frozen and only lookup
+is available. A server response of `{status: "expired"}` requires manual reconciliation.
