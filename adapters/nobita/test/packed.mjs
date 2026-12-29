@@ -183,6 +183,25 @@ try {
   if(typeof globalThis.timeline!=='function'||Object.keys(globalThis.optional||{}).length!==11||Object.entries(required).some(([key,name])=>typeof globalThis.optional[key]?.[name]!=='function')) throw Error('Optimized complete consumer missing exports');
   globalThis.api=globalThis.optional.a;
  });
+ for(const managed of [false,true]){
+  await page.evaluate(managed=>{
+    const slot=document.createElement('div'); slot.id='compact';
+    const before=document.createElement('button'); slot.append(before); document.body.prepend(slot);
+    const options={dictionary:{'Document body':'文書本文','Document title':'文書タイトル'},onSend(){}};
+    globalThis.compact=managed?api.mountManagedNobitaComposer(slot,{...options,bodyLabel:'コメント本文',
+      scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',accessVersion:'v',newSubmissionId:()=> 'id',
+      transport:{submit:async()=>({status:'pending'}),lookup:async()=>({status:'pending'})}}):api.mountNobitaComposer(slot,options);
+    before.focus();
+  },managed);
+  const slot=page.locator('#compact');
+  assert.equal(await slot.locator('.nb-title').isVisible(),false);
+  assert.equal(await slot.getByRole('textbox').count(),1);
+  if(managed) assert.equal(await slot.getByRole('status').textContent(),'');
+  await page.keyboard.press('Tab');
+  assert.ok(await slot.getByRole('textbox',{name:managed?'コメント本文':'文書本文'}).evaluate(el=>el.matches(':focus')));
+  assert.ok((await slot.boundingBox()).height<200);
+  await page.evaluate(()=>{compact.destroy();document.querySelector('#compact').remove()});
+ }
  const result=await page.evaluate(async()=>{
   const {mountNobitaComposer,renderRichBody,createRichSubmissionCoordinator}=globalThis.api;
   const data={blocks:[{type:'paragraph',children:[{type:'text',text:'日本語',marks:[{type:'bold'}]},{type:'break'},{type:'text',text:'link',marks:[{type:'link',href:'https://example.com/'}]}]},{type:'bulletList',items:[{type:'paragraph',children:[{type:'text',text:'item',marks:[]}]}]}]};

@@ -131,3 +131,9 @@ return {
 Malformed responses and receipts for a different scope or submission produce
 `onChange` status `CONTRACT_INVALID`. The draft stays frozen and only lookup
 is available. A server response of `{status: "expired"}` requires manual reconciliation.
+
+Both standalone composers hide the document title. Pass a Nobita `dictionary`
+and optionally `bodyLabel: "コメント本文"` to override its "Document body"
+translation. Managed idle text defaults to empty and accepts `labels.idle`.
+Set `--tmk-composer-padding` (8px), `--tmk-composer-min-height` (0px) or
+`--tmk-composer-tail-height` (3em) on the slot to adjust spacing.
