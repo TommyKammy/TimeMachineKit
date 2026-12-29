@@ -3,7 +3,7 @@
 For rich editing, install the adapter with its peers from npm. Standard timelines do not need this adapter.
 
 ```sh
-npm install --save-exact @timemachinekit/nobita-adapter@0.8.0 @timemachinekit/core@0.8.0 @nobita-editor/core@0.2.0 @nobita-editor/element@0.2.0
+npm install --save-exact @timemachinekit/nobita-adapter@0.8.1 @timemachinekit/core@0.8.1 @nobita-editor/core@0.2.0 @nobita-editor/element@0.2.0
 ```
 
 For 0.8.0, upgrade both Nobita peers together from 0.1.1 to 0.2.0. Both composers offer paragraphs and bullet lists. Typing Japanese text after `**太字**` applies bold. Pasting the same text preserves the asterisks.
