@@ -281,6 +281,7 @@ T3 で `submit` / `resolveSubmission` / `retrySubmission` を実装しました�
 
 - 入力は native `<textarea>` と radio / button のみです。Enter は改行、送信はボタンだけです。IME composition 中に送信する shortcut はありません。
 - audience 既定は `internal`（許可されていなければ許可された方）で、文字ラベルと背景でも区別します。audience 別 draft はメモリ内だけで、切替時の自動転記、`localStorage` / `sessionStorage` / IndexedDB 保存を行いません。
+- 標準 composer は同じ scope・viewerKey でページの `accessVersion` 変更による再取得が始まった場合だけ（`generations.accessVersionChanged`）、未送信の下書きを画面から外してメモリ内に一時保留します。再取得成功時に投稿可能な audience の文だけを元の宛先に復元します。上限を超える文は編集してから送信します。送信中・結果待ちで凍結した宛先の本文は破棄し、別の宛先の未送信下書きは個別に判定します。再取得失敗、投稿不可、明示的な access 無効化、権限エラー（VIEW_CHANGED を含む）、scope・viewerKey 変更、破棄時には復元しません。旧一覧や送信結果、ホスト独自の投稿欄にはこの例外を適用しません。
 - `sending` / `pending` / `unknown` は editor・audience・送信を凍結します。`committed` は送信 draft だけを消し、`rejected` は送信 text を編集可能な draft に戻します（次の送信は新しい ID）。`expired` / 照合待ちは編集を凍結します。
 - 状態に応じて「状態を確認」「同じコメントを再送」を出し、標準の送信結果 notice は host composer でも隠しません。result action は入力 form の外側にあり、`readonly` で入力欄を外しても未解決投稿の照会は残します（再送は `readonly` 中は出しません）。
 - `retryAfterMs` がある pending / unknown では、element が手動の status action を待機時間だけ無効化し、待機を文字で示します。headless controller は注入 scheduler がなければ暗黙の clock を持たず、手動照会は即時・同時 1 件です。自動照会は `retryAfterMs` と最小 interval を守ります。

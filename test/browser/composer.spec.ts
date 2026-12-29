@@ -787,3 +787,104 @@ test.describe('T3 composer submission states', () => {
       .toBe(4);
   });
 });
+
+for (const change of ['deletion', 'permission', 'viewer', 'scope', 'frozen', 'failed recovery'] as const) {
+  test(`access version recovery and unsent text after ${change}`, async ({ page }) => {
+    await openFixture(page);
+    await setupHarness(page, 'setupFunctional', { commenting: true, submissionPollIntervalMs: 60_000,
+      accessVersions: ['before-delete'], accessVersion: 'after-delete',
+      failListCall: change === 'failed recovery' ? 3 : 0,
+    });
+    await waitForComposer(page);
+    await page.locator(TEXTAREA).fill('my draft');
+    if (change === 'frozen') {
+      await page.locator(SUBMIT).click();
+      await expect(page.locator(TEXTAREA)).toHaveAttribute('readonly', '');
+    }
+    await page.evaluate(async (change) => {
+      const tk = window.__tk!;
+      const controller = tk.controller!;
+      tk.setEntries([]);
+      const context = controller.getState().context;
+      if (change === 'viewer' || change === 'scope') {
+        await controller.setContext(change === 'viewer'
+          ? { ...context, viewerKey: 'other' }
+          : { ...context, scope: { ...context.scope, subject: { type: 'incident', id: 'other' } } });
+        return;
+      }
+      if (change === 'permission') tk.setCapabilities({commentAudiences:['participants'],maxCommentBytes:16384});
+      await controller.refresh();
+      if (tk.calls.length !== 3) throw Error('Expected one recovery fetch');
+      if (change === 'permission' || change === 'failed recovery') {
+        tk.setCapabilities({commentAudiences:['internal'],maxCommentBytes:16384});
+        await controller.refresh();
+      }
+    }, change);
+    await expect(page.locator(TEXTAREA)).toBeVisible();
+    await expect(page.locator(TEXTAREA)).toHaveValue(change === 'deletion' ? 'my draft' : '');
+    if (change === 'deletion') await expect(page.locator(`${HOST} [part~="entry"]`)).toHaveCount(0);
+  });
+}
+
+test('retains the dirty signal without exposing text during recovery', async ({ page }) => {
+  await openFixture(page);
+  await setupHarness(page, 'setupFunctional', {
+    commenting: true, manual: true, accessVersions: ['before'], accessVersion: 'after',
+  });
+  const release = async (call: number) => {
+    await expect.poll(() => page.evaluate(() => window.__tk!.calls.length)).toBe(call);
+    await page.evaluate(() => window.__tk!.release());
+  };
+  await release(1);
+  await waitForComposer(page);
+  await page.locator(TEXTAREA).fill('unsent');
+  await page.evaluate(() => { void window.__tk!.controller!.refresh(); });
+  await release(2);
+  await expect(page.locator(TEXTAREA)).toHaveCount(0);
+  expect(await page.evaluate(() => window.__tk!.instance!.getDraftState())).toEqual({hasDraft:true,frozen:false});
+  expect(await page.evaluate(() => window.__events!.filter(e => e.type === 'timeline-draft-state').at(-1)?.detail))
+    .toMatchObject({hasDraft:true,frozen:false});
+  await release(3);
+  await expect(page.locator(TEXTAREA)).toHaveValue('unsent');
+});
+
+test('a synchronous viewer switch on composer unmount discards held text', async ({ page }) => {
+  await openFixture(page);
+  await page.evaluate(async () => {
+    const url = '/test/browser/support/page-harness.ts';
+    const harness = await import(/* @vite-ignore */ url);
+    harness.setupFunctional({
+      commenting: true, accessVersions: ['before'], accessVersion: 'after',
+      onComposerMount({ signal }: {signal: AbortSignal}) {
+        signal.addEventListener('abort', () => {
+          const controller = window.__tk!.controller!;
+          void controller.setContext({...controller.getState().context, viewerKey: 'B'});
+        }, {once:true});
+      },
+    });
+  });
+  await waitForComposer(page);
+  await page.locator(TEXTAREA).fill('A only');
+  await page.evaluate(() => window.__tk!.controller!.refresh());
+  await waitForComposer(page);
+  expect(await page.evaluate(() => window.__tk!.controller!.getState().context.viewerKey)).toBe('B');
+  await expect(page.locator(TEXTAREA)).toHaveValue('');
+  expect(await page.evaluate(() => window.__tk!.instance!.getDraftState().hasDraft)).toBe(false);
+});
+
+test('recovery discards only the frozen audience when both remain authorized', async ({ page }) => {
+  await openFixture(page);
+  await setupHarness(page, 'setupFunctional', {
+    commenting: true, accessVersions: ['before'], accessVersion: 'after', submissionPollIntervalMs: 60_000,
+  });
+  await waitForComposer(page);
+  await page.locator(TEXTAREA).fill('unsent internal note');
+  await page.locator(`${HOST} input[value="participants"]`).check();
+  await page.locator(TEXTAREA).fill('pending participants comment');
+  await page.locator(SUBMIT).click();
+  await expect(page.locator(TEXTAREA)).toHaveAttribute('readonly', '');
+  await page.evaluate(() => window.__tk!.controller!.refresh());
+  await expect(page.locator(TEXTAREA)).toHaveValue('');
+  await page.locator(`${HOST} input[value="internal"]`).check();
+  await expect(page.locator(TEXTAREA)).toHaveValue('unsent internal note');
+});

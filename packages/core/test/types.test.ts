@@ -122,7 +122,7 @@ const CONTROLLER_STATE_KEYS = [
   'contractViolation',
   'submission',
 ] as const;
-const GENERATIONS_KEYS = ['session', 'access', 'list'] as const;
+const GENERATIONS_KEYS = ['session', 'access', 'list', 'accessVersionChanged'] as const;
 const PAGINATION_KEYS = [
   'loadingMore',
   'autoFollowStopped',

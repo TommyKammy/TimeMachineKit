@@ -183,6 +183,25 @@ try {
   if(typeof globalThis.timeline!=='function'||Object.keys(globalThis.optional||{}).length!==11||Object.entries(required).some(([key,name])=>typeof globalThis.optional[key]?.[name]!=='function')) throw Error('Optimized complete consumer missing exports');
   globalThis.api=globalThis.optional.a;
  });
+ for(const managed of [false,true]){
+  await page.evaluate(managed=>{
+    const slot=document.createElement('div'); slot.id='compact';
+    const before=document.createElement('button'); slot.append(before); document.body.prepend(slot);
+    const options={dictionary:{'Document body':'文書本文','Document title':'文書タイトル'},onSend(){}};
+    globalThis.compact=managed?api.mountManagedNobitaComposer(slot,{...options,bodyLabel:'コメント本文',
+      scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',accessVersion:'v',newSubmissionId:()=> 'id',
+      transport:{submit:async()=>({status:'pending'}),lookup:async()=>({status:'pending'})}}):api.mountNobitaComposer(slot,options);
+    before.focus();
+  },managed);
+  const slot=page.locator('#compact');
+  assert.equal(await slot.locator('.nb-title').isVisible(),false);
+  assert.equal(await slot.getByRole('textbox').count(),1);
+  if(managed) assert.equal(await slot.getByRole('status').textContent(),'');
+  await page.keyboard.press('Tab');
+  assert.ok(await slot.getByRole('textbox',{name:managed?'コメント本文':'文書本文'}).evaluate(el=>el.matches(':focus')));
+  assert.ok((await slot.boundingBox()).height<200);
+  await page.evaluate(()=>{compact.destroy();document.querySelector('#compact').remove()});
+ }
  const result=await page.evaluate(async()=>{
   const {mountNobitaComposer,renderRichBody,createRichSubmissionCoordinator}=globalThis.api;
   const data={blocks:[{type:'paragraph',children:[{type:'text',text:'日本語',marks:[{type:'bold'}]},{type:'break'},{type:'text',text:'link',marks:[{type:'link',href:'https://example.com/'}]}]},{type:'bulletList',items:[{type:'paragraph',children:[{type:'text',text:'item',marks:[]}]}]}]};
@@ -206,8 +225,51 @@ try {
   await c.submit(body); await c.retry(); const same=calls.length===2 && calls[0]===calls[1] && Object.isFrozen(calls[0].body);
   const beforePendingRetry=calls.length; await c.retry(); const pendingNoResend=calls.length===beforePendingRetry;
   const p=c.lookup(); c.destroy(); resolveLate({status:'unknown'}); await p; const late=c.state()===null && seen.join(',')==='pending,unknown,pending,unknown,pending,pending,pending';
+  const scope={tenantId:'t',subject:{type:'ticket',id:'1'}};
+  const receipt={scope,submissionId:'id',entryId:'e',committedAt:'2026-01-01T00:00:00.000Z',projection:'ready'};
+  let submits=0;
+  const responses=[{status:'committed',receipt:{...receipt,submissionId:'other'}},{status:'committed',receipt:{...receipt,scope:{...scope,tenantId:'other'}}},{status:'committed',receipt}];
+  const invalid=createRichSubmissionCoordinator({scope,audience:'internal',newSubmissionId:()=> 'id',transport:{
+    submit:async()=>{submits++;return {status:'committed'}},lookup:async()=>responses.shift()
+  }});
+  await invalid.submit(body);
+  for(let i=0;i<3;i++){
+    await invalid.retry();
+    if(invalid.state()?.status!=='CONTRACT_INVALID'||submits!==1) throw Error('Invalid receipt accepted or retried');
+    await invalid.lookup();
+  }
+  if(invalid.state()?.status!=='committed') throw Error('Valid receipt rejected');
+  const observerError = Error('observer');
+  const malformed = createRichSubmissionCoordinator({scope,audience:'internal',newSubmissionId:()=> 'id',
+    transport:{submit:async()=>{throw Object.assign(Error(),{code:'CONTRACT_INVALID'})},lookup:async()=>({status:'committed',receipt})},
+    onChange:s=>{if(s.status==='CONTRACT_INVALID') throw observerError}});
+  try { await malformed.submit(body); } catch (error) { if(error!==observerError) throw error; }
+  await malformed.retry();
+  if(malformed.state()?.status!=='CONTRACT_INVALID') throw Error('Transport contract error became retryable');
+  await malformed.lookup();
+  if(malformed.state()?.status!=='committed') throw Error('Observer error blocked lookup');
   let invoked=0, disposed; const reentrant=createRichSubmissionCoordinator({scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',newSubmissionId:()=> 'other',onChange:s=>{if(s.status==='pending') reentrant.destroy();},transport:{submit:async()=>{invoked++;return {status:'unknown'}},lookup:async()=>({status:'unknown'})}}); await reentrant.submit(body); disposed=invoked===0 && reentrant.state()===null;
   let lateResolve; const raceHost=document.createElement('div'); document.body.append(raceHost); const raced=[]; const managed=api.mountManagedNobitaComposer(raceHost,{scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',accessVersion:'old',newSubmissionId:()=> 'race',onChange:s=>raced.push(s.status),transport:{submit:async()=>({status:'unknown'}),lookup:()=>new Promise(resolve=>lateResolve=resolve)}}); managed.focus(); const raceSurface=raceHost.lastElementChild.firstElementChild.shadowRoot; const raceTarget=raceSurface.activeElement; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'secret'})); raceHost.querySelectorAll('button')[2].click(); await new Promise(r=>setTimeout(r,0)); const frozenBefore=managed.snapshot()?.plainText; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'leak'})); const frozen=managed.snapshot()?.plainText===frozenBefore && raceHost.querySelectorAll('button')[2].disabled; const racePending=managed.lookup(); managed.updateAccessVersion('new'); lateResolve({status:'unknown'}); await racePending; const accessRace=managed.state()===null && managed.snapshot()===null && raceHost.textContent==='' && raced.join(',')==='pending,unknown,pending';
+  for(const code of ['FORBIDDEN','UNAUTHENTICATED','ACCESS_DENIED','SESSION_EXPIRED','VIEW_CHANGED']){
+    for(const lookup of [false,true]){
+      const slot=document.createElement('div'); document.body.append(slot);
+      let lost=0;
+      const fail=async()=>{throw Object.assign(Error(),{code})};
+      const editor=api.mountManagedNobitaComposer(slot,{scope,audience:'internal',accessVersion:'v1',
+        newSubmissionId:()=> 'id',onAccessLost:()=>lost++,transport:{submit:lookup?async()=>({status:'pending'}):fail,lookup:fail}});
+      editor.focus();
+      slot.lastElementChild.firstElementChild.shadowRoot.activeElement.dispatchEvent(new InputEvent('beforeinput',
+        {bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'draft'}));
+      if(editor.snapshot()?.plainText!=='draft') throw Error('Missing draft');
+      slot.querySelectorAll('button')[2].click();
+      await new Promise(resolve=>setTimeout(resolve,0));
+      if(lookup) await editor.lookup();
+      if(lost!==1||editor.state()!==null||editor.snapshot()!==null||slot.childElementCount) throw Error(code);
+      editor.updateAccessVersion('v2');
+      if(lost!==1) throw Error('Duplicate access loss');
+      slot.remove();
+    }
+  }
   let accessLost=0; const denied=createRichSubmissionCoordinator({scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',newSubmissionId:()=> 'denied',onAccessLost:()=>accessLost++,transport:{submit:async()=>{throw Object.assign(new Error('denied'),{code:'FORBIDDEN'});},lookup:async()=>({status:'unknown'})}}); await denied.submit(body); denied.destroy(); const forbidden=accessLost===1 && denied.state()===null;
   return {roundtrip,readonlyPaste,safeRender,unknownSafe,unsafeSafe,literal,revoked,same,late,imeGuard,pendingNoResend,disposed,accessRace,forbidden,frozen,pasted};
  });

@@ -1,7 +1,8 @@
-import { codeOf, sameScope } from "./access.js";
+import { authError, codeOf, sameScope } from "./access.js";
 import { actionButton, createElement } from "./dom.js";
-import { validateSubmissionStatus, type Audience, type ReadonlyScope } from "@timemachinekit/core";
-import { createEditor } from "@nobita-editor/element/lite";
+import { validateSubmissionStatus, type SubmissionStatus, type Audience, type ReadonlyScope } from "@timemachinekit/core";
+import { adoptRootStyles } from "./styles.js";
+import { createEditor, type NobitaDictionary } from "@nobita-editor/element/lite";
 import { draftDoc, richDataFromDoc } from "./rich-doc.js";
 import { installComposerInput } from "./editor-input.js";
 import { normalizeRichData, validateRichBody, type RichBody } from "@timemachinekit/core/v2/rich";
@@ -13,7 +14,12 @@ export interface ComposerHandle {
   setReadonly(readonly: boolean): void;
   destroy(): void;
 }
-export interface ComposerOptions {
+interface ComposerPresentation {
+  dictionary?: NobitaDictionary;
+  bodyLabel?: string;
+}
+
+export interface ComposerOptions extends ComposerPresentation {
   /** Called only for a validated immutable snapshot, by the explicit Send button. */
   onSend(body: RichBody): void | Promise<void>;
   onInvalid?(): void;
@@ -30,8 +36,22 @@ export function mountNobitaComposer(container: HTMLElement, options: ComposerOpt
   wrapper.append(surface, button); container.append(wrapper);
   const initial = options.initialBody ? validateRichBody(options.initialBody) : null;
   if (options.initialBody && !initial?.ok) { wrapper.remove(); throw Error("Unsupported rich body"); }
-  let editor: ReturnType<typeof createEditor> | null = createEditor(surface, initial?.ok ? {doc:draftDoc(initial.value)} : {});
+  let editor: ReturnType<typeof createEditor> | null = createEditor(surface, {
+    ...(initial?.ok ? {doc:draftDoc(initial.value)} : {}),
+    dictionary: {...options.dictionary, ...(options.bodyLabel ? {"Document body":options.bodyLabel} : {})},
+  });
   const root = editor.root;
+  const title = root.querySelector<HTMLElement>(".nb-title");
+  if (title) title.inert = true;
+  const releaseStyles = adoptRootStyles(root, `
+    .nb-title{display:none}
+    :host{
+      --nb-min-height:var(--tmk-composer-min-height,0px);
+      --nb-page-padding-y:var(--tmk-composer-padding,8px);
+      --nb-page-padding-x:var(--tmk-composer-padding,8px);
+      --nb-page-padding-bottom:0px;
+      --nb-tail-min-height:var(--tmk-composer-tail-height,3em)
+    }`);
   const keyboardEvents = new AbortController();
   installComposerInput(root, keyboardEvents.signal, () => editor, () => locked || composing, (value) => { composing = value; });
   const snapshot = (): RichBody | null => {
@@ -47,7 +67,7 @@ export function mountNobitaComposer(container: HTMLElement, options: ComposerOpt
   });
   return Object.freeze({ snapshot, focus: () => { if (alive) editor?.focus(); }, setReadonly: (readonly: boolean) => { if (alive) { locked = readonly; editor?.setReadonly(readonly); button.disabled = readonly || sending; } }, destroy: () => {
     if (!alive) return; alive = false; const old = editor; editor = null;
-    keyboardEvents.abort();
+    keyboardEvents.abort(); releaseStyles();
     old?.destroy(); wrapper.remove();
   }});
 }
@@ -62,10 +82,10 @@ export interface RichSubmissionRequest {
 }
 export type RichSubmissionState =
   | { readonly status: "idle" }
-  | { readonly status: "pending" | "unknown" | "committed" | "rejected" | "expired"; readonly request: RichSubmissionRequest };
+  | { readonly status: "pending" | "unknown" | "committed" | "rejected" | "expired" | "CONTRACT_INVALID"; readonly request: RichSubmissionRequest };
 export interface RichSubmissionTransport {
-  submit(request: RichSubmissionRequest): Promise<{status: "pending"|"unknown"|"committed"|"rejected"|"expired"}>;
-  lookup(submissionId: string): Promise<{status: "pending"|"unknown"|"committed"|"rejected"|"expired"}>;
+  submit(request: RichSubmissionRequest): Promise<SubmissionStatus>;
+  lookup(submissionId: string): Promise<SubmissionStatus>;
 }
 /** One instance belongs to one scope, viewer, access generation and audience. */
 export function createRichSubmissionCoordinator(options: {
@@ -81,17 +101,32 @@ export function createRichSubmissionCoordinator(options: {
   const publish = (next: RichSubmissionState) => { if (alive) { state = Object.freeze(next); options.onChange?.(state); } };
   const run = async (request: RichSubmissionRequest, lookup: boolean) => {
     if (!alive || busy) return;
-    busy = true; publish({status:"pending",request});
-    if (!alive) { busy = false; return; }
+    busy = true;
     try {
-      const result = lookup ? await options.transport.lookup(request.submissionId) : await options.transport.submit(request);
+      publish({status:"pending",request});
+      if (!alive) return;
+      let result: SubmissionStatus;
+      try {
+        result = lookup ? await options.transport.lookup(request.submissionId) : await options.transport.submit(request);
+      } catch (error) {
+        if (!alive) return;
+        if (authError(error)) {
+          alive = false;
+          state = Object.freeze({status:"idle"});
+          options.onAccessLost?.();
+        } else {
+          publish({status:codeOf(error) === "CONTRACT_INVALID" ? "CONTRACT_INVALID" : "unknown",request});
+        }
+        return;
+      }
+      if (!alive) return;
       const checked = validateSubmissionStatus(result);
-      if (!checked.ok || (checked.value.status === "committed" && (checked.value.receipt.submissionId !== request.submissionId || !sameScope(checked.value.receipt.scope, options.scope)))) { if (alive) publish({status:"expired",request}); }
-      else if (alive) publish({status:checked.value.status,request});
-    } catch (error) {
-      const code = codeOf(error);
-      if (code === "FORBIDDEN" || code === "UNAUTHENTICATED") { alive = false; state = Object.freeze({status:"idle"}); options.onAccessLost?.(); }
-      else if (alive) publish({status:"unknown",request});
+      if (!checked.ok || (checked.value.status === "committed" &&
+          (checked.value.receipt.submissionId !== request.submissionId || !sameScope(checked.value.receipt.scope, options.scope)))) {
+        publish({status:"CONTRACT_INVALID",request});
+      } else {
+        publish({status:checked.value.status,request});
+      }
     }
     finally { busy = false; }
   };
@@ -110,7 +145,7 @@ export function createRichSubmissionCoordinator(options: {
       await run(request,true);
       if (alive && !busy && state.status === "unknown") await run(request,false);
     },
-    lookup: async () => { if (alive && !busy && (state.status === "unknown" || state.status === "pending")) await run(state.request,true); },
+    lookup: async () => { if (alive && !busy && (state.status === "unknown" || state.status === "pending" || state.status === "CONTRACT_INVALID")) await run(state.request,true); },
     reset: () => { if (alive && !busy && ["committed","rejected"].includes(state.status)) publish({status:"idle"}); },
     destroy: () => { alive = false; state = Object.freeze({status:"idle"}); },
   });
@@ -118,7 +153,7 @@ export function createRichSubmissionCoordinator(options: {
 
 
 /** A single invalidation tears down both editor and submission state. */
-export function mountManagedNobitaComposer(container: HTMLElement, options: {
+export function mountManagedNobitaComposer(container: HTMLElement, options: ComposerPresentation & {
   scope: ReadonlyScope;
   audience: Audience;
   accessVersion: string;
@@ -143,11 +178,11 @@ export function mountManagedNobitaComposer(container: HTMLElement, options: {
     onAccessLost: () => invalidate(true),
     onChange: state => {
       if (revoked) return;
-      if (state.status !== "idle" || !terminalAnnouncement) status.textContent = options.labels?.[state.status] ?? state.status;
-      lookup.hidden = state.status !== "pending" && state.status !== "unknown";
+      if (state.status !== "idle" || !terminalAnnouncement) status.textContent = options.labels?.[state.status] ?? (state.status === "idle" ? "" : state.status);
+      lookup.hidden = state.status !== "pending" && state.status !== "unknown" && state.status !== "CONTRACT_INVALID";
       retry.hidden = state.status !== "unknown";
       if (state.status !== "idle") terminalAnnouncement = false;
-      composer.setReadonly(state.status === "pending" || state.status === "unknown" || state.status === "expired");
+      composer.setReadonly(state.status === "pending" || state.status === "unknown" || state.status === "expired" || state.status === "CONTRACT_INVALID");
       options.onChange?.(state);
       if (revoked) return;
       if (state.status === "committed" || state.status === "rejected") {
@@ -158,12 +193,14 @@ export function mountManagedNobitaComposer(container: HTMLElement, options: {
     },
   });
   const createComposer = () => mountNobitaComposer(container, {
+    ...(options.dictionary ? {dictionary:options.dictionary} : {}),
+    ...(options.bodyLabel ? {bodyLabel:options.bodyLabel} : {}),
     onSend: body => coordinator.submit(body),
     ...(options.onInvalid ? {onInvalid:options.onInvalid} : {}),
     ...(options.sendLabel ? {sendLabel:options.sendLabel} : {}),
   });
   composer = createComposer();
-  status.textContent = options.labels?.idle ?? "idle"; lookup.hidden = true; retry.hidden = true;
+  status.textContent = options.labels?.idle ?? ""; lookup.hidden = true; retry.hidden = true;
   lookup.addEventListener("click", () => { void coordinator.lookup(); });
   retry.addEventListener("click", () => { void coordinator.retry(); });
   return Object.freeze({

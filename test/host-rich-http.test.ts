@@ -12,6 +12,16 @@ function body(text = '日本語') {
 }
 
 describe('rich reference-host integration', () => {
+  it('reports malformed successes and mismatched receipts as contract errors', async () => {
+    const receipt = {submissionId:'other',scope:scopeA,entryId:'e',committedAt:'2026-01-01T00:00:00.000Z',projection:'ready'};
+    for (const response of ['', '{', JSON.stringify({schemaVersion:2,status:{status:'committed'}}),
+      JSON.stringify({schemaVersion:2,status:{status:'committed',receipt}})]) {
+      const client = createRichHttpClient({baseUrl:'http://localhost',scope:scopeA,csrfToken:'token',
+        fetchImpl:async () => new Response(response)});
+      await expect(client.submit({submissionId:'id',audience:'internal',body:body()})).rejects.toMatchObject({code:'CONTRACT_INVALID'});
+      await expect(client.lookup('id')).rejects.toMatchObject({code:'CONTRACT_INVALID'});
+    }
+  });
   it('reports authentication denial even when an upstream sends non-JSON', async () => {
     for (const status of [401,403]) {
       const client = createRichHttpClient({baseUrl:'http://localhost',scope:scopeA,csrfToken:'token',fetchImpl:async () => new Response('<html>denied</html>',{status})});

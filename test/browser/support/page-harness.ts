@@ -51,6 +51,8 @@ export type CallRecord = {
 export type ProviderMode = {
   viewId?: string;
   accessVersion?: string;
+  accessVersions?: string[];
+  failListCall?: number;
   /** Overrides the page size regardless of the requested limit. */
   pageLimit?: number;
   /** Throw one TimelineProviderError on the next request. */
@@ -189,6 +191,7 @@ export function makeProvider(
           setTimeout(resolve, mode.delayMs);
         });
       }
+      if (calls.length === mode.failListCall) throw Error("offline");
       if (pendingError) {
         const error = pendingError;
         pendingError = null;
@@ -221,7 +224,7 @@ export function makeProvider(
       return {
         scope: request.scope,
         viewId: mode.viewId ?? 'view-t2',
-        accessVersion: mode.accessVersion ?? 'access-t2',
+        accessVersion: mode.accessVersions?.[calls.length - 1] ?? mode.accessVersion ?? 'access-t2',
         entries: clone(slice),
         nextCursor,
         capabilities,

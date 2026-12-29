@@ -46,7 +46,7 @@ The adapter lives outside the workspace so a plain workspace install never resol
 
 The packed check verifies the pinned HEAD and a clean Nobita core/element tree, rebuilds those packages, packs and installs all five packages into an isolated temporary consumer, and exercises Chromium. The HTTP check uses an isolated temporary SQLite database and loopback server, the real browser client, and an HttpOnly test session. Both checks require the pinned checkout's installed dependencies and a Playwright Chromium installation. The packed check compares a minified TimeMachineKit element bundle with the same bundle plus the real packed adapter, using Node's default gzip compression; it is not the canonical fixture C budget.
 
-The managed composer exposes `updateAccessVersion` for each authorized capability refresh. Invoke it immediately with the returned version; a mismatch revokes editor and coordinator together. FORBIDDEN and UNAUTHENTICATED transport errors also revoke them. No automatic remote revocation is implied while disconnected. The managed UI accepts optional `labels` for status, lookup, and retry text. It freezes edits during pending or unknown outcomes, resets the editor and undo history after success, and retains rejected drafts for correction. Treat expired outcomes as requiring host reconciliation.
+The managed composer exposes `updateAccessVersion` for each authorized capability refresh. Invoke it immediately with the returned version; a mismatch revokes editor and coordinator together. Submit and lookup errors with code FORBIDDEN, UNAUTHENTICATED, ACCESS_DENIED, SESSION_EXPIRED or VIEW_CHANGED revoke the composer and discard its draft, calling onAccessLost once. For VIEW_CHANGED, obtain fresh capabilities before mounting a new composer. No automatic remote revocation is implied while disconnected. The managed UI accepts optional `labels` for status, lookup, and retry text. It freezes edits during pending or unknown outcomes, resets the editor and undo history after success, and retains rejected drafts for correction. Treat expired outcomes as requiring host reconciliation.
 
 ## Attachments and mentions (optional M3 entry)
 
@@ -114,3 +114,26 @@ Use the same authenticated main scope and version as the mounted viewer.
 The panel listens for changes and registers for synchronous disposal. A reply uses both
 its ID and the parent ID. Viewing it through the lazy viewer keeps the editor unloaded.
 See the [summary guide and measurements](../../docs/measurements/v0.4-m3.md).
+
+Both transport methods return core `SubmissionStatus`. For example, a successful submit or lookup returns the server receipt:
+
+```ts
+return {
+  status: "committed",
+  receipt: {
+    scope: {tenantId: "t", subject: {type: "ticket", id: "1"}},
+    submissionId: "id", entryId: "e",
+    committedAt: "2026-01-01T00:00:00.000Z", projection: "ready"
+  }
+};
+```
+
+Malformed responses and receipts for a different scope or submission produce
+`onChange` status `CONTRACT_INVALID`. The draft stays frozen and only lookup
+is available. A server response of `{status: "expired"}` requires manual reconciliation.
+
+Both standalone composers hide the document title. Pass a Nobita `dictionary`
+and optionally `bodyLabel: "コメント本文"` to override its "Document body"
+translation. Managed idle text defaults to empty and accepts `labels.idle`.
+Set `--tmk-composer-padding` (8px), `--tmk-composer-min-height` (0px) or
+`--tmk-composer-tail-height` (3em) on the slot to adjust spacing.

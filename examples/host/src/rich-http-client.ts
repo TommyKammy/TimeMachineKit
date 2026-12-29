@@ -46,9 +46,13 @@ export function createRichHttpClient(options: RichHttpClientOptions) {
       await response.body?.cancel();
       throw new RichHttpError(response.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN', response.status);
     }
-    if (!response.body) throw new Error('Empty response');
     const data = await bytes(response, 1024 * 1024);
-    const parsed: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data));
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data));
+    } catch {
+      throw new RichHttpError(response.ok ? 'CONTRACT_INVALID' : 'UNAVAILABLE', response.status);
+    }
     if (!response.ok) {
       const error = validateV2Error(parsed);
       throw new RichHttpError(error.ok ? error.value.code : 'UNAVAILABLE', response.status);
@@ -57,9 +61,9 @@ export function createRichHttpClient(options: RichHttpClientOptions) {
   }
   async function status(response: Response, submissionId: string): Promise<ReadonlySubmissionStatus> {
     const parsed = validateRichSubmissionStatus(await json(response));
-    if (!parsed.ok) throw new Error('Invalid rich status');
+    if (!parsed.ok) throw new RichHttpError('CONTRACT_INVALID', response.status);
     const result = parsed.value.status;
-    if (result.status === 'committed' && (result.receipt.submissionId !== submissionId || !sameScope(scope, result.receipt.scope))) throw new Error('Mismatched rich receipt');
+    if (result.status === 'committed' && (result.receipt.submissionId !== submissionId || !sameScope(scope, result.receipt.scope))) throw new RichHttpError('CONTRACT_INVALID', response.status);
     return result;
   }
   return {
