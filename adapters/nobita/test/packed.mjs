@@ -34,7 +34,7 @@ try {
  for (const [file, name] of [[tc, 'core'], [te, 'element'], [adapter, 'nobita-adapter']]) {
    const manifest = JSON.parse(execFileSync('tar', ['-xOf', file, 'package/package.json'], {encoding:'utf8'}));
    assert.equal(manifest.name, `@timemachinekit/${name}`);
-   assert.equal(manifest.version, name === 'nobita-adapter' ? '0.6.1' : version);
+   assert.equal(manifest.version, version);
    for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
      assert.doesNotMatch(JSON.stringify(manifest[field] ?? {}), /@timelinekit\//, `${name} ${field}`);
    }

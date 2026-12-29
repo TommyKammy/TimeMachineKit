@@ -24,8 +24,7 @@ assert.equal(rootPackageJson.license, 'MIT', 'root package: license must be MIT'
 // when the Nobita checkout required for a full packed test is unavailable.
 const adapter = JSON.parse(readFileSync(path.join(root, 'adapters/nobita/package.json'), 'utf8'));
 assert.equal(adapter.name, '@timemachinekit/nobita-adapter');
-// The adapter has its own patch release for the Nobita scope migration.
-assert.equal(adapter.version, '0.6.1');
+assert.equal(adapter.version, rootPackageJson.version);
 assert.equal(adapter.peerDependencies['@nobita-editor/core'], '0.1.1');
 assert.equal(adapter.peerDependencies['@nobita-editor/element'], '0.1.1');
 assert.equal(adapter.peerDependencies['@timemachinekit/core'], rootPackageJson.version);

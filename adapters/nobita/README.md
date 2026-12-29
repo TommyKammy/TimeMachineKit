@@ -3,7 +3,7 @@
 For rich editing, install the adapter with its peers from npm. Standard timelines do not need this adapter.
 
 ```sh
-npm install --save-exact @timemachinekit/nobita-adapter@0.6.1 @timemachinekit/core@0.6.0 @nobita-editor/core@0.1.1 @nobita-editor/element@0.1.1
+npm install --save-exact @timemachinekit/nobita-adapter@0.7.0 @timemachinekit/core@0.7.0 @nobita-editor/core@0.1.1 @nobita-editor/element@0.1.1
 ```
 
 When upgrading from 0.6.0, remove the old Nobita archive dependencies and overrides, update imports to `@nobita-editor/`, and regenerate the lockfile.

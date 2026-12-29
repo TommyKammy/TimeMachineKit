@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "phase": "T4-P02",
-  "measuredAt": "2026-12-29T00:44:44.123Z",
+  "measuredAt": "2026-12-29T01:04:09.713Z",
   "command": "pnpm measure:bundles",
   "toolchain": {
     "node": "v26.13.0",
@@ -59,8 +59,8 @@
     "coreOverrideReason": "The offline consumer uses pnpm.overrides to resolve the element dependency on @timemachinekit/core to the local core tarball.",
     "externalRuntimeDependencies": [],
     "installedVersions": {
-      "core": "0.6.0",
-      "element": "0.6.0"
+      "core": "0.7.0",
+      "element": "0.7.0"
     },
     "runtimeDependencies": {
       "core": [],
