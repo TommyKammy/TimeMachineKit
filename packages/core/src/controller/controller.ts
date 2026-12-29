@@ -843,7 +843,7 @@ class HeadlessTimelineController implements TimelineController {
         this.#state.accessVersion !== null &&
         page.accessVersion !== this.#state.accessVersion
       ) {
-        await this.#recoverAccess(operation, true);
+        await this.#recoverAccess(operation, true, true);
         return;
       }
       if (this.#state.viewId !== null && page.viewId !== this.#state.viewId) {
@@ -1448,7 +1448,7 @@ class HeadlessTimelineController implements TimelineController {
         (seriesAccessVersion !== null &&
           page.accessVersion !== seriesAccessVersion)
       ) {
-        await this.#recoverAccess(operation, allowRecovery);
+        await this.#recoverAccess(operation, allowRecovery, true);
         return;
       }
       if (seriesViewId !== null && page.viewId !== seriesViewId) {
@@ -1657,6 +1657,7 @@ class HeadlessTimelineController implements TimelineController {
   async #recoverAccess(
     operation: number,
     allowRecovery: boolean,
+    versionChanged = false,
   ): Promise<void> {
     if (!this.#isOperationCurrent(operation)) {
       return;
@@ -1669,7 +1670,10 @@ class HeadlessTimelineController implements TimelineController {
     this.#accessBaseline = null;
     this.#commit({
       ...this.#clearedDisplay(),
-      generations: this.#generations({ access: 1, list: 1 }),
+      generations: Object.freeze({
+        ...this.#generations({ access: 1, list: 1 }),
+        ...(versionChanged && allowRecovery ? { accessVersionChanged: true as const } : {}),
+      }),
       phase: 'loading',
       stale: false,
       error: null,

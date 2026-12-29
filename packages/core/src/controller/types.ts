@@ -268,6 +268,8 @@ export class TimelineSubmissionUnavailableError extends Error {
 export type TimelineGenerations = {
   readonly session: number;
   readonly access: number;
+  /** This generation began with a page version change, not an access error. */
+  readonly accessVersionChanged?: true;
   readonly list: number;
 };
 

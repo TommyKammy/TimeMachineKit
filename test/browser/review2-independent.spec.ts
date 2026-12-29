@@ -12,7 +12,7 @@
  *    context and must not replay old-generation announcements, while the new
  *    first fetch is pending or after it completes.
  *  - ready + local draft → filter that confirms a new accessVersion must
- *    discard the old-generation draft (SDK-01 draft A → filter B).
+ *    retain the authorized draft (SDK-01 draft A → filter B).
  *
  * The spec only uses the public embedding API plus public `part` names and
  * ARIA roles; it never imports internal DOM classes from the view.
@@ -285,7 +285,7 @@ test.describe('UI-01 access/viewer boundary with a pending composer result', () 
 });
 
 test.describe('SDK-01 draft across a filter that changes the accessVersion', () => {
-  test('discards the old-generation draft only after the filtered page confirms new access', async ({
+  test('retains an unsent draft after the filtered page confirms new access', async ({
     page,
   }) => {
     await mountTimeline(page);
@@ -304,9 +304,8 @@ test.describe('SDK-01 draft across a filter that changes the accessVersion', () 
     await expect(page.locator(STATUS)).toContainText(
       'Showing 1 entry, newest first.',
     );
-    // The draft belonged to the discarded access generation.
-    await expect(page.locator(COMPOSER_TEXTAREA)).toHaveValue('');
-    await expect(page.locator(COMPOSER)).not.toContainText(
+    // The new page authorizes the same audience. Only the local text survives.
+    await expect(page.locator(COMPOSER_TEXTAREA)).toHaveValue(
       'Draft typed under access alpha',
     );
 

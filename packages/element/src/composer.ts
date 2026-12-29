@@ -107,6 +107,7 @@ export class TimelineComposer {
 
   #controller: TimelineController | null = null;
   #state: TimelineControllerState | null = null;
+  #heldDrafts: Map<Audience, string> | null = null;
   readonly #drafts = new Map<Audience, string>();
   #activeAudience: Audience = 'internal';
   #lastContextKey = '';
@@ -125,7 +126,7 @@ export class TimelineComposer {
   getDraftState() {
     const submission = this.#state?.submission;
     return {
-      hasDraft: this.#drafts.size > 0 || (this.#composing && !!this.#textarea.value),
+      hasDraft: this.#drafts.size > 0 || !!this.#heldDrafts?.size || (this.#composing && !!this.#textarea.value),
       frozen: !this.#destroyed && !!submission &&
         (editorLocked(submission.phase) || submission.checking || submission.reconciliationRequired),
     };
@@ -392,6 +393,7 @@ export class TimelineComposer {
     if (this.#destroyed) {
       return;
     }
+    const wasFrozen = this.getDraftState().frozen;
     this.#state = state;
     const contextKey = [
       state.context.viewerKey,
@@ -403,10 +405,17 @@ export class TimelineComposer {
       contextKey !== this.#lastContextKey ||
       state.generations.access !== this.#lastAccessGeneration
     ) {
+      // Keep only unsent text off the DOM until the recovery page authorizes it.
+      const held = state.generations.accessVersionChanged &&
+        contextKey === this.#lastContextKey &&
+        state.generations.access === this.#lastAccessGeneration + 1 &&
+        !wasFrozen && this.#settings.canComment
+        ? new Map(this.#drafts) : null;
       this.#lastContextKey = contextKey;
       this.#lastAccessGeneration = state.generations.access;
       this.#hideUntilCapabilities = true;
       this.#resetDrafts();
+      this.#heldDrafts = held;
     }
     if (this.#settings.canComment !== this.#lastCanComment) {
       if (!this.#settings.canComment) {
@@ -423,6 +432,13 @@ export class TimelineComposer {
       capabilities === null
         ? LIMITS.plainTextBytesMax
         : Math.min(LIMITS.plainTextBytesMax, capabilities.maxCommentBytes);
+    if (this.#heldDrafts && (capabilities !== null || state.phase !== 'loading')) {
+      for (const [audience, text] of this.#heldDrafts) {
+        if (allowed.includes(audience) && maxBytes > 0) this.#drafts.set(audience, text);
+      }
+      this.#heldDrafts = null;
+      this.#textarea.value = this.#drafts.get(this.#activeAudience) ?? '';
+    }
     if (capabilities !== null) {
       this.#hideUntilCapabilities = false;
     }
@@ -849,7 +865,8 @@ export class TimelineComposer {
       return;
     }
     const submission = state.submission;
-    const hasDraft = (this.#drafts.get(this.#activeAudience) ?? '').length > 0;
+    const hasDraft = this.#drafts.has(this.#activeAudience) ||
+      !!this.#heldDrafts?.has(this.#activeAudience);
     const frozen =
       editorLocked(submission.phase) || submission.reconciliationRequired;
     const detail = Object.freeze({
@@ -1000,6 +1017,7 @@ export class TimelineComposer {
 
   #resetDrafts(): void {
     this.#composing = false;
+    this.#heldDrafts = null;
     this.#drafts.clear();
     this.#textarea.value = '';
     this.#unmount();
