@@ -1,4 +1,4 @@
-import { codeOf, sameScope } from "./access.js";
+import { authError, sameScope } from "./access.js";
 import { actionButton, createElement } from "./dom.js";
 import { validateSubmissionStatus, type SubmissionStatus, type Audience, type ReadonlyScope } from "@timemachinekit/core";
 import { createEditor } from "@nobita-editor/element/lite";
@@ -89,9 +89,9 @@ export function createRichSubmissionCoordinator(options: {
       if (!checked.ok || (checked.value.status === "committed" && (checked.value.receipt.submissionId !== request.submissionId || !sameScope(checked.value.receipt.scope, options.scope)))) { if (alive) publish({status:"CONTRACT_INVALID",request}); }
       else if (alive) publish({status:checked.value.status,request});
     } catch (error) {
-      const code = codeOf(error);
-      if (code === "FORBIDDEN" || code === "UNAUTHENTICATED") { alive = false; state = Object.freeze({status:"idle"}); options.onAccessLost?.(); }
-      else if (alive) publish({status:"unknown",request});
+      if (!alive) return;
+      if (authError(error)) { alive = false; state = Object.freeze({status:"idle"}); options.onAccessLost?.(); }
+      else publish({status:"unknown",request});
     }
     finally { busy = false; }
   };
