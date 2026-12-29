@@ -7,20 +7,20 @@ The host owns authentication, authorization, persistence, and paging cursors. Ti
 ## Install from npm
 
 ```sh
-npm install --save-exact @timemachinekit/core@0.8.0 @timemachinekit/element@0.8.0
+npm install --save-exact @timemachinekit/core@0.8.1 @timemachinekit/element@0.8.1
 ```
 
 For a headless integration, install only `@timemachinekit/core`. The standard UI needs no Nobita packages, local archives or dependency overrides. All three packages are MIT licensed.
 
 > **Upgrading from v0.5.1?** npm's `@timelinekit/core` is unrelated. Remove the old dependencies and their overrides, then update imports to `@timemachinekit/`. If staying on v0.5.1, use the [original archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) and keep the local core override.
 
-[v0.8.0 release notes](docs/release-notes-v0.8.0.md) · [Migration to v0.6.0](docs/migrations/v0.6.0.md) · [GitHub archives for v0.6.0](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0)
+[v0.8.1 release notes](docs/release-notes-v0.8.1.md) · [Migration to v0.6.0](docs/migrations/v0.6.0.md) · [GitHub archives for v0.6.0](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0)
 
 ## Packages
 
 - [@timemachinekit/core](https://www.npmjs.com/package/@timemachinekit/core) — JSON DTO types, limits, validators, display helpers, JSON Schema, plus the headless controller and submission state machine (`@timemachinekit/core/controller`).
 - [@timemachinekit/element](https://www.npmjs.com/package/@timemachinekit/element) — `<timeline-kit>`, `createTimeline`, standard renderers, plain composer, themes, and ja/en dictionaries.
-- [@timemachinekit/nobita-adapter](https://www.npmjs.com/package/@timemachinekit/nobita-adapter) — optional rich editing and rendering. Use [adapter 0.8.0 with Nobita 0.2.0](adapters/nobita/README.md) from npm.
+- [@timemachinekit/nobita-adapter](https://www.npmjs.com/package/@timemachinekit/nobita-adapter) — optional rich editing and rendering. Use [adapter 0.8.1 with Nobita 0.2.0](adapters/nobita/README.md) from npm.
 
 ## Features
 
@@ -158,7 +158,7 @@ Cumulative production fixture totals (combined gzip of emitted JS/CSS), not inst
 - [v0.5 development plan](docs/v0.5-development-plan.md) · [M0 storage](docs/measurements/v0.5-m0.md) · [M1 bundles and browser tests](docs/measurements/v0.5-m1.md) · [M2 host navigation](docs/measurements/v0.5-m2.md) · [M3 personal bookmarks](docs/measurements/v0.5-m3.md) · [M3-1 return to latest](docs/measurements/v0.5-m3-1.md)
 - [v0.4 plan](docs/v0.4-development-plan.md) · [v0.3 plan](docs/v0.3-development-plan.md)
 - [Public contracts](docs/contracts.md), [integration guide](docs/integration-guide.md), [reference host](docs/reference-host.md)
-- [Distribution](docs/distribution-guide.md), [compatibility](docs/compatibility.md), [release notes](docs/release-notes-v0.8.0.md)
+- [Distribution](docs/distribution-guide.md), [compatibility](docs/compatibility.md), [release notes](docs/release-notes-v0.8.1.md)
 - [Acceptance tracking](docs/acceptance-tracking.md), [implementation progress](docs/progress.md)
 - [v0.2 integration guide](docs/v0.2-integration.md), [milestone acceptance](docs/v0.2-acceptance-tracking.md), [M0 contract review](docs/v0.2-m0-contract-review.md)
 

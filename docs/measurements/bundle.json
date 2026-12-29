@@ -59,8 +59,8 @@
     "coreOverrideReason": "The offline consumer uses pnpm.overrides to resolve the element dependency on @timemachinekit/core to the local core tarball.",
     "externalRuntimeDependencies": [],
     "installedVersions": {
-      "core": "0.8.0",
-      "element": "0.8.0"
+      "core": "0.8.1",
+      "element": "0.8.1"
     },
     "runtimeDependencies": {
       "core": [],

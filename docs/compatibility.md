@@ -1,6 +1,10 @@
-# 互換性（TimeMachineKit v0.8.0）
+# 互換性（TimeMachineKit v0.8.1）
 
 この文書は、リポジトリで**実際に検証した engine と範囲**を記録します。検証していない engine を「対応済み」と表現しません。数値や engine version は実行時点のもので、将来の patch を保証するものではありません。
+
+## v0.8.1 のローカルビルド
+
+Chromium で、書式付き下書きの保持と、投稿権限・閲覧者・対象・宛先の変更時や送信結果待ちでの破棄を確認しました。[ホスト側の設定](../adapters/nobita/README.md#managed-composer-access-refresh)が必要です。
 
 ## v0.8.0 のローカルビルド
 
