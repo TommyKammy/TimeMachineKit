@@ -41,5 +41,39 @@ try {
  host.updateAccess(session,{scopes:[{subject:scope.subject,read:['participants'],comment:['participants'],viewResults:true}]});
  const cleared=await page.evaluate(async()=>{const caps=await client.capabilities(); handle.updateAccessVersion(caps.accessVersion); return handle.snapshot()===null && document.querySelector('#host').textContent==='';});
  if(!cleared) throw Error('access change retained draft');
- console.log(JSON.stringify({browser:browser.version(),savedAndReloaded:display,twoSubmissions:true,oldUndoCleared:clearedUndo,accessChangeCleared:cleared},null,2));
+
+ // A second viewer is drafting while Alice's comment is deleted.
+ const bob=host.createSession({viewer:{tenantId:'tenant_a',viewerKey:'viewer_b',actor:{kind:'user',id:'user_b',label:'Bob'}},access});
+ await context.addCookies([{name:'tk_session',value:bob.token,url:server.url,httpOnly:true,sameSite:'Strict'}]);
+ const originalVersion=await page.evaluate(async({scope,csrf})=>{
+   globalThis.client=api.createRichHttpClient({baseUrl:location.origin,scope,csrfToken:csrf});
+   const caps=await client.capabilities();
+   globalThis.handle=api.mountManagedNobitaComposer(document.querySelector('#host'),{
+     scope,viewerKey:'viewer_b',audience:'internal',accessVersion:caps.accessVersion,
+     newSubmissionId:()=> 'bob-draft',transport:client,
+   });
+   handle.focus();
+   return caps.accessVersion;
+ },{scope,csrf:bob.csrfToken});
+ await page.keyboard.insertText('private draft');
+ await page.keyboard.press('Shift+Home');
+ await page.keyboard.press('Control+b');
+ const draft=await page.evaluate(()=>handle.snapshot());
+ if(draft?.plainText!=='private draft'||!draft.data.blocks[0].children[0].marks?.some(m=>m.type==='bold')) throw Error('Missing bold draft');
+ const refresh=()=>page.evaluate(async()=>{
+   const caps=await client.capabilities();
+   const canPost=!!caps.audiences.find(x=>x.audience==='internal')?.writable.length;
+   handle.updateAccessVersion(caps.accessVersion,{viewerKey:'viewer_b',scope:caps.scope,audience:'internal',canPost});
+   return {version:caps.accessVersion,canPost,body:handle.snapshot(),empty:!document.querySelector('#host').childElementCount};
+ });
+ if(!host.redactEntry({scope,entryId:stored.entries[0].entry.id,mode:'deleted'}).updated) throw Error('Deletion failed');
+ // The reference V2 host treats visible deletion as a delta. Redacting the
+ // marker advances accessVersion without changing Bob's posting rights.
+ if(!host.redactEntry({scope,entryId:stored.entries[0].entry.id,mode:'redacted'}).updated) throw Error('Redaction failed');
+ const retained=await refresh();
+ if(retained.version===originalVersion||!retained.canPost||JSON.stringify(retained.body)!==JSON.stringify(draft)) throw Error('Deletion did not preserve the formatted draft');
+ host.updateAccess(bob,{scopes:[{subject:scope.subject,read:['participants'],comment:['participants'],viewResults:true}]});
+ const denied=await refresh();
+ if(denied.canPost||denied.body!==null||!denied.empty) throw Error('access change retained draft');
+ console.log(JSON.stringify({browser:browser.version(),savedAndReloaded:display,twoSubmissions:true,oldUndoCleared:clearedUndo,peerDeletionPreservedDraft:true,accessChangeCleared:cleared},null,2));
 } finally {await browser?.close(); await server.close(); host.close(); await rm(temp,{recursive:true,force:true});}

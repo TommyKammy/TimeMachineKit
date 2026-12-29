@@ -229,17 +229,26 @@ try {
   // Another author's deletion advances the version without changing posting rights.
   const confirmed={viewerKey:'B',scope,audience:'internal',canPost:true};
   for(const [scenario,access] of Object.entries({
-    deletion:confirmed, missing:undefined, denied:{...confirmed,canPost:false},
+    deletion:confirmed, rejected:confirmed, missing:undefined, denied:{...confirmed,canPost:false},
     viewer:{...confirmed,viewerKey:'A'}, audience:{...confirmed,audience:'participants'},
     target:{...confirmed,scope:{...scope,subject:{type:'ticket',id:'2'}}},
+    subjectType:{...confirmed,scope:{...scope,subject:{type:'incident',id:'1'}}},
     tenant:{...confirmed,scope:{...scope,tenantId:'other'}},
     unbound:confirmed, pending:confirmed, unknown:confirmed, expired:confirmed, CONTRACT_INVALID:confirmed,
   })){
     const slot=document.createElement('div'); document.body.append(slot);
-    let lost=0;
+    let lost=0, refreshedOnRejection=false;
     const editor=api.mountManagedNobitaComposer(slot,{scope,audience:'internal',accessVersion:'v1',
       viewerKey:scenario==='unbound'?undefined:'B',newSubmissionId:()=> 'id',onAccessLost:()=>lost++,
-      transport:{submit:async()=>({status:scenario}),lookup:async()=>({status:'unknown'})}});
+      onChange:state=>{
+        if(state.status==='rejected'){
+          editor.updateAccessVersion('v2',access);
+          refreshedOnRejection=true;
+        }
+      },
+      transport:{submit:async()=>scenario==='rejected'
+        ? {status:'rejected',code:'INVALID_BODY',message:'Please edit'}
+        : {status:scenario},lookup:async()=>({status:'unknown'})}});
     editor.focus();
     const input=slot.lastElementChild.firstElementChild.shadowRoot.activeElement;
     for(const inputType of ['formatBold','insertText']){
@@ -247,13 +256,15 @@ try {
     }
     const draft=editor.snapshot();
     if(draft?.plainText!=='draft'||draft.data.blocks[0].children[0].marks?.[0]?.type!=='bold') throw Error('Expected bold draft');
-    if(['pending','unknown','expired','CONTRACT_INVALID'].includes(scenario)){
+    if(['pending','unknown','expired','CONTRACT_INVALID','rejected'].includes(scenario)){
       slot.querySelectorAll('button')[2].click();
       await new Promise(resolve=>setTimeout(resolve,0));
-      if(editor.state()?.status!==scenario) throw Error('Missing frozen state '+scenario);
+      if(scenario==='rejected'){
+        if(!refreshedOnRejection||editor.state()?.status!=='idle') throw Error('Rejected draft did not reset');
+      } else if(editor.state()?.status!==scenario) throw Error('Missing frozen state '+scenario);
     }
-    editor.updateAccessVersion('v2',access);
-    if(scenario==='deletion'){
+    if(scenario!=='rejected') editor.updateAccessVersion('v2',access);
+    if(scenario==='deletion'||scenario==='rejected'){
       editor.updateAccessVersion('v2');
       if(lost||JSON.stringify(editor.snapshot())!==JSON.stringify(draft)) throw Error('Formatted draft lost');
       editor.updateAccessVersion('v2',{...confirmed,canPost:false});
