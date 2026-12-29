@@ -226,6 +226,41 @@ try {
   const beforePendingRetry=calls.length; await c.retry(); const pendingNoResend=calls.length===beforePendingRetry;
   const p=c.lookup(); c.destroy(); resolveLate({status:'unknown'}); await p; const late=c.state()===null && seen.join(',')==='pending,unknown,pending,unknown,pending,pending,pending';
   const scope={tenantId:'t',subject:{type:'ticket',id:'1'}};
+  // Another author's deletion advances the version without changing posting rights.
+  const confirmed={viewerKey:'B',scope,audience:'internal',canPost:true};
+  for(const [scenario,access] of Object.entries({
+    deletion:confirmed, missing:undefined, denied:{...confirmed,canPost:false},
+    viewer:{...confirmed,viewerKey:'A'}, audience:{...confirmed,audience:'participants'},
+    target:{...confirmed,scope:{...scope,subject:{type:'ticket',id:'2'}}},
+    tenant:{...confirmed,scope:{...scope,tenantId:'other'}},
+    unbound:confirmed, pending:confirmed, unknown:confirmed, expired:confirmed, CONTRACT_INVALID:confirmed,
+  })){
+    const slot=document.createElement('div'); document.body.append(slot);
+    let lost=0;
+    const editor=api.mountManagedNobitaComposer(slot,{scope,audience:'internal',accessVersion:'v1',
+      viewerKey:scenario==='unbound'?undefined:'B',newSubmissionId:()=> 'id',onAccessLost:()=>lost++,
+      transport:{submit:async()=>({status:scenario}),lookup:async()=>({status:'unknown'})}});
+    editor.focus();
+    const input=slot.lastElementChild.firstElementChild.shadowRoot.activeElement;
+    for(const inputType of ['formatBold','insertText']){
+      input.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType,data:'draft'}));
+    }
+    const draft=editor.snapshot();
+    if(draft?.plainText!=='draft'||draft.data.blocks[0].children[0].marks?.[0]?.type!=='bold') throw Error('Expected bold draft');
+    if(['pending','unknown','expired','CONTRACT_INVALID'].includes(scenario)){
+      slot.querySelectorAll('button')[2].click();
+      await new Promise(resolve=>setTimeout(resolve,0));
+      if(editor.state()?.status!==scenario) throw Error('Missing frozen state '+scenario);
+    }
+    editor.updateAccessVersion('v2',access);
+    if(scenario==='deletion'){
+      editor.updateAccessVersion('v2');
+      if(lost||JSON.stringify(editor.snapshot())!==JSON.stringify(draft)) throw Error('Formatted draft lost');
+      editor.updateAccessVersion('v2',{...confirmed,canPost:false});
+    }
+    if(lost!==1||editor.state()!==null||editor.snapshot()!==null||slot.childElementCount) throw Error('Failed to revoke '+scenario);
+    slot.remove();
+  }
   const receipt={scope,submissionId:'id',entryId:'e',committedAt:'2026-01-01T00:00:00.000Z',projection:'ready'};
   let submits=0;
   const responses=[{status:'committed',receipt:{...receipt,submissionId:'other'}},{status:'committed',receipt:{...receipt,scope:{...scope,tenantId:'other'}}},{status:'committed',receipt}];
@@ -249,7 +284,7 @@ try {
   await malformed.lookup();
   if(malformed.state()?.status!=='committed') throw Error('Observer error blocked lookup');
   let invoked=0, disposed; const reentrant=createRichSubmissionCoordinator({scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',newSubmissionId:()=> 'other',onChange:s=>{if(s.status==='pending') reentrant.destroy();},transport:{submit:async()=>{invoked++;return {status:'unknown'}},lookup:async()=>({status:'unknown'})}}); await reentrant.submit(body); disposed=invoked===0 && reentrant.state()===null;
-  let lateResolve; const raceHost=document.createElement('div'); document.body.append(raceHost); const raced=[]; const managed=api.mountManagedNobitaComposer(raceHost,{scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',accessVersion:'old',newSubmissionId:()=> 'race',onChange:s=>raced.push(s.status),transport:{submit:async()=>({status:'unknown'}),lookup:()=>new Promise(resolve=>lateResolve=resolve)}}); managed.focus(); const raceSurface=raceHost.lastElementChild.firstElementChild.shadowRoot; const raceTarget=raceSurface.activeElement; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'secret'})); raceHost.querySelectorAll('button')[2].click(); await new Promise(r=>setTimeout(r,0)); const frozenBefore=managed.snapshot()?.plainText; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'leak'})); const frozen=managed.snapshot()?.plainText===frozenBefore && raceHost.querySelectorAll('button')[2].disabled; const racePending=managed.lookup(); managed.updateAccessVersion('new'); lateResolve({status:'unknown'}); await racePending; const accessRace=managed.state()===null && managed.snapshot()===null && raceHost.textContent==='' && raced.join(',')==='pending,unknown,pending';
+  let lateResolve; const raceHost=document.createElement('div'); document.body.append(raceHost); const raced=[]; const managed=api.mountManagedNobitaComposer(raceHost,{scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',viewerKey:'B',accessVersion:'old',newSubmissionId:()=> 'race',onChange:s=>raced.push(s.status),transport:{submit:async()=>({status:'unknown'}),lookup:()=>new Promise(resolve=>lateResolve=resolve)}}); managed.focus(); const raceSurface=raceHost.lastElementChild.firstElementChild.shadowRoot; const raceTarget=raceSurface.activeElement; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'secret'})); raceHost.querySelectorAll('button')[2].click(); await new Promise(r=>setTimeout(r,0)); const frozenBefore=managed.snapshot()?.plainText; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'leak'})); const frozen=managed.snapshot()?.plainText===frozenBefore && raceHost.querySelectorAll('button')[2].disabled; const racePending=managed.lookup(); managed.updateAccessVersion('new',confirmed); lateResolve({status:'unknown'}); await racePending; const accessRace=managed.state()===null && managed.snapshot()===null && raceHost.textContent==='' && raced.join(',')==='pending,unknown,pending';
   for(const code of ['FORBIDDEN','UNAUTHENTICATED','ACCESS_DENIED','SESSION_EXPIRED','VIEW_CHANGED']){
     for(const lookup of [false,true]){
       const slot=document.createElement('div'); document.body.append(slot);

@@ -48,11 +48,28 @@ The adapter lives outside the workspace so a plain workspace install never resol
 
 The packed check verifies the pinned HEAD and a clean Nobita core/element tree, rebuilds those packages, packs and installs all five packages into an isolated temporary consumer, and exercises Chromium. The HTTP check uses an isolated temporary SQLite database and loopback server, the real browser client, and an HttpOnly test session. Both checks require the pinned checkout's installed dependencies and a Playwright Chromium installation. The packed check compares a minified TimeMachineKit element bundle with the same bundle plus the real packed adapter, using Node's default gzip compression; it is not the canonical fixture C budget.
 
-The managed composer exposes `updateAccessVersion` for each authorized capability refresh. Invoke it immediately with the returned version; a mismatch revokes editor and coordinator together. Submit and lookup errors with code FORBIDDEN, UNAUTHENTICATED, ACCESS_DENIED, SESSION_EXPIRED or VIEW_CHANGED revoke the composer and discard its draft, calling onAccessLost once. For VIEW_CHANGED, obtain fresh capabilities before mounting a new composer. No automatic remote revocation is implied while disconnected. The managed UI accepts optional `labels` for status, lookup, and retry text. It freezes edits during pending or unknown outcomes, resets the editor and undo history after success, and retains rejected drafts for correction. Treat expired outcomes as requiring host reconciliation.
+### Managed composer access refresh
+
+Call `updateAccessVersion` immediately after each authorized refresh. By default, a version change destroys the editor and submission coordinator and calls `onAccessLost` once. To keep an editable draft after another user deletes a comment, bind a nonempty, viewer-specific key at mount and pass the freshly authorized context on refresh.
+
+```ts
+const editor = mountManagedNobitaComposer(container, { ...options, viewerKey: current.viewerKey });
+// After refresh, use the identity and destination from the new authorization.
+editor.updateAccessVersion(fresh.accessVersion, {
+  viewerKey: fresh.viewerKey,
+  scope: fresh.scope,
+  audience: fresh.audience,
+  canPost: fresh.canPost,
+});
+```
+
+Only pass `canPost: true` when the host has verified posting permission for that exact viewer, tenant, subject and audience at the returned version. Apply refreshes in order. Matching access keeps the live editor, formatting and undo history for idle or rejected drafts. A version change always discards pending, unknown, expired or contract-invalid submissions. A supplied denial or context mismatch revokes even at the same version. A version-only call at the same version does nothing. If authorization cannot be confirmed, pass `canPost: false` or destroy the handle immediately. Destroy on navigation or viewer change.
+
+Submit and lookup errors with code FORBIDDEN, UNAUTHENTICATED, ACCESS_DENIED, SESSION_EXPIRED or VIEW_CHANGED revoke the composer and discard its draft, calling onAccessLost once. For VIEW_CHANGED, obtain fresh capabilities before mounting a new composer. No automatic remote revocation is implied while disconnected. The managed UI accepts optional `labels` for status, lookup, and retry text. It freezes edits during pending or unknown outcomes, resets the editor and undo history after success, and retains rejected drafts for correction. Treat expired outcomes as requiring host reconciliation.
 
 ## Attachments and mentions (optional M3 entry)
 
-Import `mountAttachmentComposer` and `mountAttachmentDownloads` from `@timemachinekit/nobita-adapter/attachments`; the existing package root remains the M2-only entry. Supply a scope- and audience-bound `AttachmentComposerTransport`, authorized capability and access version. Use a fresh composer for each viewer, scope, audience, and access generation. Call `updateAccessVersion` on capability refresh and destroy both composer and download view on navigation or revocation. The host enforces authorization and validates bytes, references, and recipients at commit and download; client MIME checks and candidate lists are not authorization.
+Import `mountAttachmentComposer` and `mountAttachmentDownloads` from `@timemachinekit/nobita-adapter/attachments`; the existing package root remains the M2-only entry. Supply a scope- and audience-bound `AttachmentComposerTransport`, authorized capability and access version. Use a fresh composer for each viewer, scope, audience, and access generation. A version change always discards the attachment composer because permission to post text does not reauthorize staged uploads or attachment references. Call `updateAccessVersion` on capability refresh and destroy both composer and download view on navigation or revocation. The host enforces authorization and validates bytes, references, and recipients at commit and download; client MIME checks and candidate lists are not authorization.
 
 The file selector enforces five files, 10 MiB per file, and 25 MiB total. Progress uses labelled native progress elements, followed by scan status; after 20 automatic checks the user can check again. Remove aborts the browser request and asks the host to cancel any allocated upload; an aborted request alone does not prove server cancellation. Pending and unknown submissions freeze the entire draft. Retry first checks the result; if a durable reservation is pending, Continue explicitly repeats reserve and commit with the same frozen submission. Expired results require reconciliation. A successful submission clears the editor and undo history; rejection preserves the draft.
 
