@@ -5,18 +5,18 @@
 標準 UI には [@timemachinekit/core](https://www.npmjs.com/package/@timemachinekit/core) と [@timemachinekit/element](https://www.npmjs.com/package/@timemachinekit/element) を使います。ライセンスは MIT です。
 
 ```sh
-npm install --save-exact @timemachinekit/core@0.6.0 @timemachinekit/element@0.6.0
+npm install --save-exact @timemachinekit/core@0.7.0 @timemachinekit/element@0.7.0
 npm ls @timemachinekit/core
 ```
 
-element は core 0.6.0 を指定しています。アプリから core も直接 import する場合は上の例のように両方を依存に追加します。ヘッドレス構成では `npm install --save-exact @timemachinekit/core@0.6.0` だけで使えます。npm から導入した TimeMachineKit に `file:` 指定や `overrides` は不要です。
+element は core 0.7.0 を指定しています。アプリから core も直接 import する場合は上の例のように両方を依存に追加します。ヘッドレス構成では `npm install --save-exact @timemachinekit/core@0.7.0` だけで使えます。npm から導入した TimeMachineKit に `file:` 指定や `overrides` は不要です。
 
 ### Nobita 連携を使う場合だけ
 
-アダプターだけを 0.6.1 に更新し、TimeMachineKit 本体は 0.6.0 を使います。旧版の Nobita 用ローカル依存と overrides を削除し、import を `@nobita-editor/` に変更してロックファイルを更新してください。
+アダプターと core は 0.7.0 にそろえます。旧版の Nobita 用ローカル依存と overrides を削除し、import を `@nobita-editor/` に変更してロックファイルを更新してください。
 
 ```sh
-npm install --save-exact @timemachinekit/nobita-adapter@0.6.1 @timemachinekit/core@0.6.0 @nobita-editor/core@0.1.1 @nobita-editor/element@0.1.1
+npm install --save-exact @timemachinekit/nobita-adapter@0.7.0 @timemachinekit/core@0.7.0 @nobita-editor/core@0.1.1 @nobita-editor/element@0.1.1
 ```
 
 以下の GitHub Releases v0.6.0 には旧アダプターが含まれます。Nobita 連携には上記の npm 版を使ってください。

@@ -1,6 +1,6 @@
 {
   "name": "@timemachinekit/nobita-adapter",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -43,7 +43,7 @@
   "peerDependencies": {
     "@nobita-editor/core": "0.1.1",
     "@nobita-editor/element": "0.1.1",
-    "@timemachinekit/core": "0.6.0"
+    "@timemachinekit/core": "0.7.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
