@@ -290,6 +290,10 @@ export async function optimizeOptionalBrowser(source, options) {
         }
       }
     }
+    // A final pass over the winning layout can bring related declarations
+    // together across earlier group boundaries. Try three DEFLATE windows.
+    const regrouped = groupFunctions(output, parseAst(output).body, 3 * 32768);
+    if (gzipSync(regrouped).length < bytes) output = regrouped;
   }
   return output;
 }

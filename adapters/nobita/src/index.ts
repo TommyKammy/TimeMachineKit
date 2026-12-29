@@ -158,6 +158,7 @@ export function mountManagedNobitaComposer(container: HTMLElement, options: Comp
   scope: ReadonlyScope;
   audience: Audience;
   accessVersion: string;
+  viewerKey?: string;
   newSubmissionId(): string;
   transport: RichSubmissionTransport;
   onChange?(state: RichSubmissionState): void;
@@ -166,6 +167,9 @@ export function mountManagedNobitaComposer(container: HTMLElement, options: Comp
   sendLabel?: string;
   labels?: Partial<Record<RichSubmissionState["status"] | "lookup" | "retry", string>>;
 }) {
+  const { viewerKey, audience } = options;
+  const scope = { ...options.scope, subject: { ...options.scope.subject } };
+  let accessVersion = options.accessVersion;
   let revoked = false;
   let composer: ComposerHandle;
   let terminalAnnouncement = false;
@@ -211,7 +215,23 @@ export function mountManagedNobitaComposer(container: HTMLElement, options: Comp
     retry: coordinator.retry,
     lookup: coordinator.lookup,
     reset: coordinator.reset,
-    updateAccessVersion: (version: string) => { if (version !== options.accessVersion) invalidate(true); },
+    updateAccessVersion: (version: string, access?: {
+      viewerKey: string;
+      scope: ReadonlyScope;
+      audience: Audience;
+      canPost: boolean;
+    }) => {
+      if (revoked || (version === accessVersion && access === undefined)) return;
+      if (access?.canPost !== true || !viewerKey || access.viewerKey !== viewerKey ||
+          access.audience !== audience || !access.scope?.subject || !sameScope(scope, access.scope)) {
+        invalidate(true);
+        return;
+      }
+      if (version === accessVersion) return;
+      const state = coordinator.state();
+      if (state?.status !== "idle" && state?.status !== "rejected") return invalidate(true);
+      accessVersion = version;
+    },
     destroy: () => invalidate(false),
   });
 }
