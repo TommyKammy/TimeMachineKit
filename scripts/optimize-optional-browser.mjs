@@ -1,4 +1,5 @@
 /** Minify a bundled optional-browser ESM artifact without unsafe transforms. */
+import { stylesheetExpression } from './optional-browser-css.mjs';
 import { lstat, readFile, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -190,14 +191,26 @@ export function groupStaticTemplates(code) {
   visit(body);
   if (!literals.length || used.has('eval')) return code;
   const declarations = [];
+  const strings = [];
   let i = 0;
-  for (const { start, end } of literals.sort((a, b) => b.start - a.start)) {
+  for (const { start, end, quasis } of literals.sort((a, b) => b.start - a.start)) {
     let id;
     do { id = '$s' + i++; } while (used.has(id));
     declarations.push(id + '=' + code.slice(start, end));
+    strings.push({ id, text: quasis[0].value.cooked });
     code = code.slice(0, start) + '(' + id + ')' + code.slice(end);
   }
-  return 'const ' + declarations.join(',') + ';' + code;
+  let result = 'const ' + declarations.join(',') + ';' + code;
+  // Share one reversible token dictionary across the bundled stylesheets.
+  // Read cooked values to preserve escapes. Never split on a data character.
+  if (strings.length > 1 && strings.every(({ text }) => typeof text === 'string' && !/[^\x00-\x7f]|\|/.test(text))) {
+    for (const order of [strings, [...strings].sort((a, b) => a.text < b.text ? -1 : a.text > b.text ? 1 : 0)]) {
+      const packed = stylesheetExpression(order.map(s => s.text).join('|'));
+      const candidate = 'const [' + order.map(s => s.id).join(',') + ']=' + packed + '.split("|");' + code;
+      if (gzipSync(candidate).length < gzipSync(result).length) result = candidate;
+    }
+  }
+  return result;
 }
 
 export async function optimizeOptionalBrowser(source, options) {
@@ -263,7 +276,20 @@ export async function optimizeOptionalBrowser(source, options) {
       }
     }
     const grouped = groupStaticTemplates(output);
-    if (gzipSync(grouped).length < bytes) output = grouped;
+    if (gzipSync(grouped).length < bytes) {
+      output = grouped;
+      bytes = gzipSync(output).length;
+      // Moving large literals changes the DEFLATE windows for nearby functions.
+      const groupedBody = parseAst(grouped).body;
+      for (const span of [32768, 65536, 131072]) {
+        const candidate = groupFunctions(grouped, groupedBody, span);
+        const length = gzipSync(candidate).length;
+        if (length < bytes) {
+          output = candidate;
+          bytes = length;
+        }
+      }
+    }
   }
   return output;
 }

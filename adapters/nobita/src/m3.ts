@@ -1,7 +1,7 @@
 import { actionButton, createElement } from "./dom.js";
 import { sameScope, authError } from "./access.js";
 import { draftDoc, richDataFromDoc } from "./rich-doc.js";
-import { installComposerInput } from "./editor-input.js";
+import { composerBlocks, installComposerInput } from "./editor-input.js";
 import { adoptRootStyles } from "./styles.js";
 import { createEditor } from "@nobita-editor/element/lite";
 import {
@@ -238,6 +238,7 @@ export function mountAttachmentComposer(
   container.append(wrapper);
   const makeEditor = () =>
     createEditor(surface, {
+      allowedBlockTypes: composerBlocks,
       ...(options.draft
         ? { doc: draftDoc(options.draft.body, options.draft.mentions) }
         : {}),

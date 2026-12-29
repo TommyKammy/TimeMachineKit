@@ -4,7 +4,7 @@ import { validateSubmissionStatus, type SubmissionStatus, type Audience, type Re
 import { adoptRootStyles } from "./styles.js";
 import { createEditor, type NobitaDictionary } from "@nobita-editor/element/lite";
 import { draftDoc, richDataFromDoc } from "./rich-doc.js";
-import { installComposerInput } from "./editor-input.js";
+import { composerBlocks, installComposerInput } from "./editor-input.js";
 import { normalizeRichData, validateRichBody, type RichBody } from "@timemachinekit/core/v2/rich";
 
 /** No Nobita object or mutable editor state crosses this interface. */
@@ -37,6 +37,7 @@ export function mountNobitaComposer(container: HTMLElement, options: ComposerOpt
   const initial = options.initialBody ? validateRichBody(options.initialBody) : null;
   if (options.initialBody && !initial?.ok) { wrapper.remove(); throw Error("Unsupported rich body"); }
   let editor: ReturnType<typeof createEditor> | null = createEditor(surface, {
+    allowedBlockTypes: composerBlocks,
     ...(initial?.ok ? {doc:draftDoc(initial.value)} : {}),
     dictionary: {...options.dictionary, ...(options.bodyLabel ? {"Document body":options.bodyLabel} : {})},
   });
