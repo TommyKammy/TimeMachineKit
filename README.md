@@ -14,7 +14,7 @@ For a headless integration, install only `@timemachinekit/core`. The standard UI
 
 > **Upgrading from v0.5.1?** npm's `@timelinekit/core` is unrelated. Remove the old dependencies and their overrides, then update imports to `@timemachinekit/`. If staying on v0.5.1, use the [original archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) and keep the local core override.
 
-[v0.7.0 release notes](docs/release-notes-v0.7.0.md) · [Migration guide](docs/migrations/v0.6.0.md) · [GitHub release archives](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0)
+[v0.7.0 release notes](docs/release-notes-v0.7.0.md) · [Migration to v0.6.0](docs/migrations/v0.6.0.md) · [GitHub archives for v0.6.0](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0)
 
 ## Packages
 

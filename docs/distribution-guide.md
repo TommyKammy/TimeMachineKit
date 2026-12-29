@@ -23,7 +23,7 @@ npm install --save-exact @timemachinekit/nobita-adapter@0.7.0 @timemachinekit/co
 
 ### GitHub Releases から導入する場合
 
-[リリースの Assets](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0) から3つの `.tgz` と `SHA256SUMS` を同じディレクトリに保存し、`shasum -a 256 -c SHA256SUMS` で照合してください。必要なファイルを `vendor/` に置き、下記「手動で同じ構成を作る場合」の依存定義を使います。npm 版には配布用のメタデータや README が含まれるため、GitHub 用のチェックサムは適用できません。
+[リリースの Assets](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.6.0) から3つの `.tgz` と `SHA256SUMS` を同じディレクトリに保存し、`shasum -a 256 -c SHA256SUMS` で照合してください。必要なファイルを `vendor/` に置き、下記「手動で同じ構成を作る場合」の依存定義で、ファイル名の `0.7.0` をすべて `0.6.0` に置き換えてください。npm 版には配布用のメタデータや README が含まれるため、GitHub 用のチェックサムは適用できません。
 
 **注意**　npm の `@timelinekit/core` は別製品です。v0.5.1 は [GitHub Releases](https://github.com/TommyKammy/TimeMachineKit/releases/tag/v0.5.1) のファイルを使い、`pnpm.overrides` で `@timelinekit/core` を同じ版のローカル tarball に固定してください。
 
@@ -55,11 +55,11 @@ npm install --save-exact @timemachinekit/nobita-adapter@0.7.0 @timemachinekit/co
 
 `package.json` の `exports` に列挙した entry だけが公開契約です。`dist` 内部の深い import、`src`、`fixtures`、`test` は利用できません。ESM のみで、型宣言（`.d.ts`）を併置します。CJS / UMD は提供しません。
 
-### v0.6.0 のローカル配布物
+### v0.7.0 のローカル配布物
 
 - `dist` には `.js`、`.d.ts`、`.js.map`、`.d.ts.map` が含まれます。source map は `sourcesContent` を持たず、元ソース本文を同梱しません。
 - `files` は core が `["dist", "schema"]`、element が `["dist"]` です。
-- `workspace:*` は pack 時に実バージョンへ変換されます。element tarball の `dependencies` は `"@timemachinekit/core": "0.6.0"` です。
+- `workspace:*` は pack 時に実バージョンへ変換されます。element tarball の `dependencies` は `"@timemachinekit/core": "0.7.0"` です。
 - `private: true`、`license: "MIT"`、`publishConfig` なし、`publish` script なしを検証します。この検査はローカルの tarball が対象です。npm 公開用のコピーでは `private` を外しています。
 - MIT適用後の実tarballは各package直下の `LICENSE` を同梱し、root本文とのbyte一致を両Nodeで確認済みです。`files` whitelistは変更していません。
 - 標準 CSS は独立した `.css` asset ではなく、`TIMELINE_CSS` という JavaScript 文字列として同梱されます。外部 font / image / icon font / CDN URL はありません。
@@ -86,7 +86,7 @@ pnpm verify:consumers
 
 ### 手動で同じ構成を作る場合
 
-GitHub の配布物を使う場合は、以下の pack を省略して利用側の `package.json` の設定に進みます。ソースから作る場合はリポジトリのルートでビルド後に実行します。
+以下は v0.7.0 の例です。GitHub の v0.6.0 配布物を使う場合は pack を省略し、利用側の `package.json` でファイル名を v0.6.0 に合わせます。ソースから作る場合はリポジトリのルートでビルド後に実行します。
 
 ```sh
 mkdir -p /tmp/tk-consumer/vendor
@@ -102,12 +102,12 @@ consumer の `package.json`:
   "private": true,
   "type": "module",
   "dependencies": {
-    "@timemachinekit/core": "file:./vendor/timemachinekit-core-0.6.0.tgz",
-    "@timemachinekit/element": "file:./vendor/timemachinekit-element-0.6.0.tgz"
+    "@timemachinekit/core": "file:./vendor/timemachinekit-core-0.7.0.tgz",
+    "@timemachinekit/element": "file:./vendor/timemachinekit-element-0.7.0.tgz"
   },
   "pnpm": {
     "overrides": {
-      "@timemachinekit/core": "file:./vendor/timemachinekit-core-0.6.0.tgz"
+      "@timemachinekit/core": "file:./vendor/timemachinekit-core-0.7.0.tgz"
     }
   }
 }
@@ -118,7 +118,7 @@ cd /tmp/tk-consumer
 pnpm install --ignore-scripts --offline
 ```
 
-`pnpm.overrides` で element の依存先 `@timemachinekit/core` (0.6.0) を同じローカルファイルに固定します。
+`pnpm.overrides` で element の依存先 `@timemachinekit/core` (0.7.0) を同じローカルファイルに固定します。
 
 ### P01: Node（DOM 不要）
 

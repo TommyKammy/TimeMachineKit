@@ -1,8 +1,16 @@
-# 互換性（TimeMachineKit v0.6.0）
+# 互換性（TimeMachineKit v0.7.0）
 
 この文書は、リポジトリで**実際に検証した engine と範囲**を記録します。検証していない engine を「対応済み」と表現しません。数値や engine version は実行時点のもので、将来の patch を保証するものではありません。
 
-`0701fcd07b314ffe3554900aa930467458c23712` は第2回時点のruntime sourceです。その後 C2/C4/C5/C6 の限定修正とゲートを実施し、最新結果は[第3回対応記録](review3-approved-followup.md)と[受入追跡](acceptance-tracking.md)に記録しています。最新ゲートは Node 26.13.0 / 24.22.2 の両方で verify **629 tests / 48 files**、pure、demo scoped、actual tarball consumer、3engine UI **367 passed / 2 skipped**、integration **73 passed / 2 skipped**、unexpected / flaky **0** です。T4初期`d105b3d`・第1回`02d505b`・第2回`0701fcd`は履歴であり、計測ごとのsource / dirty状態はcanonical reportを正とします。C4の型変更は[C4 migration note](migrations/C4-output-readonly.md)を参照してください。
+## v0.7.0 の npm 公開版
+
+Node.js 26.13.0 と npm 12.0.2 で、空のプロジェクトと新規キャッシュを使い、`@timemachinekit/core`、`@timemachinekit/element`、`@timemachinekit/nobita-adapter` の 0.7.0 と `@nobita-editor/core`、`@nobita-editor/element` の 0.1.1 を npm から導入しました。TimeMachineKit 3パッケージの SHA-512 が公開用 tarball と一致し、型検査と Chrome 159 での投稿結果・権限変更・下書き復元の試験に合格しました。[導入手順](distribution-guide.md)と[移行時の注意点](release-notes-v0.7.0.md)を参照してください。
+
+## v0.6.0 以前の検証記録
+
+以下の第1〜6節は旧版の記録です。Nobita のローカル tarball を使った検証も旧版が対象です。
+
+`0701fcd07b314ffe3554900aa930467458c23712` は第2回時点のruntime sourceです。その後 C2/C4/C5/C6 の限定修正とゲートを実施し、当時の結果は[第3回対応記録](review3-approved-followup.md)と[受入追跡](acceptance-tracking.md)に記録しています。当時のゲートは Node 26.13.0 / 24.22.2 の両方で verify **629 tests / 48 files**、pure、demo scoped、actual tarball consumer、3engine UI **367 passed / 2 skipped**、integration **73 passed / 2 skipped**、unexpected / flaky **0** です。T4初期`d105b3d`・第1回`02d505b`・第2回`0701fcd`は履歴であり、計測ごとのsource / dirty状態はcanonical reportを正とします。C4の型変更は[C4 migration note](migrations/C4-output-readonly.md)を参照してください。
 
 ## 1. 検証済みの実行環境
 
@@ -73,7 +81,7 @@ SSR で保証するのは **`core` と `controller` だけ**です。これら�
 
 ## 4. 配布物の互換性
 
-- package version と DTO の `schemaVersion` は別です。v0.2.1 は標準 DTO の `schemaVersion: 1` と任意機能の `schemaVersion: 2` を分けて扱います。パッケージは非公開です。
+- package version と DTO の `schemaVersion` は別です。v0.2.1 は標準 DTO の `schemaVersion: 1` と任意機能の `schemaVersion: 2` を分けて扱います。v0.2.1 時点ではパッケージは非公開でした。
 - 未知の `eventType` は、既知 family かつ認可済み `summary` がある場合だけ汎用行へ fallback します。未知の `schemaVersion` は検証エラーです。
 - 公開 entry の削除・改名・意味変更は破壊的変更です。追加は互換性判断の対象です。v0.x でも破壊的変更には migration note と fixture 更新を付けます。
 - 参照 host の accessVersion は permission mask を束縛する `av3_` 形式です。全 ACL 失効は deny tombstone（全 permission 0）で revision を単調化し、旧 `av2_` cursor は `VIEW_CHANGED` となるため初回再取得が必要です。
@@ -97,7 +105,7 @@ pnpm test:browser       # T2 / T3 の 3 engine suite（既存）
 pnpm verify:bundles     # P02 の記録照合
 ```
 
-P03 の consumer 検証は `verify:consumers` が行い、browser は Chromium のみです。3 engineのUI suiteは`test:browser`で、最新ゲートは367 passed / 2 skippedです。T4 の統合 app は `verify:integration`（3 engine、実 HTTP / 実 SQLite）で、T4 final gate（`d105b3d`）と外部レビュー修正後の再実行はいずれも 73 passed / 2 skipped（skip は非 Chromium の撮影のみ）でした。
+P03 の consumer 検証は `verify:consumers` が行い、browser は Chromium のみです。3 engineのUI suiteは`test:browser`で、当時のゲートは367 passed / 2 skippedです。T4 の統合 app は `verify:integration`（3 engine、実 HTTP / 実 SQLite）で、T4 final gate（`d105b3d`）と外部レビュー修正後の再実行はいずれも 73 passed / 2 skipped（skip は非 Chromium の撮影のみ）でした。
 
 ## 6. 未検証・既知の制約
 
