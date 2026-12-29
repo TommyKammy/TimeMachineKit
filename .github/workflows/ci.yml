@@ -186,6 +186,7 @@ jobs:
           ln -s "$NOBITA_DIR/packages/element" adapters/nobita/node_modules/@nobita-editor/element
           ln -s "$GITHUB_WORKSPACE/packages/core" adapters/nobita/node_modules/@timemachinekit/core
           pnpm exec tsc -p adapters/nobita/tsconfig.json
+          pnpm exec tsc -p adapters/nobita/test/tsconfig.json
       - name: Install Playwright engines
         run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Offline packed core and adapter consumers

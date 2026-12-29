@@ -1,4 +1,4 @@
-import { authError, sameScope } from "./access.js";
+import { authError, codeOf, sameScope } from "./access.js";
 import { actionButton, createElement } from "./dom.js";
 import { validateSubmissionStatus, type SubmissionStatus, type Audience, type ReadonlyScope } from "@timemachinekit/core";
 import { adoptRootStyles } from "./styles.js";
@@ -101,17 +101,32 @@ export function createRichSubmissionCoordinator(options: {
   const publish = (next: RichSubmissionState) => { if (alive) { state = Object.freeze(next); options.onChange?.(state); } };
   const run = async (request: RichSubmissionRequest, lookup: boolean) => {
     if (!alive || busy) return;
-    busy = true; publish({status:"pending",request});
-    if (!alive) { busy = false; return; }
+    busy = true;
     try {
-      const result = lookup ? await options.transport.lookup(request.submissionId) : await options.transport.submit(request);
-      const checked = validateSubmissionStatus(result);
-      if (!checked.ok || (checked.value.status === "committed" && (checked.value.receipt.submissionId !== request.submissionId || !sameScope(checked.value.receipt.scope, options.scope)))) { if (alive) publish({status:"CONTRACT_INVALID",request}); }
-      else if (alive) publish({status:checked.value.status,request});
-    } catch (error) {
+      publish({status:"pending",request});
       if (!alive) return;
-      if (authError(error)) { alive = false; state = Object.freeze({status:"idle"}); options.onAccessLost?.(); }
-      else publish({status:"unknown",request});
+      let result: SubmissionStatus;
+      try {
+        result = lookup ? await options.transport.lookup(request.submissionId) : await options.transport.submit(request);
+      } catch (error) {
+        if (!alive) return;
+        if (authError(error)) {
+          alive = false;
+          state = Object.freeze({status:"idle"});
+          options.onAccessLost?.();
+        } else {
+          publish({status:codeOf(error) === "CONTRACT_INVALID" ? "CONTRACT_INVALID" : "unknown",request});
+        }
+        return;
+      }
+      if (!alive) return;
+      const checked = validateSubmissionStatus(result);
+      if (!checked.ok || (checked.value.status === "committed" &&
+          (checked.value.receipt.submissionId !== request.submissionId || !sameScope(checked.value.receipt.scope, options.scope)))) {
+        publish({status:"CONTRACT_INVALID",request});
+      } else {
+        publish({status:checked.value.status,request});
+      }
     }
     finally { busy = false; }
   };

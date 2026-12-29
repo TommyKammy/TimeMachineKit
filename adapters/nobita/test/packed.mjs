@@ -239,6 +239,15 @@ try {
     await invalid.lookup();
   }
   if(invalid.state()?.status!=='committed') throw Error('Valid receipt rejected');
+  const observerError = Error('observer');
+  const malformed = createRichSubmissionCoordinator({scope,audience:'internal',newSubmissionId:()=> 'id',
+    transport:{submit:async()=>{throw Object.assign(Error(),{code:'CONTRACT_INVALID'})},lookup:async()=>({status:'committed',receipt})},
+    onChange:s=>{if(s.status==='CONTRACT_INVALID') throw observerError}});
+  try { await malformed.submit(body); } catch (error) { if(error!==observerError) throw error; }
+  await malformed.retry();
+  if(malformed.state()?.status!=='CONTRACT_INVALID') throw Error('Transport contract error became retryable');
+  await malformed.lookup();
+  if(malformed.state()?.status!=='committed') throw Error('Observer error blocked lookup');
   let invoked=0, disposed; const reentrant=createRichSubmissionCoordinator({scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',newSubmissionId:()=> 'other',onChange:s=>{if(s.status==='pending') reentrant.destroy();},transport:{submit:async()=>{invoked++;return {status:'unknown'}},lookup:async()=>({status:'unknown'})}}); await reentrant.submit(body); disposed=invoked===0 && reentrant.state()===null;
   let lateResolve; const raceHost=document.createElement('div'); document.body.append(raceHost); const raced=[]; const managed=api.mountManagedNobitaComposer(raceHost,{scope:{tenantId:'t',subject:{type:'ticket',id:'1'}},audience:'internal',accessVersion:'old',newSubmissionId:()=> 'race',onChange:s=>raced.push(s.status),transport:{submit:async()=>({status:'unknown'}),lookup:()=>new Promise(resolve=>lateResolve=resolve)}}); managed.focus(); const raceSurface=raceHost.lastElementChild.firstElementChild.shadowRoot; const raceTarget=raceSurface.activeElement; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'secret'})); raceHost.querySelectorAll('button')[2].click(); await new Promise(r=>setTimeout(r,0)); const frozenBefore=managed.snapshot()?.plainText; raceTarget.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,composed:true,cancelable:true,inputType:'insertText',data:'leak'})); const frozen=managed.snapshot()?.plainText===frozenBefore && raceHost.querySelectorAll('button')[2].disabled; const racePending=managed.lookup(); managed.updateAccessVersion('new'); lateResolve({status:'unknown'}); await racePending; const accessRace=managed.state()===null && managed.snapshot()===null && raceHost.textContent==='' && raced.join(',')==='pending,unknown,pending';
   for(const code of ['FORBIDDEN','UNAUTHENTICATED','ACCESS_DENIED','SESSION_EXPIRED','VIEW_CHANGED']){

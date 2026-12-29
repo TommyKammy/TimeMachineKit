@@ -1,4 +1,4 @@
-import type { RichSubmissionTransport } from '../adapters/nobita/src/index.js';
+import type { RichSubmissionTransport } from '../src/index.js';
 
 export const missingReceipts: RichSubmissionTransport = {
   // @ts-expect-error Committed submissions require a receipt.
