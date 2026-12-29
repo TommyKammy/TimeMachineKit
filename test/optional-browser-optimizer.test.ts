@@ -41,6 +41,21 @@ describe('static stylesheet compression', () => {
     }
   });
 
+  it('shares a dictionary without changing stylesheet escapes, order or separators', async () => {
+    const { groupStaticTemplates } = await import(pathToFileURL(cli).href);
+    const sheets = ['z', 'a', 'm'].map(prefix =>
+      Array.from({ length: 600 }, (_, i) =>
+        '.' + prefix + '-item-' + i + '{background:var(--theme-' + i + ');padding:' + i + 'px;content:"\\\\A"}'
+      ).join('')
+    );
+    for (const separator of ['', '|']) {
+      const source = 'JSON.stringify([' + sheets.map(css => '`' + css + separator + '`').join(',') + ']);';
+      const grouped = groupStaticTemplates(source);
+      expect(grouped.includes('.split("|")')).toBe(!separator);
+      expect(runInNewContext(grouped)).toBe(runInNewContext(source));
+    }
+  });
+
   it('restores repeated and overlapping text, escapes and existing markers exactly', async () => {
     const { stylesheetExpression } = await import(
       new URL('../scripts/optional-browser-css.mjs', import.meta.url).href

@@ -1,4 +1,6 @@
+import { normalizeRuns, sliceRuns } from "@nobita-editor/core";
 import type { createEditor } from "@nobita-editor/element/lite";
+export const composerBlocks = ["paragraph", "bulleted"] as const;
 type Editor = ReturnType<typeof createEditor>;
 /** Bind the same input policy to both composers for this editor's lifetime. */
 export function installComposerInput(
@@ -29,12 +31,32 @@ export function installComposerInput(
   root.addEventListener("paste", (event) => {
     block(event);
     const editor = getEditor();
-    const id = editor?.store.selection?.focus.blockId;
-    if (!editor || !id || isLocked()) return;
-    const data = (event as ClipboardEvent).clipboardData?.getData("text/plain") ?? "";
-    editor.beforeInput(id, new InputEvent("beforeinput", {
-      inputType: "insertText", data: data.replace(/\r\n?/g, "\n"), cancelable: true,
-    }));
+    if (!editor || editor.readonly || isLocked()) return;
+    const text = (event as ClipboardEvent).clipboardData?.getData("text/plain").replace(/\r\n?/g, "\n");
+    const selection = editor.getSelection() ?? editor.store.selection;
+    if (!text || !selection) return;
+
+    // Typing runs Markdown shortcuts and native paste can import blocks.
+    // Replace the flat composer range in one undoable plain-text edit.
+    const blocks = editor.doc.blocks.slice();
+    let { anchor, focus } = selection;
+    let i = blocks.findIndex(b => b.id === anchor.blockId);
+    let j = blocks.findIndex(b => b.id === focus.blockId);
+    if (i < 0 || j < 0 || blocks.some(b => b.children.length)) return;
+    if (i > j || (i === j && anchor.offset > focus.offset)) {
+      [i, j] = [j, i];
+      [anchor, focus] = [focus, anchor];
+    }
+    const first = blocks[i]!;
+    const runs = normalizeRuns([
+      ...sliceRuns(first.text, 0, anchor.offset),
+      { text },
+      ...sliceRuns(blocks[j]!.text, focus.offset, Infinity),
+    ]);
+    blocks.splice(i, j - i + 1, { ...first, text: runs });
+    const point = { blockId: first.id, offset: anchor.offset + text.length };
+    editor.store.update(doc => ({ ...doc, blocks }), { selection: { anchor: point, focus: point } });
+    editor.focusBlock(point.blockId, point.offset);
   }, capture);
   const composition = (event: Event) => {
     composing = event.type === "compositionstart";

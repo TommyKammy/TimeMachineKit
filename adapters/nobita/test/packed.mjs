@@ -22,7 +22,7 @@ const run=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:['ign
 let browser, browserServer;
 try {
  const sha=run('git',['rev-parse','HEAD'],nobita);
- if(sha!=='91ae373f98cae9a78f5daf0a1c3275a1e4f18ed6') throw Error('Unexpected Nobita checkout');
+ if(sha!=='16144ca9e263e33d7da4dfcba2f4f19634b167ae') throw Error('Unexpected Nobita checkout');
  if(run('git',['status','--porcelain','--untracked-files=all','--','packages/core','packages/element'],nobita)) throw Error('Nobita core/element source must be clean');
  for(const p of ['core','element']) run('pnpm',['--filter',`@nobita-editor/${p}`,'build'],nobita);
  const nc=run('pnpm',['pack','--pack-destination',temp],nobita+'/packages/core');
@@ -41,8 +41,8 @@ try {
    if (name === 'element') assert.equal(manifest.dependencies['@timemachinekit/core'], version);
    if (name === 'nobita-adapter') assert.deepEqual(manifest.peerDependencies, {
      '@timemachinekit/core': version,
-     '@nobita-editor/core': '0.1.1',
-     '@nobita-editor/element': '0.1.1',
+     '@nobita-editor/core': '0.2.0',
+     '@nobita-editor/element': '0.2.0',
    });
  }
  await writeFile(join(temp,'package.json'),JSON.stringify({name:'adapter-consumer',private:true,type:'module',dependencies:{'@nobita-editor/core':`file:${nc}`,'@nobita-editor/element':`file:${ne}`,'@timemachinekit/core':`file:${tc}`,'@timemachinekit/element':`file:${te}`,'@timemachinekit/nobita-adapter':`file:${adapter}`},pnpm:{overrides:{'@nobita-editor/core':`file:${nc}`,'@timemachinekit/core':`file:${tc}`}}}));

@@ -25,8 +25,8 @@ assert.equal(rootPackageJson.license, 'MIT', 'root package: license must be MIT'
 const adapter = JSON.parse(readFileSync(path.join(root, 'adapters/nobita/package.json'), 'utf8'));
 assert.equal(adapter.name, '@timemachinekit/nobita-adapter');
 assert.equal(adapter.version, rootPackageJson.version);
-assert.equal(adapter.peerDependencies['@nobita-editor/core'], '0.1.1');
-assert.equal(adapter.peerDependencies['@nobita-editor/element'], '0.1.1');
+assert.equal(adapter.peerDependencies['@nobita-editor/core'], '0.2.0');
+assert.equal(adapter.peerDependencies['@nobita-editor/element'], '0.2.0');
 assert.equal(adapter.peerDependencies['@timemachinekit/core'], rootPackageJson.version);
 for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
   assert.doesNotMatch(JSON.stringify(adapter[field] ?? {}), /@(?:timelinekit|nobita)\//, `adapter: ${field}`);

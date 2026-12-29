@@ -99,6 +99,40 @@ try {
       }
     }
     if (!entered) throw Error(`${mode}: Tab did not enter editor`);
+    // A heading shortcut must remain text. Typed Japanese bold still converts.
+    await page.keyboard.type("# ");
+    await page.keyboard.insertText("ここは**太字**です");
+    const literal = "ここは**太字**です\r\n- literal\r" + "🌸".repeat(1001) + "**太字**です";
+    const pasteText = (value) => page.locator(".nb-text").first().evaluate((target, text) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData("text/plain", text);
+      clipboardData.setData("text/html", "<b>unexpected</b>");
+      clipboardData.setData("application/x-nobita+json", '{"blocks":[{"type":"paragraph","text":"unexpected"}]}');
+      // Firefox ignores clipboardData in synthetic ClipboardEvents.
+      const paste = new Event("paste", { bubbles: true, cancelable: true, composed: true });
+      Object.defineProperty(paste, "clipboardData", { value: clipboardData });
+      target.dispatchEvent(paste);
+    }, value);
+    // Replace a backwards selection across two blocks and undo in one step.
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("end");
+    await page.locator(".nb-text").first().evaluate(first => {
+      const last = first.getRootNode().querySelectorAll(".nb-text")[1];
+      const selection = window.getSelection();
+      const text = el => document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
+      selection.setBaseAndExtent(text(last), 2, text(first), 1);
+    });
+    const contents = () => page.locator(".nb-text").allTextContents();
+    await pasteText("**貼付**です");
+    if (JSON.stringify(await contents()) !== JSON.stringify(["#**貼付**ですd"]))
+      throw Error(`${mode}: reverse range paste: ${await contents()}`);
+    await page.keyboard.press("ControlOrMeta+z");
+    if (JSON.stringify(await contents()) !== JSON.stringify(["# ここは太字です", "end"]))
+      throw Error(`${mode}: paste undo: ${await contents()}`);
+    await page.locator(".nb-text").nth(1).click();
+    await page.keyboard.press("End");
+    for (let i = 0; i < 4; ++i) await page.keyboard.press("Backspace");
+    await pasteText(literal);
     await page.keyboard.insertText("keyboard draft");
     let send = false;
     for (let i = 0; i < 30; i++) {
@@ -135,10 +169,11 @@ try {
     await page.waitForFunction(() => sent.length === 1, undefined, {
       timeout: 5000,
     });
-    if (
-      (await page.evaluate(() => sent[0].body.plainText)) !== "keyboard draft"
-    )
-      throw Error(`${mode}: wrong submission`);
+    const body = await page.evaluate(() => sent[0].body);
+    const expected = "# ここは太字です" + literal.replace(/\r\n?/g, "\n") + "keyboard draft";
+    if (body.plainText !== expected || body.data.blocks.length !== 1 ||
+        !body.data.blocks[0].children.some(run => run.text === "太字" && run.marks.some(mark => mark.type === "bold")))
+      throw Error(`${mode}: wrong submission: ${body.plainText.slice(0, 48)}`);
     await page.evaluate(() => handle.destroy());
   }
   console.log(

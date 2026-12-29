@@ -8,8 +8,8 @@ export function stylesheetExpression(css) {
   const markers = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ_~|&$?<>'].filter(c => !css.includes(c)).join('');
   if (!markers) return literal;
   const counts = new Map();
-  for (const [token] of css.matchAll(/\.[a-z]+-(?:\w+-)*|var\(--[\w-]+\)|[a-z-]+[:(]?/g)) {
-    if (token.length > 3) counts.set(token, (counts.get(token) ?? 0) + 1);
+  for (const [token] of css.matchAll(/\.[a-z]+-|var\(--[a-z]+-|[a-z-]+[:(]?/g)) {
+    if (token.length > 1) counts.set(token, (counts.get(token) ?? 0) + 1);
   }
   const score = ([token, count]) => (token.length - 1) * (count - 1);
   const tokens = [...counts].filter(item => score(item) > 100)
